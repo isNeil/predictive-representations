@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" width="960" height="230" role="img" aria-labelledby="title">
+<title id="title">研究路线。目标选择、训练可达性、能力保留与预测贡献。</title>
+<rect width="960" height="230" rx="17" fill="#0e2035"/>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="120" y="37" font-size="21" fill="#6af2cf" font-weight="700" text-anchor="middle" letter-spacing="0">I</text>
+<path d="M181 91h118" stroke="#627b94" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 84l9 7 -9 7" stroke="#bed0e1" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="87" cy="70" r="5" stroke="#627b94" stroke-width="3" fill="#0e2035"/>
+<path d="M95 70L135 91" stroke="#627b94" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="87" cy="91" r="5" stroke="#6af2cf" stroke-width="3" fill="#6af2cf"/>
+<path d="M95 91L135 91" stroke="#6af2cf" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="87" cy="112" r="5" stroke="#627b94" stroke-width="3" fill="#0e2035"/>
+<path d="M95 112L135 91" stroke="#627b94" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="147" cy="91" r="9" stroke="#6af2cf" stroke-width="3" fill="#6af2cf"/>
+<text x="120" y="161" font-size="28" fill="#6af2cf" font-weight="700" text-anchor="middle" letter-spacing="0">目标选择</text>
+<text x="120" y="199" font-size="22" fill="#bed0e1" font-weight="400" text-anchor="middle" letter-spacing="0">目标偏好什么？</text>
+<text x="360" y="37" font-size="21" fill="#bed0e1" font-weight="700" text-anchor="middle" letter-spacing="0">II</text>
+<path d="M421 91h118" stroke="#627b94" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M531 84l9 7 -9 7" stroke="#bed0e1" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 110 Q346 58 362 89 Q374 109 392 69" stroke="#ffd284" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="326" cy="110" r="5" stroke="#ffd284" stroke-width="3" fill="#0e2035"/>
+<circle cx="392" cy="69" r="6" stroke="#ffd284" stroke-width="3" fill="#ffd284"/>
+<text x="360" y="161" font-size="28" fill="#f3f7fd" font-weight="700" text-anchor="middle" letter-spacing="0">训练可达性</text>
+<text x="360" y="199" font-size="22" fill="#bed0e1" font-weight="400" text-anchor="middle" letter-spacing="0">训练能找到吗？</text>
+<text x="600" y="37" font-size="21" fill="#bed0e1" font-weight="700" text-anchor="middle" letter-spacing="0">III</text>
+<path d="M661 91h118" stroke="#627b94" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M771 84l9 7 -9 7" stroke="#bed0e1" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M568 70H632" stroke="#6af2cf" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="568" cy="70" r="5" stroke="#6af2cf" stroke-width="3" fill="#0e2035"/>
+<circle cx="632" cy="70" r="5" stroke="#6af2cf" stroke-width="3" fill="#6af2cf"/>
+<path d="M568 91H632" stroke="#627b94" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="568" cy="91" r="5" stroke="#627b94" stroke-width="3" fill="#0e2035"/>
+<circle cx="632" cy="91" r="5" stroke="#627b94" stroke-width="3" fill="#0e2035"/>
+<path d="M568 112H632" stroke="#6af2cf" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="568" cy="112" r="5" stroke="#6af2cf" stroke-width="3" fill="#0e2035"/>
+<circle cx="632" cy="112" r="5" stroke="#6af2cf" stroke-width="3" fill="#6af2cf"/>
+<path d="M624 84l16 14m0 -14l-16 14" stroke="#ffd284" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="161" font-size="28" fill="#f3f7fd" font-weight="700" text-anchor="middle" letter-spacing="0">能力保留</text>
+<text x="600" y="199" font-size="22" fill="#bed0e1" font-weight="400" text-anchor="middle" letter-spacing="0">最后还会什么？</text>
+<text x="840" y="37" font-size="21" fill="#bed0e1" font-weight="700" text-anchor="middle" letter-spacing="0">IV</text>
+<path d="M805 110L845 110" stroke="#bed0e1" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M805 72L872 72" stroke="#ffd284" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M845 89v6m0 -3h27m0 -3v6" stroke="#ffd284" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="840" y="161" font-size="28" fill="#f3f7fd" font-weight="700" text-anchor="middle" letter-spacing="0">预测贡献</text>
+<text x="840" y="199" font-size="22" fill="#bed0e1" font-weight="400" text-anchor="middle" letter-spacing="0">预测帮了多少？</text>
+</g>
+</svg>

@@ -1,56 +1,171 @@
 # Learning by Prediction
 
-[中文](README.zh.md) · [Paper I · PDF](papers/I/paper.pdf) · [Ten questions about JEPA](papers/I/PROOFS.md#ten-questions) · [Lean verification](VERIFY.md) · [Community studies](COMMUNITY.md)
+[中文](README.zh.md) · [Read Paper I](papers/I/paper.pdf) · [Ten questions](#ten-questions-jepa-must-answer) · [Lean 4](VERIFY.md) · [Open problems](questions/README.md)
 
-**When a model gets a better prediction score, what has it learned about the world?**
+## Can JEPA lose at its own game?
 
-A cup is sliding toward the edge of a table. You pause the video. A new model makes smaller prediction errors than the old one. Would you trust it more to catch the cup?
+**Yes. In a stationary Gaussian model, a rival can predict the winner’s own future features more accurately, even when the winner achieves the lowest possible shared JEPA loss.**
+
+Two encoders, A and B, see the same input and produce the same number of features. First, each predicts its own future features. B wins. Now ask both to predict B’s future features. Who wins?
+
+![B beats A on self-prediction. With B’s future features fixed as the common target, A beats B.](figures/targets.svg)
+
+Read the first letter as the encoder of the present and the second as the encoder of the future. Lower error wins.
+
+$$
+L_{AB}<L_{BB}<L_{AA}<L_{BA}
+$$
+
+A wins on **either** fixed target. We never had to introduce an external task to reverse the ranking.
+
+[Corollary 4.3 · p. 12](papers/I/paper.pdf#page=12) · [Written proof](papers/I/main/global-I.tex#L78) · [Lean proof of the central comparison](proofs/PaperI/Shared/Own169.lean#L82)
 
 <details>
-<summary>What would you ask before handing it the controls?</summary>
+<summary><strong>What does “global” mean here?</strong></summary>
 
-**What did the models have to predict?** The new model might be excellent at predicting the color of the cup. You need to know where the cup will be when the gripper arrives.
+Paper I studies a shared-encoder version of Joint Embedding Predictive Architecture (JEPA). The same encoder describes the present and the future. For each pair we separately fit the best affine predictor under squared loss.
 
-Give both models the same video and the same question about the cup's position. Let each use the same resources to answer. Then ask a second question. If the gripper moves now, will the cup tip over? Getting the first answer right can still leave the second one open.
+In a stationary Gaussian family satisfying [two strict spectral inequalities](papers/I/main/global-I.tex#L21), B can be **any** global minimizer over all measurable, centered, whitened encoders of a given width. The same A beats every such B on B’s target. For these encoders the conditional means are affine, so more expressive prediction heads cannot improve the four scores.
+
+This result rules out a guarantee based on the loss alone. How often trained networks exhibit this reversal is an [empirical question](COMMUNITY.md).
 
 </details>
 
-The same question comes up in language. If a model gets better at predicting the next word in a conversation, can it tell you who promised what to whom?
+### Can JEPA scale its way out?
 
-A model has limited room to store what it sees. We call the information it keeps its *representation*. Across this series, we ask how likely it is that **one model**, trained with limited data and computing time, can meet **all the requirements** we set for it.
+In a fixed world, enough width can protect every task. But suppose each new feature comes with one new task signal and one new background signal that is easier to predict. In that Gaussian family, **every optimum stays at chance on every task, at every width**.
 
-## Four questions behind one model
+![In a fixed world all tasks pass once width reaches R plus m. In a growing world every optimum stays at chance.](figures/width.svg)
 
-1. **What gets rewarded?** Could two models earn the same score while keeping different clues about the future?
-2. **What can training reach?** If a useful model exists, how often can training find it within budget?
-3. **What do we keep?** If a model picks up one skill and loses another, which version can we actually put to work?
-4. **What did prediction add?** Given the same information and resources, could another way of learning do as well?
+In the fixed Gaussian world, *R* counts background modes that outrank the *m* task coordinates. We exclude ties between the two blocks in this case. Tasks ask for the signs of future coordinates. The comparison holds at a fixed, attainable accuracy threshold. Width counts output features. The result makes no prediction about scaling training compute.
 
-## Paper I
+[Two scaling regimes · pp. 16–17](papers/I/paper.pdf#page=16) · [Exact hypotheses](papers/I/main/scaling.tex) · [What the Lean proof covers](VERIFY.md#questions-5-and-8)
 
-**What Does a Predictive Objective Select?**  
+## One model. Many tasks. Finite resources.
+
+Imagine a robot that must spot a slipping cup, predict its trajectory and catch it. Three checkpoints each pass one test. Which one would you put on the robot?
+
+This series asks how likely a learning algorithm is to deliver **one model that meets every requirement** under a fixed resource budget.
+
+$$
+\sup_{\mathcal A\in\mathfrak A(B)}
+\Pr\!\left[\bigcap_{j=1}^{m}
+\{R_j(\widehat f_{\mathcal A})\leq\tau_j\}\right]
+$$
+
+Budget *B* limits the learning procedures we can use. Each procedure returns one model with a set of readouts that can run together. Each task has a risk limit. The probability covers the specified randomness in data and learning. This is the series goal. Paper I studies what the objective selects before asking how often training gets there.
+
+![Four research questions. What wins, can training reach it, what survives and what did prediction add?](figures/series.svg)
+
+**I** is available below. **II–IV** are research directions. Can a training run reach a useful solution within budget? Which capabilities remain at deployment? What advantage does prediction give over alternatives with the same information and resources?
+
+## Paper I · What Does a Predictive Objective Select?
+
 *Why JEPA Alone May Not Be Enough for General-Purpose World Models*
 
-Tianhao (Steins) Chen 陈添豪 · PearsEVO 梨刻进化
+**Tianhao (Steins) Chen 陈添豪** · **PearsEVO 梨刻进化** · December 2026
 
-In the version of JEPA (Joint Embedding Predictive Architecture) we study, a model helps define the target it has to predict. A better score can mean that the target got easier. How can we tell whether the model also got better at answering a question we chose in advance?
+[Full paper and appendices](papers/I/paper.pdf) · [Reader’s guide](papers/I/README.md) · [LaTeX](papers/I/paper.tex) · [References](papers/I/references.bib)
 
-**Even when the global winner sets the question, a rival can answer it better.** In a stationary Gaussian family with two strict spectral gaps, the same rival predicts every optimal code’s own future features more accurately. Both predictors get their best affine fit. [Read Corollary 4.3](papers/I/paper.pdf#page=12).
+### What we have proved
 
-**Can JEPA scale its way out of the problem?** Width can be enough in a fixed world. In a growing Gaussian family, each extra coordinate comes with one new task signal and one more predictable background signal. Every optimum retains only background. With positive deployment noise and a fixed attainable accuracy gain, protecting a fixed number of tasks becomes cheap per coordinate. Protecting a fixed fraction still has a positive cost. [Compare the two regimes](papers/I/paper.pdf#page=16).
+<details>
+<summary><strong>01　Information · When does a frozen target protect a task?</strong></summary>
 
-[Compare the same two models on a fixed question](papers/I/README.md) · [Read the robotics discussion (PDF)](papers/I/paper.pdf#page=26)
+With squared loss and unrestricted measurable codes and heads, write $a=\mathbb E[F\mid X]$ for the best target forecast and $b=\mathbb E[Y\mid X]$ for the best task forecast. Every representation at the target optimum preserves optimal task risk exactly when $b$ is a measurable function of $a$.
 
-[Read the paper and appendices (158-page PDF)](papers/I/paper.pdf) · [Audit the proof of the score reversal](proofs/PaperI/FixedTarget/FourCells.md)
+[Full statement](papers/I/main/fixed-target.tex) · [Proof A.2](papers/I/proofs/A.tex#L127) · [Lean guide](proofs/PaperI/FixedTarget/FixedTarget.md)
 
-The draft includes a positive result, too. With a fixed target, we can say exactly which task predictions survive perfect prediction. The paper also gives a global optimum result, a test for simultaneous tasks, and a finite-sample comparison in which sharing can help or hurt. The proof files included here cover selected claims.
+</details>
 
-## Paper I resources
+<details>
+<summary><strong>02　Self-prediction · Can the score tell which way time runs?</strong></summary>
 
-[中文](README.zh.md) · [Paper I (PDF)](papers/I/paper.pdf) · [Overview](papers/I/README.md) · [Proof index](papers/I/PROOFS.md) · [Paper to Lean](papers/I/LEAN.html) · [Proofs and checks](VERIFY.md)
+For a stationary pair with shared whitened features, reversing time transposes the cross moment. Its squared Frobenius norm is unchanged. Every optimal affine self-prediction score stays the same, even though the ranking on external forecasts can reverse.
 
-[Ten questions about JEPA and world models](papers/I/paper.pdf#page=2) · [Find a statement and its proof](papers/I/STATEMENTS.md) · [Proof index](papers/I/paper.pdf#page=33) · [Verification scope](VERIFY.md) · [Interval comparison in Lean](proofs/PaperI/Shared/Interval165.lean#L84) · [Equation (4.4) in Lean](proofs/PaperI/Shared/Own169.lean#L82) · [Ten answers in Chinese](papers/I/QUESTIONS.zh.md) · [Proof scope for questions 5 and 8](papers/I/LEAN.html#growth)
+[Time reversal](papers/I/main/time.tex) · [Proof C.18](papers/I/proofs/C.tex#L977) · [Related interval result in Lean](proofs/PaperI/Shared/Interval165.lean#L84)
 
-**Test the claims**　[Two unproved conjectures](papers/I/paper.pdf#page=28) · [Lean definitions](questions/Open172.lean) · [Invitation to the community](papers/I/paper.pdf#page=30) · [Study guide](COMMUNITY.md) · [Blank report](community/report.md)
+</details>
 
-[Earlier work · Why JEPA Can Fail](https://github.com/jsmy-CTH/why-jepa-can-fail) · [Paper index](catalog/papers.tsv)
+<details>
+<summary><strong>03　Capacity · What does it cost to protect more tasks?</strong></summary>
+
+In the growing Gaussian family, fix positive deployment noise and an attainable positive gain over chance. The minimum excess prediction loss per coordinate for protecting at least $k$ of $d$ tasks is $\Theta(k/d)$. A fixed list becomes cheap. A fixed fraction retains a positive cost.
+
+[Proof B.13](papers/I/proofs/B.tex#L1091) · [Lean coverage and limits](VERIFY.md#questions-5-and-8)
+
+</details>
+
+<details>
+<summary><strong>04　Joint feasibility · Can we trust the average across models?</strong></summary>
+
+For two linear scores on a fixed-rank real projector, one subspace can match or exceed both scores of the convex relaxation. With three equally spaced lines in the plane, a mixture attains $1/2$ on every test. The best single line gets just $1/4$ on its weakest test.
+
+[Two scores](papers/I/proofs/B.tex#L2362) · [Three scores](papers/I/proofs/B.tex#L2487) · [Geometry](papers/I/main/joint-I.tex)
+
+</details>
+
+<details>
+<summary><strong>05　Geometry · How much can the weakest task improve?</strong></summary>
+
+Near a unique interior prediction minimum with positive definite Hessian, the best joint margin at excess budget $e$ is $b+\sqrt{2e}\,\rho+o(\sqrt e)$. Here $b$ is the starting margin. The coefficient $\rho$ is the distance from zero to the convex hull of the active gradients in the dual prediction metric. If it vanishes, the second-order terms can decide whether improvement remains possible.
+
+[Regularity assumptions](papers/I/main/local-I.tex) · [First order](papers/I/proofs/C.tex#L612) · [Second order](papers/I/proofs/C.tex#L758)
+
+</details>
+
+<details>
+<summary><strong>06　Auxiliary objectives · Which extra target helps?</strong></summary>
+
+In the growing Gaussian example, adding a forecast of the very background already retained by the code leaves every optimum at chance on every task, for any nonnegative weight. When self-prediction is itself the auxiliary objective, an update can aid one task and harm another.
+
+[Weighted risk](papers/I/main/aux-I.tex#L8) · [Lean bound](proofs/PaperI/Shared/Growth170.lean#L25) · [Opposite effects](papers/I/proofs/C.tex#L294)
+
+</details>
+
+### Ten questions JEPA must answer
+
+Each question links to its assumptions in the paper. The last link in each answer leads to the relevant proof.
+
+1. **[Must a JEPA optimum predict its own target best?](papers/I/paper.pdf#page=12)** One rival can beat every global optimum on the optimum’s own target. [Proof, p. 12](papers/I/paper.pdf#page=12)
+2. **[Can the JEPA score tell the future from the past?](papers/I/paper.pdf#page=13)** Time reversal preserves every shared affine score. [Proof, p. 113](papers/I/paper.pdf#page=113)
+3. **[Can probabilistic JEPA prevent this reversal?](papers/I/paper.pdf#page=13)** Even an exact conditional log score can improve while external forecasts deteriorate. [Proof, p. 61](papers/I/paper.pdf#page=61)
+4. **[Does freezing the JEPA target guarantee transfer?](papers/I/paper.pdf#page=8)** Transfer requires a link between the target and task conditional means. [Proof, p. 35](papers/I/paper.pdf#page=35)
+5. **[Can JEPA scale its way out of the problem?](papers/I/paper.pdf#page=16)** Width can suffice in a fixed world and fail at every width in a growing one. [Proof, p. 76](papers/I/paper.pdf#page=76)
+6. **[If one code passes every test, must JEPA?](papers/I/paper.pdf#page=12)** One rival can pass an entire list of tests that every optimum fails. [Proof, p. 12](papers/I/paper.pdf#page=12)
+7. **[Can a more expressive encoder always rescue JEPA?](papers/I/paper.pdf#page=11)** The first result already allows nonlinear encoders of the same width. [Proof, p. 59](papers/I/paper.pdf#page=59)
+8. **[Can auxiliary losses reliably repair JEPA?](papers/I/paper.pdf#page=21)** An extra target can reward precisely what the code already keeps. [Proof, p. 21](papers/I/paper.pdf#page=21)
+9. **[Do high average scores make JEPA general-purpose?](papers/I/paper.pdf#page=24)** For rational $0<u<1$, the same average pass rate $u$ can yield $u^n$ or $u$ on all $n$ independent task draws. [Proof, p. 156](papers/I/paper.pdf#page=156)
+10. **[Does action-conditioned JEPA guarantee good control?](papers/I/paper.pdf#page=26)** The earlier paper gives a counterexample. Paper I bounds regret using errors in plan-score differences. [Proof, p. 153](papers/I/paper.pdf#page=153)
+
+### Mathematics you can verify
+
+**158 pages** · **145 appendix statements with proofs** · **43 Lean source files** · **2 unproved conjectures**
+
+[Find a statement](papers/I/STATEMENTS.md) → [Follow its proof](papers/I/PROOFS.md) → [Inspect the Lean sources](proofs/PaperI) → [Rebuild and audit](VERIFY.md)
+
+The public Lean files cover selected results. The [offline proof reader](papers/I/LEAN.html) also includes excerpts that require separate build environments. Open it locally after downloading the repository. The [two conjectures](questions/Open172.lean) are definitions of propositions. Neither is assumed in a proof.
+
+## Can you prove us wrong?
+
+**Mathematics.** Can the spectral condition behind the first result be weakened? Is there a common leading cost of protecting all tasks as width grows and deployment noise vanishes? The [exact statements](questions/SPEC.md) specify what would refute each conjecture.
+
+**Experiments.** Pick two encoders before inspecting test scores. Fit all four combinations of present and future encoders on common splits. How often does the diagonal winner lose on both fixed targets? Report reversals, agreements and inconclusive comparisons. Try different heads, widths, auxiliary objectives and dynamic robot scenes. Repeated runs estimate how often a mechanism appears under that protocol. A mathematical refutation must satisfy the full hypotheses.
+
+[Five independent studies](COMMUNITY.md) · [Blank reporting template](community/report.md) · [Robotics discussion](papers/I/paper.pdf#page=26)
+
+## Author and citation
+
+**Tianhao (Steins) Chen 陈添豪**, founder and CEO of **PearsEVO 梨刻进化**, an embodied AI company developing autonomous laboratories for scientific and industrial research.
+
+[Personal email](mailto:tianhao.chen.shu@gmail.com) · [University email](mailto:52205500028@stu.ecnu.edu.cn) · [Earlier paper · Why JEPA Can Fail](https://github.com/jsmy-CTH/why-jepa-can-fail) · [Series index](catalog/papers.tsv)
+
+~~~bibtex
+@misc{chen2026predictiveobjective,
+  author = {Chen, Tianhao},
+  title = {What Does a Predictive Objective Select? {Why JEPA Alone May Not Be Enough for General-Purpose World Models}},
+  year = {2026},
+  note = {Learning by Prediction, Paper I. Working paper},
+  url = {https://github.com/jsmy-CTH/predictive-representations/blob/c6924acd92cea509a070635bd7b02580abca08a6/papers/I/paper.pdf}
+}
+~~~

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="title">
+<title id="title">各自预测自己的特征时 B 胜出。两边都预测 B 的未来特征时 A 胜出。</title>
+<rect width="960" height="348" rx="17" fill="#0e2035"/>
+<path d="M480 25V323" stroke="#43566c" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="240" y="47" text-anchor="middle" font-size="25" letter-spacing="0" font-weight="700" fill="#f1f5ff">各自预测自己的未来特征</text>
+<text x="101" y="89" text-anchor="middle" font-size="18" letter-spacing="1.8" font-weight="600" fill="#b2c3d5">现在</text>
+<text x="378" y="89" text-anchor="middle" font-size="18" letter-spacing="1.2" font-weight="600" fill="#b2c3d5">未来目标</text>
+<circle cx="101" cy="138" r="25" stroke="#6af2cf" stroke-width="2.8" fill="#132c43"/>
+<text x="101" y="147" text-anchor="middle" font-size="26" letter-spacing="0" font-weight="700" fill="#6af2cf">A</text>
+<rect x="353" y="113" width="50" height="50" rx="7" fill="#6af2cf"/>
+<text x="378" y="147" text-anchor="middle" font-size="26" letter-spacing="0" font-weight="700" fill="#0e2035">A</text>
+<path d="M135 138H334" fill="none" stroke="#869caf" stroke-width="2.7" stroke-dasharray="7 10"/><path d="M330 131l14 7 -14 7" fill="#869caf"/>
+<circle cx="101" cy="212" r="25" stroke="#ffd284" stroke-width="2.8" fill="#132c43"/>
+<text x="101" y="221" text-anchor="middle" font-size="26" letter-spacing="0" font-weight="700" fill="#ffd284">B</text>
+<rect x="353" y="187" width="50" height="50" rx="7" fill="#ffd284"/>
+<text x="378" y="221" text-anchor="middle" font-size="26" letter-spacing="0" font-weight="700" fill="#0e2035">B</text>
+<path d="M135 212H334" fill="none" stroke="#ffd284" stroke-width="4"/><path d="M330 205l14 7 -14 7" fill="#ffd284"/>
+<path d="M35 258h410" stroke="#43566c"/>
+<text x="49" y="313" text-anchor="start" font-size="32" letter-spacing="0" font-weight="700" fill="#ffd284">B 胜出</text>
+<text x="250" y="310" font-family="Georgia, Times New Roman, serif" font-size="32" fill="#f1f5ff" font-style="italic">L<tspan dy="6" dx="1" font-size="19">BB</tspan></text>
+<text x="368" y="310" font-family="Georgia, Times New Roman, serif" font-size="32" fill="#f1f5ff" font-style="italic">L<tspan dy="6" dx="1" font-size="19">AA</tspan></text>
+<text x="332" y="309" text-anchor="middle" font-size="28" letter-spacing="0" font-weight="500" fill="#f1f5ff">&lt;</text>
+<text x="720" y="47" text-anchor="middle" font-size="25" letter-spacing="0" font-weight="700" fill="#f1f5ff">都预测 B 的未来特征</text>
+<text x="581" y="89" text-anchor="middle" font-size="18" letter-spacing="1.8" font-weight="600" fill="#b2c3d5">现在</text>
+<text x="858" y="89" text-anchor="middle" font-size="18" letter-spacing="1.2" font-weight="600" fill="#b2c3d5">未来目标</text>
+<circle cx="581" cy="138" r="25" stroke="#6af2cf" stroke-width="2.8" fill="#132c43"/>
+<text x="581" y="147" text-anchor="middle" font-size="26" letter-spacing="0" font-weight="700" fill="#6af2cf">A</text>
+<path d="M615 138 C725 138 705 166 814 166" fill="none" stroke="#6af2cf" stroke-width="4"/><path d="M810 159l14 7 -14 7" fill="#6af2cf"/>
+<circle cx="581" cy="212" r="25" stroke="#ffd284" stroke-width="2.8" fill="#132c43"/>
+<text x="581" y="221" text-anchor="middle" font-size="26" letter-spacing="0" font-weight="700" fill="#ffd284">B</text>
+<path d="M615 212 C725 212 705 184 814 184" fill="none" stroke="#869caf" stroke-width="2.7" stroke-dasharray="7 10"/><path d="M810 177l14 7 -14 7" fill="#869caf"/>
+<rect x="833" y="150" width="50" height="50" rx="7" fill="#ffd284"/>
+<text x="858" y="184" text-anchor="middle" font-size="26" letter-spacing="0" font-weight="700" fill="#0e2035">B</text>
+<path d="M515 258h410" stroke="#43566c"/>
+<text x="529" y="313" text-anchor="start" font-size="32" letter-spacing="0" font-weight="700" fill="#6af2cf">A 胜出</text>
+<text x="730" y="310" font-family="Georgia, Times New Roman, serif" font-size="32" fill="#f1f5ff" font-style="italic">L<tspan dy="6" dx="1" font-size="19">AB</tspan></text>
+<text x="848" y="310" font-family="Georgia, Times New Roman, serif" font-size="32" fill="#f1f5ff" font-style="italic">L<tspan dy="6" dx="1" font-size="19">BB</tspan></text>
+<text x="812" y="309" text-anchor="middle" font-size="28" letter-spacing="0" font-weight="500" fill="#f1f5ff">&lt;</text>
+</g>
+</svg>
