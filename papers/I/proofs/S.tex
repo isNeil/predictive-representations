@@ -1,0 +1,2596 @@
+\clearpage\section{Temporal observations, sampling and deployment}\label{group:S}
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule Key & Statement and proof & Page\\ \midrule
+\phantomsection\label{list:V1.1}\hyperref[full:V1.1]{V1.1} & \hyperref[full:V1.1]{Temporal contrast under a shared affine slope} & \hyperref[full:V1.1]{\pageref*{full:V1.1}}\\
+\phantomsection\label{list:V2.1}\hyperref[full:V2.1]{V2.1} & \hyperref[full:V2.1]{Optimal low-rank extensions of a temporal readout} & \hyperref[full:V2.1]{\pageref*{full:V2.1}}\\
+\phantomsection\label{list:V3.1}\hyperref[full:V3.1]{V3.1} & \hyperref[full:V3.1]{Temporal information identifiable from permitted batches} & \hyperref[full:V3.1]{\pageref*{full:V3.1}}\\
+\phantomsection\label{list:V3.2}\hyperref[full:V3.2]{V3.2} & \hyperref[full:V3.2]{Identifiability with a stopped future encoder} & \hyperref[full:V3.2]{\pageref*{full:V3.2}}\\
+\phantomsection\label{list:S1.1}\hyperref[full:S1.1]{S1.1} & \hyperref[full:S1.1]{Band endpoints without an attained minimum} & \hyperref[full:S1.1]{\pageref*{full:S1.1}}\\
+\phantomsection\label{list:S1.2}\hyperref[full:S1.2]{S1.2} & \hyperref[full:S1.2]{Independent sources with arbitrarily dependent windows} & \hyperref[full:S1.2]{\pageref*{full:S1.2}}\\
+\phantomsection\label{list:S1.3}\hyperref[full:S1.3]{S1.3} & \hyperref[full:S1.3]{Two-way transfer under empirical whitening} & \hyperref[full:S1.3]{\pageref*{full:S1.3}}\\
+\phantomsection\label{list:S2.1}\hyperref[full:S2.1]{S2.1} & \hyperref[full:S2.1]{Confidence bounds for spectral and implemented efficiency} & \hyperref[full:S2.1]{\pageref*{full:S2.1}}\\
+\phantomsection\label{list:S2.2}\hyperref[full:S2.2]{S2.2} & \hyperref[full:S2.2]{Common ascent under uncertainty about active tasks} & \hyperref[full:S2.2]{\pageref*{full:S2.2}}\\
+\phantomsection\label{list:S2.3}\hyperref[full:S2.3]{S2.3} & \hyperref[full:S2.3]{A feasible improvement beyond the best linearized margin} & \hyperref[full:S2.3]{\pageref*{full:S2.3}}\\
+\phantomsection\label{list:S3.1}\hyperref[full:S3.1]{S3.1} & \hyperref[full:S3.1]{Partial sharing in a stationary exchange process} & \hyperref[full:S3.1]{\pageref*{full:S3.1}}\\
+\phantomsection\label{list:S3.2}\hyperref[full:S3.2]{S3.2} & \hyperref[full:S3.2]{Expected risk for every fixed degree of symmetrization} & \hyperref[full:S3.2]{\pageref*{full:S3.2}}\\
+\phantomsection\label{list:S4.1}\hyperref[full:S4.1]{S4.1} & \hyperref[full:S4.1]{Opposite task effects on the same visible history} & \hyperref[full:S4.1]{\pageref*{full:S4.1}}\\
+\phantomsection\label{list:S4.2}\hyperref[full:S4.2]{S4.2} & \hyperref[full:S4.2]{Action selection with calibrated proxy scores} & \hyperref[full:S4.2]{\pageref*{full:S4.2}}\\
+\phantomsection\label{list:Plans}\hyperref[full:Plans]{Plans} & \hyperref[full:Plans]{Plan choice with a uniform error in score differences} & \hyperref[full:Plans]{\pageref*{full:Plans}}\\
+\phantomsection\label{list:Ia.8}\hyperref[full:Ia.8]{Ia.8} & \hyperref[full:Ia.8]{Forward and reverse gains of a physically installed layer} & \hyperref[full:Ia.8]{\pageref*{full:Ia.8}}\\
+\phantomsection\label{list:Ib.1}\hyperref[full:Ib.1]{Ib.1} & \hyperref[full:Ib.1]{Joint pass probabilities on one delivery} & \hyperref[full:Ib.1]{\pageref*{full:Ib.1}}\\
+\phantomsection\label{list:Ib.2}\hyperref[full:Ib.2]{Ib.2} & \hyperref[full:Ib.2]{Estimation from sampled task outcomes} & \hyperref[full:Ib.2]{\pageref*{full:Ib.2}}\\
+\bottomrule\end{tabularx}\endgroup\par\bigskip
+\entry{V1.1}{Temporal contrast under a shared affine slope}
+Let \(Z\in L^2(\mathbb R^p)\) be the one available code, and let
+\(Y_1,Y_2\in L^2(\mathbb R^m)\) have an arbitrary joint law with \(Z\).
+For two indexed quantities use \(\bar x=(x_1+x_2)/2\) and
+\(\Delta x=(x_1-x_2)/2\). The risk is
+\(D=\frac12\sum_{a=1}^2\mathbb E\|W_a Z+b_a-Y_a\|^2\).
+With \(W_1=W_2=W\) and separate free biases the two errors are \(r+h,r-h\), where
+\[
+ r=WZ+\bar b-\bar Y,\qquad h=\Delta b-\Delta Y .
+\]
+Here \(m,p\ge1\), \(\Sigma=\operatorname{Cov}(Z)\) and
+\(D_c=\operatorname{Cov}(\Delta Y,Z)\). The dagger denotes the
+Moore--Penrose inverse.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:V1.1}
+\stepid{a}
+Under sharing \(D=\mathbb E(\|r\|^2+\|h\|^2)\). For every nonempty
+finite batch \(B\), with fixed targets, differentiable code and
+independently variable student, slope and biases, the differential is
+\[
+ dD_B=2\mathbb E_B\big[
+ \langle r,(dW)Z+W\,dZ+d\bar b\rangle+\langle h,d\Delta b\rangle\big].
+\]
+Here \(\mathbb E_B\) averages over the batch. In particular the
+contrast loss has zero derivative in the student and shared slope.
+
+\stepid{b}
+At any fixed slopes the unique best biases are
+\(b_a=\mathbb EY_a-W_a\mathbb EZ\). Both minima exist. One may take
+\(\bar W=\operatorname{Cov}(\bar Y,Z)\Sigma^\dagger\)
+in both protocols and \(\Delta W=D_c\Sigma^\dagger\) in the independent one.
+The exact penalty, including singular \(\Sigma\), is
+\[
+ D^*_{\rm sh}-D^*_{\rm ind}
+   =\tr(D_c\Sigma^\dagger D_c^\top)=\|D_c\Sigma^{\dagger/2}\|_F^2 .
+\]
+It vanishes if and only if \(D_c=0\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:V1.1}
+Expand the two squares of \(r+h\) and \(r-h\).
+The cross terms have opposite signs and cancel. On the batch, differentiate
+each squared norm as \(2\langle x,dx\rangle\). Now
+\(dr=(dW)Z+W\,dZ+d\bar b\) and \(dh=d\Delta b\), proving the differential.
+In particular, for differentiable \(Z\) the entire second term in the loss
+is insensitive to changes of both the student and the shared slope. A
+large temporal contrast can contribute to the reported loss while
+contributing no such gradient.
+
+For an arbitrary square-integrable vector target \(T\), center variables
+with a subscript \(c\), put \(\Sigma=\mathbb E Z_cZ_c^\top\) and
+\(C_T=\mathbb E T_c Z_c^\top\). Cauchy--Schwarz gives all entries.
+Writing the residual as its mean plus a centered part shows that the
+risk for slope \(L\) is
+\[
+ \|\mathbb ET-L\mathbb EZ-b\|^2+
+ \mathbb E\|T_c\|^2-2\tr(LC_T^\top)+\tr(L\Sigma L^\top).
+\]
+Thus \(b=\mathbb ET-L\mathbb EZ\) is the unique optimal bias for that
+slope. For \(v\in\ker\Sigma\), \(\mathbb E(v^\top Z_c)^2=0\), hence
+\(v^\top Z_c=0\) almost surely and \(C_Tv=0\). In an orthonormal
+eigenbasis of \(\Sigma\), invert exactly the positive eigenvalues,
+leaving zero on its kernel. This gives \(\Sigma^\dagger\) with
+\(\Sigma^\dagger\Sigma\) the orthogonal projection onto the support of
+\(\Sigma\). In particular \(L_*=C_T\Sigma^\dagger\) satisfies
+\(L_*\Sigma=C_T\). Expanding about it cancels both cross terms and gives
+the centered risk
+\[
+ R_T(L)=\mathbb E\|T_c\|^2-\tr(C_T\Sigma^\dagger C_T^\top)
+                +\|(L-L_*)\Sigma^{1/2}\|_F^2 .
+\]
+Conversely every optimizer has \((L-L_*)\Sigma^{1/2}=0\), so the fitted
+centered predictions agree almost surely.
+
+The unrestricted pair of slopes corresponds bijectively to
+\((\bar W,\Delta W)\) by addition and subtraction. Applying the first
+decomposition to the two unrestricted residuals gives two regressions,
+of \(\bar Y\) and of \(\Delta Y\). Both protocols attain the first
+optimum at \(C_{\bar Y}\Sigma^\dagger\). The second slope is forced to
+zero under sharing and may be \(D_c\Sigma^\dagger\) otherwise, with
+\(D_c=\operatorname{Cov}(\Delta Y,Z)\). Consequently
+\[
+ D^*_{\rm sh}-D^*_{\rm ind}
+   =\tr(D_c\Sigma^\dagger D_c^\top)=\|D_c\Sigma^{\dagger/2}\|_F^2 .
+\]
+The last norm vanishes precisely for \(D_c=0\), by multiplying the
+zero matrix on the right by \(\Sigma^{1/2}\) and using the support
+identity. In particular a constant code incurs zero sharing penalty.
+A zero penalty makes no claim about nonlinear decodability.
+\end{proof}
+
+For the video architecture in real arithmetic, standardize each pixel of
+eight \(8\times 8\) frames by its fixed mean and strictly positive scale.
+The patch permutation sends time, row and column
+\((2t+\tau,4a+i,4b+j)\) to
+\[
+ (k,l)=(4t+2a+b,\ 16\tau+4i+j),\qquad
+ 0\le t,i,j<4,\quad \tau,a,b\in\{0,1\}.
+\]
+Quotients and remainders recover every index, so there are exactly
+\(16\times32\) coordinates. Patches \(0\) through \(7\) and \(8\)
+through \(15\) give two vectors with \(m=256\) entries each. The single
+history code is \(Z=(G_7,sV_5+g_\theta)\), where \(s\in\{0,1\}\),
+\(G_7,V_5\) are frozen and \(g_\theta\) writes five affine outputs from
+the mean of the eight-dimensional final tokens of the two-head
+positional attention branch.
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:V1.1:2}
+
+
+\stepid{c}
+For either skip setting, the direct per-channel batch loss is
+\(D_B/256\), with gradients \(\mathbb E_B(r+h)/256\) and
+\(\mathbb E_B(r-h)/256\) in the two biases. The contrast part still
+has zero student and shared-slope derivatives.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:V1.1:2}
+Averaging direct squared error over rows,
+halves and coordinates gives precisely \(D_B/256\). Setting one bias
+increment to zero in (a) leaves half the other increment in \(d\bar b\)
+and plus or minus half in \(d\Delta b\). The bias gradients are
+\(\mathbb E_B(r+h)/256\) and \(\mathbb E_B(r-h)/256\). Neither choice of
+skip changes the vanishing derivative of the contrast loss in the
+student and shared slope. These formulas concern the direct term alone.
+\end{proof}
+\returnlink{V1.1}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+
+\entry{V2.1}{Optimal low-rank extensions of a temporal readout}
+Stack finitely many target vectors after multiplying segment \(j\) by
+\(\sqrt{\omega_j}\) with \(\omega_j>0\), and denote the resulting
+square-integrable vector by \(Y\). Fix \(Z\in L^2(\mathbb R^p)\) with covariance \(\Sigma\). For a
+prescribed subspace \(Q\), write \(P=P_Q\). Allow arbitrary
+\(A\) with range in \(Q\), and \(B\) with range in \(Q^\perp\) and
+rank at most the integer \(r\ge0\). Let \(D_r\) be the infimum of the mean squared Euclidean error of
+\((A+B)Z+b\) with free intercept. Set
+\[
+ C=\operatorname{Cov}(Y,Z),\quad S=\Sigma^{1/2},\quad
+ H=\Sigma^{\dagger/2},\qquad N=CH,\quad M=(I-P)N .
+\]
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:V2.1}
+\stepid{a}
+For every \(r\), the minimum exists and
+\(D_0-D_r=\sum_{i=1}^r\sigma_i^2(M)\), with singular values counted
+in decreasing order, including multiplicities and padded with zeros.
+
+\stepid{b}
+Every truncated singular value decomposition \(M_r\) gives an optimizer
+\[
+ A=PC\Sigma^\dagger,\qquad B=M_r H,\qquad
+ b=\mathbb EY-(A+B)\mathbb EZ .
+\]
+Conversely, every optimal \(B\) makes \(BS\) a best rank-at-most-\(r\)
+approximation to \(M\) in Frobenius norm. The added branch uses at most
+\(r\) real intermediate coordinates on the original input, with inverse
+segment scaling at the output.
+
+\stepid{c}
+The saving vanishes for \(r=0\) or \(\Sigma=0\). For
+\(r\ge\operatorname{rank}M\) it equals \(\|M\|_F^2\).
+For two equal segments of weight \(1/2\) and \(Q=\{(v,v)\}\), this is
+\(\tr(D_c\Sigma^\dagger D_c^\top)\), divided by one segment's dimension
+if loss is also averaged over channels.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:V2.1}
+By the support calculation of \hyperref[full:V1.1]{V1.1}(b), \(CHS=C\) and \(NHS=N\).
+Subtracting \(\mathbb E\|Y_c\|^2-\|N\|_F^2\) from the optimized-bias
+risk leaves
+\[
+ \|(A+B)S-N\|_F^2=\|AS-PN\|_F^2+\|BS-M\|_F^2 ,
+\]
+since the two errors lie in orthogonal output spaces. The first term
+vanishes at \(A=PC\Sigma^\dagger\).
+
+For any rectangular \(Z'=BS\), project onto its column space by \(R\).
+Orthogonality column by column gives
+\[
+ \|M-Z'\|_F^2=\|M\|_F^2-\|RM\|_F^2+\|RM-Z'\|_F^2 .
+\]
+For output dimension \(m\), take a descending eigenbasis \(u_i\) of
+\(MM^\top\), with eigenvalues \(\sigma_i^2\) including zeros. Then
+\(\|RM\|_F^2=\sum_i\sigma_i^2 w_i\), where
+\(w_i=\|Ru_i\|^2\in[0,1]\) and \(\sum w_i=\operatorname{rank}R\le k\)
+for \(k=\min(r,m)\). For \(k>0\), subtracting \(\sigma_k^2\) in
+each summand bounds the sum by
+\(k\sigma_k^2+\sum_{i\le k}(\sigma_i^2-\sigma_k^2)\).
+For \(k=0\) the weights vanish. Thus the saving is at most the sum of
+the leading \(r\) squared singular values, extended by zero.
+
+For any allowed truncation
+\(M_r=\sum_{i\le k,\ \sigma_i>0}\sigma_i u_i v_i^\top\),
+the relations \(Mv_i=\sigma_i u_i\), \(M^\top u_i=\sigma_i v_i\)
+put \(u_i\) in \(Q^\perp\) and \(v_i\) in \(\operatorname{ran}S\).
+This includes matched rotations within a tied singular space. Hence
+\[
+ B=M_r H,\qquad BS=M_r,\qquad
+ b=\mathbb EY-(A+B)\mathbb EZ .
+\]
+These choices attain the preceding bound because the discarded
+singular terms are Frobenius-orthogonal to the retained terms. Therefore
+\[
+ D_0-D_r=\sum_{i=1}^{r}\sigma_i^2(M).
+\]
+Every optimal \(B\) must give a best unrestricted rank-at-most-\(r\)
+approximation \(BS\) to \(M\). Any excess approximation error would
+persist after adding the other two nonnegative errors. Uniqueness of
+\(B\) on \(\ker S\) is unnecessary.
+
+In the original input coordinates, form the at most \(r\) real numbers
+\(v_i^\top HZ\). A second linear map with columns \(\sigma_i u_i\)
+outputs \(BZ\). Add \(AZ+b\) and divide the output rows in segment
+\(j\), including the intercept, by \(\sqrt{\omega_j}\).
+For any other admissible \(B\) the same width suffices by using a
+basis for its image and its coordinate functionals.
+
+If \(r=0\) the sum is empty. If \(\Sigma=0\), then \(C=0\) by the
+kernel argument. For \(r\ge\operatorname{rank}M\) the saving saturates
+at \(\|M\|_F^2\). For two equal weights \(1/2\), the orthogonal
+sum-and-difference transform maps \((Y_1,Y_2)/\sqrt2\) to
+\((\bar Y,\Delta Y)\). The diagonal space \(\{(v,v)\}\) becomes the
+first block, so the second block gives exactly the contrast trace of
+\hyperref[full:V1.1]{V1.1}(b). Per-channel averaging divides again by the dimension of one
+segment. The comparison assumes free linear weights and one fitting
+law. Bounds on their norms or performance on another source require
+additional information.
+\end{proof}
+\returnlink{V2.1}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+
+\entry{V3.1}{Temporal information identifiable from permitted batches}
+Consider a finite paired table with the eight-frame geometry of \hyperref[full:V1.1]{V1.1}(c).
+Two worlds have the same histories, fixed standardization, position
+table, frozen branches and accessible student architecture. For row
+\(i\) the future halves are \(M_i\pm d_i\) in one world and
+\(M_i\pm e_i\) in the other. The direct predictions are \(Wc_i+b_1\)
+and \(Wc_i+b_2\) with the same history code \(c_i\) as in \hyperref[full:V1.1]{V1.1}(c).
+Set
+\[
+ u_i=e_i-d_i,\qquad v_i=\|e_i\|^2-\|d_i\|^2,\qquad
+ b_\Delta=(b_1-b_2)/2 .
+\]
+The protocol reveals only batch losses (averaged over channels) and
+parameter gradients. Optionally it includes an affine head called CAP
+whose targets are the four all-time quadrant means and the last-four
+minus first-four frame mean. Assume \(\mathbf1^\top u_i=0\) on each row
+when this head is present.
+A nonnegative integer matrix \(L\) lists permitted batches, with
+multiplicities in a row \(\ell\) and \(B=\sum_iL_{\ell i}>0\).
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:V3.1}
+\stepid{a}
+The first four CAP targets depend only on \(M_i\) and the last is
+\(-2\mathbf1^\top d_i/m\), \(m=256\), unchanged by replacing \(d_i\)
+with \(e_i\). For each permitted batch the new minus old direct replies obey
+\[
+ \Delta D_\ell=\frac{(Lv)_\ell-2\langle b_\Delta,(Lu)_\ell\rangle}{Bm},
+ \qquad
+ \Delta\nabla_{b_1}D_\ell=-\frac{(Lu)_\ell}{Bm},\quad
+ \Delta\nabla_{b_2}D_\ell=\frac{(Lu)_\ell}{Bm}.
+\]
+The student and shared-slope gradient differences vanish.
+
+\stepid{b}
+For both protocols, equality of complete replies at all parameters
+on all permitted batches is equivalent to \(Lu=0,\ Lv=0\).
+If only gradients are returned the criterion is \(Lu=0\).
+Under the relevant criterion every finite-budget measurable causal rule
+using the same initial state, external inputs and random tape yields
+identical transcripts, stops and returned codes pathwise.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:V3.1}
+The optional CAP head is affine with five outputs. In any one quadrant
+the 128 standardized pixels pair between corresponding halves. Summing
+each pair gives twice its coordinate in \(M_i\), so the four all-time
+quadrant averages depend only on \(M_i\). The fifth target, the mean
+of the last four frames minus that of the first four, is
+\(-2\mathbf 1^\top d_i/m\), \(m=256\). Hence under the row condition
+\(\mathbf1^\top u_i=0\) all five targets, losses and gradients of this
+head agree.
+
+By \hyperref[full:V1.1]{V1.1}(a) the common residual cancels. The new minus old row contrast
+loss before averaging is
+\(\|b_\Delta-e_i\|^2-\|b_\Delta-d_i\|^2
+=v_i-2\langle b_\Delta,u_i\rangle\).
+Sum with multiplicities, divide by \(Bm\), and differentiate using
+\(db_\Delta=(db_1-db_2)/2\).
+The loss difference is independent of \(W\) and the student, so their
+gradient differences vanish.
+
+For equality of all replies on every allowed batch and at every
+parameter value, the first bias gradient forces \(Lu=0\). Substitution
+in the loss then forces \(Lv=0\). The displayed differences give the
+converse for the direct protocol and for direct plus CAP. If only
+gradients are visible, \(Lu=0\) is necessary and sufficient. Empty
+rows impose zero equations. Adding a query row \(\ell'\) with
+\(\ell'u\ne0\) immediately separates the worlds by one bias gradient.
+
+Couple initial state, external visible inputs and the full random tape
+of a measurable causal rule. A common prefix determines the same next
+query and parameters. Equal replies give the same updated state,
+including the decision to stop. Making the stopped state absorbing
+proves by induction through any finite budget that the histories,
+stopping times and returned codes agree pathwise. This uses the
+restriction that individual futures and private evaluation results
+cannot enter the updates. One realized trajectory may omit a
+distinguishing query, so agreement along it alone does not certify
+the matrix conditions.
+\end{proof}
+
+Fix a common returned code table and a prespecified evaluation law giving
+every row positive probability. Put \(\Sigma=\operatorname{Cov}(c)\)
+and \(C_z=\operatorname{Cov}(z,c)\) for each row variable \(z\).
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:V3.1:2}
+
+
+\stepid{c}
+With separate temporal slopes the optimal centered contrast predictions
+are \(C_d\Sigma^\dagger(c-\mathbb Ec)\) and
+\(C_e\Sigma^\dagger(c-\mathbb Ec)\). They agree on all rows if and only
+if \(C_u=0\). Each pair of full predictions can be installed on this
+one code. Different predictions may have equal risks even under
+indistinguishable batch replies.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:V3.1:2}
+Apply \hyperref[full:V1.1]{V1.1}(b) to each world. The difference is
+\(C_u\Sigma^\dagger(c-\mathbb Ec)\), which vanishes if
+\(C_u=0\). Conversely take covariance of the zero difference with \(c\)
+to get \(C_u\Sigma^\dagger\Sigma=C_u=0\) by \hyperref[full:V1.1]{V1.1}(b). Positive row
+weights make almost sure equality equivalent to equality at every row.
+For the first world install the two slopes \((C_M\pm C_d)\Sigma^\dagger\)
+with biases \(\mathbb E(M\pm d)-(C_M\pm C_d)\Sigma^\dagger\mathbb Ec\).
+Substitute \(e\) for \(d\) in the second. A difference in predictions
+need not change risks. For example take \(M=0\), two equally weighted
+rows with distinct codes, and a centered affine score \(s(c)\)
+taking values \(1,-1\) on these rows. Such a score follows by projecting
+onto their difference and scaling. Use \(d=s(c)z\) for a nonzero
+zero-sum coordinate vector \(z\), and \(e=-d\).
+A batch of both rows has \(Lu=Lv=0\).
+Both separate-slope fits have zero error despite opposite predictions.
+\end{proof}
+\returnlink{V3.1}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+
+\entry{V3.2}{Identifiability with a stopped future encoder}
+On one common-history batch of \(B\ge1\) rows assume equality of the
+contrast sums and total squared norms. More precisely, the targets are \(M_i\pm d_i\)
+and \(M_i\pm e_i\), with \(\sum_i d_i=\sum_i e_i\) and
+\(\sum_i\|d_i\|^2=\sum_i\|e_i\|^2\). The direct replies agree by
+\hyperref[full:V3.1]{V3.1}(a). The auxiliary target from the same future-input function changes
+from \(T_i\) to \(T_i+h_i\) in \(\mathbb R^q\). During differentiation
+both are fixed. For a differentiable history code let
+\(J_i=D_\theta c_i\), \(z_i=Ac_i+b\) with free \(A,b\), and
+\(\beta=\lambda/(Bq)>0\). The old loss
+adds \(\beta\sum_i\|Ac_i+b-T_i\|^2\) to the direct loss.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:V3.2}
+\stepid{a}
+Put \(H_0=\sum_i h_i\), \(H_1=\sum_i h_ic_i^\top\),
+\(H_\theta(A)=\sum_i J_i^\top A^\top h_i\). At each query the changes
+in the auxiliary bias, auxiliary slope and student gradients are \(-2\beta\) times these
+three quantities, respectively. The loss change is
+\[
+ \Delta D_{\rm aux}
+ =\beta\sum_i\big(\|h_i\|^2-2\langle z_i-T_i,h_i\rangle\big).
+\]
+The full reply agrees exactly when all three quantities and the
+displayed scalar vanish.
+
+\stepid{b}
+At fixed student and teacher, agreement for \emph{every} \(A,b\)
+is equivalent to \(H_0=H_1=0\) together with
+\[
+ \sum_i h_i(D_v c_i)^\top=0\quad\text{for every student direction }v,
+ \qquad \sum_i\|T_i+h_i\|^2=\sum_i\|T_i\|^2 .
+\]
+If the teacher is updated from the common history before each query,
+universal pathwise transcript equality is equivalent to the pointwise
+test in (a) at every jointly reachable query. A constant teacher
+preserves agreement.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:V3.2}
+Subtract \(\|z_i-T_i\|^2\) from
+\(\|z_i-T_i-h_i\|^2\) in each term. The two copies of
+\(\|z_i-T_i\|^2\) cancel, giving the displayed loss change.
+Indeed the differential of the right side is
+\(-2\beta\sum_i\langle h_i,(dA)c_i+A J_i\,d\theta+db\rangle\).
+Thus the three gradient differences, in the order bias, slope and
+student, are \(-2\beta\) times
+\[
+ \sum_i h_i,\qquad \sum_i h_ic_i^\top,\qquad
+ \sum_i J_i^\top A^\top h_i .
+\]
+At the given point the complete reply agrees precisely when these
+three sums and the scalar loss difference vanish. Equal numerical
+teacher and student parameters do not change the stopped derivative.
+
+Fix student and teacher and require agreement for all \(A,b\).
+The first two sums must vanish. Pairing the third with a student
+direction \(v\) gives the Frobenius inner product of \(A\) with
+\(\sum_i h_i(D_v c_i)^\top\). Testing individual matrix units proves
+that this matrix has to vanish for every \(v\). Conversely these matrix
+conditions annihilate the third sum for every \(A\). With the first
+two sums zero the terms involving \(z_i\) drop out of the loss, leaving
+exactly the condition
+\(\sum_i\|T_i+h_i\|^2=\sum_i\|T_i\|^2\).
+It is also necessary by taking \(A=b=0\).
+
+For a teacher updated from the common prefix, apply the pointwise test
+at every jointly reachable query. The induction in \hyperref[full:V3.1]{V3.1}(b) proves
+sufficiency. A first failed test after a common prefix supplies a
+distinguishing history, proving necessity for universal agreement.
+The all-head test applies only when the heads can be freely queried.
+A constant teacher has \(h_i=0\) on every row and preserves agreement.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:V3.2:2}
+
+
+\stepid{c}
+For any fixed standardization with positive scales and fixed position
+table in the eight-frame network, a two-row batch exists on which
+swapping the half-differences preserves all direct and CAP replies
+on that batch but changes a stopped-teacher slope gradient for every
+\(\lambda>0\). The two-head, eight-channel encoder with five affine
+writes admits finite, numerically identical pre-update student and
+teacher parameters for this purpose, with \(c_i=(G_7(x_i),g_\theta(x_i))\)
+and \(T_i=g_\theta(y_i)\) on history \(x_i\) and future \(y_i\).
+The distinguishing entry of \(H_1\) is strictly negative, and remains
+so for sufficiently small continuous parameter perturbations.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:V3.2:2}
+Here is a two-row construction within the specified network. In the
+standardized patch table \(X_*\), set patch \(0\) to
+\(z=(1,-1,0,\ldots,0)\), patch \(8\) to \(-z\), and every other patch
+to zero. Write \(O\) for the zero table. Invert the permutation of
+\hyperref[full:V1.1]{V1.1}(c) and take the pixel value \(\mu+\sigma x\) at each coordinate
+with its own fixed mean \(\mu\in\mathbb R\) and scale \(\sigma>0\). Standardization therefore recovers both tables exactly.
+Histories in both worlds are \(X_*,O\). Futures change from \(X_*,O\)
+to \(O,X_*\). The two means \(M_i\) vanish, the contrast vectors
+are interchanged, and each has coordinate sum zero. Thus each CAP
+target agrees and the full two-row direct reply agrees.
+
+We give the finite parameter construction, since a free map on tables
+would not establish the architectural claim. Set the attention and
+feed-forward residual branches to zero inside the two-head encoder,
+and the normalization gains and offsets to one and zero, respectively.
+Let \(p_k\in\mathbb R^8\) be the fixed positional vectors and
+\(d=(1,-1,0,\ldots,0)\in\mathbb R^8\). Use the affine patch embedding
+\[
+ E_{t,\delta}(x)=\big((x_0-1)/t+\delta\big)d-p_0,
+ \qquad t>0,\quad \delta\in\{0,1\}.
+\]
+The first coordinate \(x_0=1\) occurs only at the distinguished patch
+of \(X_*\). After adding positions and centering over the eight channels
+the input is \(v=((x_0-1)/t+\delta)d+\operatorname{center}(p_k-p_0)\).
+For the fixed positive normalization stabilizer \(\varepsilon\), the
+two remaining normalizations take \(v\) first to
+\(v/\sqrt{\varepsilon+\|v\|^2/8}\), still centered, and then to a
+vector with first coordinate
+\[
+ \rho(v)=\frac{v_0}{\sqrt{\varepsilon^2+(1+\varepsilon)\|v\|^2/8}}.
+\]
+Use the first coordinate of the sixteen-token mean in the first of the
+five write outputs. Let \(G_\delta(t)\) be that output on \(X_*\)
+minus its value on \(O\). For every patch except the distinguished
+one, multiplying numerator and denominator of \(\rho\) by \(t>0\)
+gives the same limit for \(\delta=0,1\), since \(x_0-1\ne0\).
+At the distinguished patch \(v=\delta d\) exactly. Thus
+\(16(G_1(t)-G_0(t))\to\rho(d)-\rho(0)>0\). Some finite \(t>0\)
+and one of the two choices of \(\delta\) give unequal first outputs
+\(a=g_\theta(X_*)_0\), \(b'=g_\theta(O)_0\).
+
+Take these very same parameters at the query for the pre-update
+stopped teacher and student. The student code is \((G_7,g_\theta)\)
+without the skip. The entry of \(\sum h_i c_i^\top\) corresponding
+to the teacher first output and student first writable slot is
+\[
+ (b'-a)a+(a-b')b'=-(a-b')^2<0.
+\]
+By (a) the auxiliary slope gradient distinguishes the worlds for
+every positive auxiliary weight. The strict inequality survives small
+continuous parameter perturbations. This construction establishes
+existence at a permitted query. It assigns no probability to visiting it.
+\end{proof}
+\returnlink{V3.2}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+
+\entry{S1.1}{Band endpoints without an attained minimum}
+Let \(\mathcal F\ne\varnothing\) be a fixed class. Each member includes
+one code and simultaneously available heads. Assume real risks
+\(D,\widehat D\) bounded below and bounded utilities \(U,\widehat U\).
+Suppose the estimates and nonnegative radii are measurable in the
+authorized record and that the measurable event
+\[
+ E=\{\sup_{\mathcal F}|\widehat D-D|\le\delta_D,\
+       \sup_{\mathcal F}|\widehat U-U|\le\delta_U\}
+\]
+has probability at least \(1-\alpha\), \(0<\alpha<1\). Supremum bounds here mean the pointwise inequalities
+hold for every member, ruling out any unbounded error on \(E\).
+This is the probabilistic input to the transfer argument. Write
+\(D_*=\inf_{\mathcal F}D\), \(F_e=\{f:D(f)-D_*\le e\}\) and use hats
+for the estimated analogues.
+On nonempty bands define \(U_+(e)=\sup_{F_e}U\) and
+\(U_-(e)=\inf_{F_e}U\).
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S1.1}
+\stepid{a}
+On \(E\), \(|\widehat D_*-D_*|\le\delta_D\) and, simultaneously for all
+\(f\in\mathcal F\) and \(e\ge0\),
+\[
+ |(\widehat D(f)-\widehat D_*)-(D(f)-D_*)|\le2\delta_D,\qquad
+ \widehat F_{e-2\delta_D}\subseteq F_e\subseteq
+ \widehat F_{e+2\delta_D}.
+\]
+
+\stepid{b}
+For every nonempty \(F_e\) the same event gives
+\[
+\begin{aligned}
+ \widehat U_+(e-2\delta_D)-\delta_U&\le U_+(e)
+                       \le\widehat U_+(e+2\delta_D)+\delta_U,\\
+ \widehat U_-(e+2\delta_D)-\delta_U&\le U_-(e)
+                       \le\widehat U_-(e-2\delta_D)+\delta_U .
+\end{aligned}
+\]
+If the inner band is empty, omit the first lower and second upper
+bound. If \(F_e\) is empty, both population endpoints are undefined.
+These conclusions hold also for measurable record-dependent choices
+of the budget and candidate.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S1.1}
+Fix a record in \(E\). For all \(f\),
+\(\widehat D_*-\delta_D\le\widehat D(f)-\delta_D\le D(f)\).
+Take the infimum and reverse the roles. This proves
+\(|\widehat D_*-D_*|\le\delta_D\) without choosing an optimizer.
+Subtracting the two baselines gives
+\[
+ |(\widehat D(f)-\widehat D_*)-(D(f)-D_*)|\le2\delta_D,\qquad
+ \widehat F_{e-2\delta_D}\subseteq F_e\subseteq
+ \widehat F_{e+2\delta_D}.
+\]
+
+For \(f\in F_e\), \(\widehat U(f)\) lies
+between the two endpoints of the outer empirical band. Allow the
+error \(\delta_U\) in both directions and take extrema over \(F_e\).
+For \(f\) in the inner empirical band use the population endpoints
+to bound \(U(f)\), then take extrema of \(\widehat U(f)\) there.
+Together these operations give
+\[
+\begin{aligned}
+ \widehat U_+(e-2\delta_D)-\delta_U&\le U_+(e)
+                       \le\widehat U_+(e+2\delta_D)+\delta_U,\\
+ \widehat U_-(e+2\delta_D)-\delta_U&\le U_-(e)
+                       \le\widehat U_-(e-2\delta_D)+\delta_U .
+\end{aligned}
+\]
+If the inner band is empty, omit the first lower and second upper
+bound. If \(F_e\) is empty, both population endpoints are undefined.
+For either risk the band is empty for negative budgets, nonempty for
+positive budgets by the definition of infimum, and nonempty at zero
+exactly when its own infimum is attained. Since \(E\) works pointwise
+for every candidate and budget, measurable choices from the same
+record preserve these inequalities, even for uncountable classes.
+\end{proof}
+\returnlink{S1.1}{\hyperref[sec:library]{Main text, p.~\pageref*{sec:library}}}
+
+\entry{S1.2}{Independent sources with arbitrarily dependent windows}
+Condition on the legal training and prior calibration history \(\mathcal H\). Freeze
+a nonempty finite library, its installed heads, references and units.
+Use \(n\ge1\) new conditionally independent and identically distributed
+sources. Reduce each source to a vector of \(N\) authorized columns
+\(Z_{i\ell}\) by predetermined nonnegative window weights summing to
+one. Include any paired differences to be reported. The source vectors
+remain independent, even if the entries of a vector or its windows
+are dependent. Let column \(\ell\) have conditional mean \(\mu_\ell\)
+and lie in a fixed interval of known width \(w_\ell\).
+Use \(\hat\mu_\ell=n^{-1}\sum_i Z_{i\ell}\) and only information in
+\(\mathcal H\vee\sigma(Z_{i\ell}:i,\ell)\).
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S1.2}\label{pf:library}
+\stepid{a}
+For each \(0<\alpha<1\), with conditional probability at least
+\(1-\alpha\), all columns simultaneously satisfy
+\[
+ |\hat\mu_\ell-\mu_\ell|\le r_\ell=
+ w_\ell\sqrt{\frac{\log(2N/\alpha)}{2n}} .
+\]
+
+\stepid{b}
+Take the largest risk and utility radii as \(\delta_D,\delta_U\).
+For a weakest margin \(\min_j(c_j-R_j)/s_j\) with fixed
+\(c_j\in\mathbb R\), \(s_j>0\), use the candidate's radius
+\(\max_j r_{R_j}/s_j\). If the thresholds also have simultaneous error
+bounds \(a_j\), replace \(r_{R_j}\) by \(a_j+r_{R_j}\).
+On this event each selected candidate has excess-risk error at most
+\(2\delta_D\), and for every \(e\ge0\)
+\[
+\begin{aligned}
+ \widehat U_+(e-2\delta_D)-\delta_U&\le U_+(e)
+                       \le\widehat U_+(e+2\delta_D)+\delta_U,\\
+ \widehat U_-(e+2\delta_D)-\delta_U&\le U_-(e)
+                       \le\widehat U_-(e-2\delta_D)+\delta_U .
+\end{aligned}
+\]
+Omit bounds using an empty inner band.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S1.2}
+Each source average lies in the convex hull of its window values.
+Take any paired difference on the same source before assigning a
+range to its column. Measurable reduction to one vector per source
+preserves independence across sources. The coordinates of the
+same vector need not be independent.
+
+Take \(Z=Z_{i\ell}-\mu_\ell\) where \(\mu_\ell\) is the conditional mean,
+and write \(K(t)=\log\mathbb E[e^{tZ}\mid\mathcal H]\).
+All expectations in this paragraph are conditional on the frozen
+history. The bounded range permits differentiating twice under the
+integral on every bounded interval of \(t\). Thus \(K(0)=K'(0)=0\)
+and
+\[
+ K''(t)=\frac{\mathbb E[Z^2 e^{tZ}]}{\mathbb E[e^{tZ}]}
+ -\left(\frac{\mathbb E[Z e^{tZ}]}{\mathbb E[e^{tZ}]}\right)^2 .
+\]
+This is the variance under the law with density
+\(e^{tZ}/\mathbb E[e^{tZ}]\). Its support stays within the original
+interval of width \(w_\ell\). The variance is no larger than the second
+moment about the interval midpoint, hence at most \(w_\ell^2/4\).
+Integration gives
+\(K(t)=t^2\int_0^1(1-u)K''(ut)\,du\le t^2 w_\ell^2/8\).
+Apply the exponential Markov inequality to the sum, then factor the
+moment generating function across sources. For \(t,r>0\) this gives
+\[
+ \Pr\{\widehat\mu_\ell-\mu_\ell>r\mid\mathcal H\}
+ \le e^{-ntr}\prod_{i=1}^n
+      \mathbb E[e^{t(Z_{i\ell}-\mu_\ell)}\mid\mathcal H]
+ \le\exp(-ntr+nt^2w_\ell^2/8).
+\]
+For \(w_\ell>0\) the choice \(t=4r/w_\ell^2\) gives
+\(\exp(-2nr^2/w_\ell^2)\). Applying the same calculation to the
+negatives gives the second tail. At
+\(r=w_\ell\sqrt{\log(2N/\alpha)/(2n)}\) each tail costs at most
+\(\alpha/(2N)\). A zero-width column equals its conditional mean
+almost surely. A union bound gives a single event of conditional
+probability at least \(1-\alpha\). Integrating over the history also
+gives the unconditional coverage whenever the stated conditional
+protocol holds almost surely.
+
+For positive scales the triangle inequality gives
+\[
+ \left|\frac{\widehat c_j-\widehat R_j}{s_j}-
+             \frac{c_j-R_j}{s_j}\right|
+ \le \frac{a_j+r_{R_j}}{s_j}.
+\]
+A fixed threshold has \(a_j=0\). Taking the minimum after adding
+and subtracting the largest bound on the right proves the utility
+radius for each candidate.
+Averaging per-window minima would estimate a different quantity.
+
+\hyperref[full:S1.1]{S1.1}(a) now gives the \(2\delta_D\) excess-risk error for every
+record-measurable selection, and \hyperref[full:S1.1]{S1.1}(b) gives all four endpoint
+inequalities with these radii. The library is finite, hence both
+floors are attained and all nonempty endpoint extrema are maxima and
+minima. The outer bounds remain valid if the inner budget is negative.
+A paired interval containing zero does not certify strict ordering.
+Unknown widths, overlapping sources or refitting the heads on the
+same evaluation sample invalidate this direct use of the frozen-library
+bound. The sample size here counts sources.
+\end{proof}
+
+If a readout is fitted on the measured moments, or an installation
+changes the effective rank, a separate argument is needed.
+The \hyperref[full:J1.2]{installed-head bounds and rounding
+counterexamples} treat both cases, including a construction with
+equal target energies.
+\returnlink{S1.2}{\hyperref[sec:library]{Main text, p.~\pageref*{sec:library}}}
+
+\entry{S1.3}{Two-way transfer under empirical whitening}
+Freeze the raw features \(X\in\mathbb R^p\), primary target \(Y_0\)
+and finitely many task targets \(Y_j\) given the prior history.
+For \(z=(1,X,Y_0,\ldots,Y_m)\) the only new records are the weighted
+\(zz^\top\) matrices from \(n\) independent identically distributed
+sources, with predetermined probability weights inside each source.
+Write \(G\) for their conditional expectation and \(\widehat G\) for
+their average. Each is positive semidefinite with top-left entry one.
+Assume known widths \(w_{ab}\) for all Gram entries (\(N\) recorded columns),
+\(n\ge1\), \(0<\alpha<1\), and set
+\[
+ \mathcal C=\{H\succeq0:H_{11}=1,\ |H_{ab}-\widehat G_{ab}|\le r_{ab}\},
+ \qquad r_{ab}=w_{ab}\sqrt{\log(2N/\alpha)/(2n)} .
+\]
+Use the first row for means and subtract their outer products from
+the second moments for covariances. Write \(\mu_H=\mathbb E_H X\)
+and \(\Sigma_H=\operatorname{Cov}_H(X)\).
+Define \(\epsilon=(\sum_{ab}r_{ab}^2)^{1/2}\) with both copies of
+symmetric off-diagonal entries, and set
+\[
+ \lambda=\min_{H\in\mathcal C}\lambda_{\min}(\Sigma_H),\quad
+ B_j=\max_{H\in\mathcal C}\mathbb E_H\|Y_j\|^2,\quad
+ M=\max_{H\in\mathcal C}\|\mu_H\|.
+\]
+Allow arbitrary affine layers. A code at \(H\) uses a \(d\)-frame in
+the positive support of \(\Sigma_H\), \(1\le d\le p\), after centering
+and whitening on that support. For each such frame, \(R_j\) denotes
+the minimum squared risk for target \(Y_j\) with a free affine readout.
+All targets use that same code, and \(D=R_0\).
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S1.3}
+\stepid{a}
+With conditional probability at least \(1-\alpha\), both \(G,\widehat G\)
+belong to \(\mathcal C\) and \(\|G-\widehat G\|_{\rm op}\le\epsilon\).
+All three extrema in the definitions above are attained.
+
+\stepid{b}
+On this event, if \(\lambda>0\), take either order
+\(H,H'\) of \(G,\widehat G\). For every \(U^\top U=I_d\) put
+\(A=\Sigma_H^{-1/2}U\). The physical slope
+\(A'=A(A^\top\Sigma_{H'}A)^{-1/2}\) at \(H'\), with the new centering,
+gives the same space of readable affine functions. For each \(j\),
+define
+\[
+ \delta_j=\epsilon\{\dim Y_j+B_j/\lambda+
+                         B_j(1+M/\sqrt\lambda)^2\}.
+\]
+If \(R,R'\) are the respective optima for these two frames and
+\(R_{\rm keep}\) is the risk under \(H'\) of the physical predictor
+fitted at \(H\), then
+\[
+ |R'-R|\le\delta_j,\qquad |R_{\rm keep}-R|\le\delta_j,\qquad
+ 0\le R_{\rm keep}-R'\le2\delta_j .
+\]
+
+\stepid{c}
+Under the same conditions the two primary floors differ by at most
+\(\delta_0\). For every \(e\ge0\), each empirical \(e-2\delta_0\)
+frame transfers into the population \(e\) band and each population
+\(e\) frame into the empirical \(e+2\delta_0\) band. For \(-R_j\)
+the utility error is at most \(\delta_j\), and for
+\(\min_{j\ge1}(c_j-R_j)/s_j\) at most \(\max_{j\ge1}\delta_j/s_j\)
+for fixed thresholds and positive scales. The four endpoint bounds of
+\hyperref[full:S1.1]{S1.1}(b) hold with these radii and \(\delta_D=\delta_0\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S1.3}
+Apply \hyperref[full:S1.2]{S1.2}(a) to the \(N\) measured entries with known widths \(w_{ab}\).
+With probability at least \(1-\alpha\), both matrices lie in
+\[
+ \mathcal C=\{H\succeq0:H_{11}=1,\ |H_{ab}-\widehat G_{ab}|\le r_{ab}\},
+ \qquad r_{ab}=w_{ab}\sqrt{\log(2N/\alpha)/(2n)} .
+\]
+In fact \(\widehat G\) belongs by construction. Counting symmetric
+entries with their multiplicity in a squared Frobenius norm yields
+\(\|G-\widehat G\|_{\rm op}\le\epsilon=(\sum_{ab}r_{ab}^2)^{1/2}\).
+Only one radius is needed since one matrix is the center.
+
+Positive semidefiniteness
+allows all the following quadratic calculations, even if \(H\) is
+represented only as a Gram matrix, by quotienting zero-norm vectors.
+Compactness of the closed bounded box and continuity of these
+operations and of the least eigenvalue ensure attainment of
+\[
+ \lambda=\min_{H\in\mathcal C}\lambda_{\min}(\Sigma_H),\quad
+ B_j=\max_{H\in\mathcal C}\mathbb E_H\|Y_j\|^2,\quad
+ M=\max_{H\in\mathcal C}\|\mu_H\|.
+\]
+
+Suppose \(\lambda>0\) and \(1\le d\le p\), with arbitrary affine layer
+installation. Fix either ordering \(H,H'\) of \(G,\widehat G\).
+For \(U^\top U=I_d\) let \(A=\Sigma_H^{-1/2}U\) and use the code
+\(z_H=A^\top(X-\mu_H)\). Since \(A^\top\Sigma_H A=I_d\), \(A\) is
+injective, whence \(A^\top\Sigma_{H'}A\succ0\). Define
+\[
+ R_{\rm map}=(A^\top\Sigma_{H'}A)^{-1/2},\qquad A'=AR_{\rm map},\qquad
+ U'=\Sigma_{H'}^{1/2}A'.
+\]
+Then \(U'^\top U'=I_d\). The new centered code is
+\(z_{H'}=R_{\rm map}^\top z_H+R_{\rm map}^\top A^\top(\mu_H-\mu_{H'})\).
+This invertible affine substitution preserves exactly the readable
+affine functions. Compose the readout with the inverse substitution
+to retain the old function, including the translation in its bias.
+The same change works for all tasks at once. Reversing \(H,H'\)
+constructs a correspondence from every frame at the other end.
+Explicitly an original readout \(b+C^\top z_H\) becomes
+\[
+ b-C^\top A^\top(\mu_H-\mu_{H'})
+       +C^\top R_{\rm map}^{-\top}z_{H'}.
+\]
+The column spaces of \(A\) and \(A'\) coincide. Consequently the
+frame pair admits the very same physical predictors in the reverse
+direction too, even when rewhitening back gives a rotated frame.
+
+For a target \(Y_j\) write an optimal predictor as \(b+L^\top X\) in
+raw coordinates. The least-squares residual is orthogonal to constants
+and to its fitted prediction, by taking derivatives along those
+directions in the available affine span. Thus
+\(b=\mathbb E_HY_j-L^\top\mu_H\) and the fitted second moment is at
+most \(B_j\). Consequently
+\[
+ \lambda\|L\|_F^2\le\tr(L^\top\Sigma_HL)\le B_j,\qquad
+ \|b\|\le\sqrt{B_j}+M\sqrt{B_j/\lambda}.
+\]
+For residual coordinate \(k\) let \(v_k\) contain \(b_k\), column \(k\)
+of \(L\), and \(-e_k\) in the \(Y_j\) block, with zeros elsewhere.
+Its risk contribution is \(v_k^\top H v_k\). The difference for the
+unchanged physical prediction across the two laws is bounded by
+\[
+\begin{aligned}
+ \left|\sum_k v_k^\top(H'-H)v_k\right|
+ &\le\epsilon(\dim Y_j+\|L\|_F^2+\|b\|^2)\\
+ &\le\epsilon\{\dim Y_j+B_j/\lambda+
+                  B_j(1+M/\sqrt\lambda)^2\}=:\delta_j .
+\end{aligned}
+\]
+The optimum after refitting is no worse than the transferred prediction.
+Using this comparison in both directions bounds the absolute difference
+of the refitted risks by \(\delta_j\). Keeping the old predictor on
+the new law therefore costs at most \(2\delta_j\) above its new optimum,
+by interposing the original fitted risk.
+In particular, to bound \(R\) by \(R'+\delta_j\), apply the same
+coefficient estimates to the optimizer at \(H'\) and evaluate it
+at \(H\) using the common affine space.
+
+Take \(D=R_0\) for the optimized primary risk. Every frame on either
+side has a partner with \(D\) changed by at most \(\delta_0\).
+Taking infima in each direction shows that the floors differ by at
+most \(\delta_0\), so corresponding excesses differ by at most
+\(2\delta_0\). Every frame in the empirical \(e-2\delta_0\) band can
+therefore be moved into the population \(e\) band, and each population
+\(e\)-frame into the empirical \(e+2\delta_0\) band. The utility error
+is at most \(\delta_j\) for \(-R_j\), or \(\max_j\delta_j/s_j\)
+for the weakest standardized margin by \hyperref[full:S1.2]{S1.2}(b). The same frame
+correspondence applies before taking either endpoint in \hyperref[full:S1.1]{S1.1}(b).
+Choosing a different frame for each task would invalidate that argument.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:S1.3:2}
+
+
+\stepid{d}
+Even with \(p=d=1\), for every \(t\in(0,1)\) and \(n\ge1\)
+a nonempty population class can have an empty empirical counterpart
+on an event of probability \((1-t)^n\).
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:S1.3:2}
+For \(p=d=1\), \(X\sim\operatorname{Bernoulli}(t)\), \(0<t<1\), and
+\(Y_0=X\), the identity \(X^2=X\) gives variance \(t(1-t)>0\).
+The population slope \(1/\sqrt{t(1-t)}\) is feasible. With one draw
+per source the all-zero record occurs with probability \((1-t)^n\).
+Its empirical variance is zero under every slope, so the empirical
+whitened class is empty. In this event \(\lambda>0\) cannot be
+certified. A known structural support can be reduced to a fixed basis
+before applying the argument. Restricted slopes or skips require
+a separate check that every frame has a legal partner with the same
+column space in both directions and free heads. Rank-changing or only
+approximately corresponding classes are outside this guarantee.
+\end{proof}
+\returnlink{S1.3}{\hyperref[sec:library]{Main text, p.~\pageref*{sec:library}}}
+
+\entry{S2.1}{Confidence bounds for spectral and implemented efficiency}
+Condition on the frozen history. Permit all rank-\(d\) projections,
+\(1\le d<p\), and unpenalized affine heads. Each of \(n\) conditionally
+independent identically distributed sources supplies its predetermined
+weighted Gram matrix of \(z=(1,X,X',F,Y)\), for common-coordinate
+history and future features, external primary target and authorized
+task. Include paired risk and utility differences of a previously
+frozen finite library. For the resulting \(N\) scalar columns with known
+widths \(w_l\),
+use \(n\ge1\), \(0<\alpha<1\) and
+\(r_l=w_l\sqrt{\log(2N/\alpha)/(2n)}\). For the Gram entries intersect
+the intervals with \(H\succeq0,\ H_{11}=1\), obtaining the compact
+set \(\mathcal C\) of \hyperref[full:S1.3]{S1.3}(a) around the empirical matrix \(\hat H\).
+For each \(H\in\mathcal C\), center \(X,X'\) separately and apply the same history
+inverse square root \(\operatorname{Cov}_H(X)^{-1/2}\) to both, giving
+\(h,h'\). Require a strictly positive least history eigenvalue uniformly
+on the set. Form
+\[
+\begin{aligned}
+ K&=\operatorname{Cov}(h,F)\operatorname{Cov}(F,h),&
+ C&=\operatorname{Cov}(h,Y)\operatorname{Cov}(Y,h),\\
+ T&=\mathbb E hh'^\top,& V&=\mathbb E h'h'^\top .
+\end{aligned}
+\]
+Write \(k_i\) for descending eigenvalues of \(K\), \(g=k_d-k_{d+1}\)
+and \(P\) for the leading projector when \(g>0\). For each defined
+quantity set \(r(f)=\max_{\mathcal C}\|f(H)-f(\hat H)\|\), using
+Frobenius norm for matrices. Hats denote values at \(\hat H\).
+To track the cross-block response define
+\[
+ G=T^\top PT+TPT^\top-V,\quad B=(I-P)GP,\quad L=(I-P)CP .
+\]
+In a \(K\)-eigenbasis put
+\([A,D]=\sum_{i\le d<j} A_{ji}D_{ji}/(k_i-k_j)\)
+for cross blocks.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S2.1}
+\stepid{a}
+With conditional probability at least \(1-\alpha\), all scalar population means
+are within \(r_l\) of their estimates and the true Gram matrix belongs
+to \(\mathcal C\). Under the uniform positivity condition above and
+\(\hat g>2r(K)\), every member satisfies
+\[
+ g\ge\hat g-2r(K)>0,\qquad \|P-\hat P\|_F\le2r(K)/\hat g .
+\]
+The radii \(r(f)\) for \(f=K,B,L,[L,B],[B,B],[L,L]\) are finite,
+attained, and admit certified outer bounds for inputs supplied with
+arbitrarily fine enclosures. For a fixed law with
+positive history covariance and positive gap, in fixed dimension with
+bounded widths, they are \(O(\max_l r_l)\) on coverage as the widths
+of the confidence intervals vanish, even for repeated eigenvalues
+within the two blocks.
+
+\stepid{b}
+Enclose \([L,B],[B,B],[L,L]\) by \([a,b],[l_B,u_B],[l_L,u_L]\),
+respectively. If \(l_B,l_L>0\), then the first-order efficiency
+\[
+ \frac{[L,B]}{\sqrt{[B,B][L,L]}}
+\]
+lies between the smallest and largest quotients of one endpoint of
+\([a,b]\) by one endpoint of \([\sqrt{l_Bl_L},\sqrt{u_Bu_L}]\).
+A strict sign requires the interval to exclude zero.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S2.1}
+Apply \hyperref[full:S1.2]{S1.2}(a) to all columns jointly. The population Gram matrix
+is positive semidefinite with constant entry one, hence belongs to
+the intersection on coverage.
+The Rayleigh variational formula bounds the displacement of each
+ordered eigenvalue by \(r(K)\). If \(\hat g>2r(K)\), every member has
+\(g\ge\hat g-2r(K)>0\).
+
+In the empirical eigenbasis the mass of \(P\) below the cutoff equals
+\(d-\tr(P\hat P)=\|P-\hat P\|_F^2/2\). The same mass is missing above
+the cutoff. Pricing the missing mass at \(\hat k_d\) and the acquired
+mass at most at \(\hat k_{d+1}\), then using optimality of \(P\) for \(K\),
+gives
+\[
+ \tfrac{\hat g}{2}\|P-\hat P\|_F^2
+ \le\langle\hat K,\hat P-P\rangle_F
+ \le\langle\hat K-K,\hat P-P\rangle_F
+ \le r(K)\|\hat P-P\|_F .
+\]
+Thus \(\|P-\hat P\|_F\le2r(K)/\hat g\), including zero displacement.
+
+To avoid any arbitrary choice inside repeated
+eigenspaces let \(\Pi Z=(I-P)ZP\) and
+\[
+ \mathcal A Z=Z-\Pi Z+\Pi\big((\Pi Z)K-K(\Pi Z)\big).
+\]
+In that basis the multipliers of \(\mathcal A\) are \(k_i-k_j\)
+on the cross block and \(1\) elsewhere. Consequently
+\([A,D]=\langle A,\mathcal A^{-1}D\rangle_F\). The projection bound
+applied to any two members gives continuity of \(P\), so the original
+coordinate matrices \(B,L\) and the three invariant scalars
+\([L,B],[B,B],[L,L]\) have finite attained radii.
+
+Equivalently, set \(W=\mathcal A^{-1}B\) and \(Z=W+W^\top\).
+The definition of \(\mathcal A\) makes \(W\) a lower cross block with
+entries \(B_{ji}/(k_i-k_j)\). Thus \(Z=ZP+PZ\) and
+\(KZ-ZK=PG-GP\), by checking the two cross blocks and the zero
+diagonal blocks. Conversely these equations determine \(Z\),
+since the first forces both diagonal blocks to vanish and the
+second determines each cross entry by a nonzero gap. Summing the
+two transpose contributions yields \(\tr(ZC)/2=[L,B]\).
+Replacing \(C\) by \(G\) gives \([B,B]\), and using \(C\) in place of
+\(G\) in the defining equation gives the response for \([L,L]\).
+
+For the rate let \(h_*=\max_l r_l\). Count both copies of off-diagonal
+entries in a full Gram matrix of \(N_G\) entries. Every member is within
+\(2\sqrt{N_G} h_*\) of the true matrix on the coverage event. In fixed
+dimension with bounded widths, positive true support and fixed true
+gap, the support and gap have positive uniform lower bounds once
+\(h_*\) is small. Indeed centering is polynomial in the entries, and
+for positive roots \(S,R\),
+\(S(S-R)+(S-R)R=S^2-R^2\). Taking the Frobenius pairing with
+\(S-R\) yields
+\[
+ \|S-R\|_F\le
+ \frac{\|S^2-R^2\|_F}{\lambda_{\min}(S)+\lambda_{\min}(R)} .
+\]
+Use \(S^{-1}-R^{-1}=S^{-1}(R-S)R^{-1}\) for inverse roots.
+The product difference \(AB-A'B'=(A-A')B+A'(B-B')\) now gives
+\(O(h_*)\) errors up to \(K\), hence the claimed positive gap by
+eigenvalue perturbation. The projector inequality and the same
+product estimate continue the rate through \(\mathcal A\). Its
+inverse norm is at most \(1/\min(1,g)\), so the inverse identity
+gives \(O(h_*)\) for the three scalars too. No within-block gap occurs.
+
+For certified outer bounds one may add the unknown positive square root,
+its inverse, an orthogonal sorted eigenframe and the solutions of the
+linear equations for \(\mathcal A\) as variables. Bounds on entries
+come from the moment box, positivity and gap bounds, and orthogonality.
+All constraints then have closed polynomial descriptions. Subdivide a
+bounded containing box with outward interval arithmetic, discarding
+only boxes certified infeasible. For exact input data that permit
+arbitrarily fine enclosures, any persistent excess in an upper bound
+would yield a convergent subsequence of retained boxes of vanishing
+diameter. Their limit satisfies every closed constraint and contradicts
+the true maximum. This also permits conservative finite enclosures
+before convergence. Empty sets or unresolved strict tests give no
+spectral decision.
+
+For intervals \([l_B,u_B],[l_L,u_L]\) enclosing \([B,B]\) and
+\([L,L]\) with positive lower endpoints, the denominator of
+\[
+ \frac{[L,B]}{\sqrt{[B,B][L,L]}}
+\]
+is in \([\sqrt{l_Bl_L},\sqrt{u_Bu_L}]\). Divide both endpoints of
+the numerator interval by both of these endpoints and take the
+smallest and largest of the four values, as proved in \hyperref[full:S2.2]{S2.2}(b).
+Certify a direction only when the entire result has one strict sign.
+\end{proof}
+
+Let \(*\) be the implemented candidate and \(0\) the baseline. At a
+given weight \(\tau>0\), use the paired columns and add any certified
+absolute implementation error to the corresponding radius by the
+triangle inequality. Write
+\[
+ D_k-D_*\in[l_k,h_k],\qquad U_k-U_0\in[a_k,b_k],
+\]
+where \(D_*\) here denotes the candidate risk. Its self-difference
+is exactly zero. Both rows belong to the
+library. For each paired difference the total radius is
+\(r_l+b_l^{\rm impl}\), using the certified error bound
+\(b_l^{\rm impl}\ge0\) (zero for an exact measurement).
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:S2.1:2}
+
+
+\stepid{c}
+On the same event the implemented opportunity in this library obeys
+\[
+ \max_{h_k\le0}a_k\ \le\
+ \max_{D_k\le D_*}(U_k-U_0)\ \le\ \max_{l_k\le0}b_k .
+\]
+If the left bound is positive, the efficiency, defined as \(U_*-U_0\)
+divided by this opportunity, is bounded by the four endpoint quotients
+using \([a_*,b_*]\) and the displayed bounds. If
+\[
+ D_*-D_0=\chi\tau^2+o(\tau^2),\qquad U_*-U_0=a\tau+o(\tau),
+ \qquad \chi>0,\quad a\ne0,
+\]
+and the respective total radii are \(o(\tau^2)\) and \(o(\tau)\),
+then both signs are certified for all sufficiently small positive
+weights on their respective coverage events.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:S2.1:2}
+The triangle inequality adds the implementation radius. Since
+\(D_*-D_*=0\) identically, set its interval to \([0,0]\).
+Indeed the inner rows are feasible and every feasible row lies in
+the outer set. The candidate belongs to both. The baseline itself
+need not be feasible. Only a positive lower bound on opportunity
+permits four-corner division of the interval for \(U_*-U_0\) by this
+opportunity interval. This comparison cannot upper-bound a larger
+unobserved class of projections.
+
+For a true paired difference \(f\) with \(f/\tau^j\to A\ne0\) and
+total radius \(r=o(\tau^j)\), coverage puts the entire reported
+interval between \(f-2r\) and \(f+2r\). These have the sign of \(A\)
+eventually. Apply this with \(j=2,A=\chi>0\) for primary cost and
+\(j=1,A=a\ne0\) for utility. These are separate coverage events as
+\(\tau\) varies. Simultaneous statements require counting a fixed
+family jointly or another uniform argument. Missing labels or
+uncontrolled optimization errors prevent the affected decision.
+\end{proof}
+\returnlink{S2.1}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+
+\entry{S2.2}{Common ascent under uncertainty about active tasks}
+Fix common writable coordinates, known \(H\succ0\) and a finite nonempty
+task set. Write \(m_i\) for the origin value of the margin function
+\(M_i\), \(a_i=H^{-1/2}\nabla M_i(0)\), \(I=\arg\min_i m_i\), and
+\(\rho=\operatorname{dist}(0,\operatorname{conv}\{a_i:i\in I\})\).
+Assume authorized independent identically distributed source records
+with these means, conditionally on frozen history. Use \(n\ge1\) sources and all \(N\) scalar
+entries of known widths \(w_l\). For \(0<\alpha<1\) take
+\(r_l=w_l\sqrt{\log(2N/\alpha)/(2n)}\) and set
+\[
+ d_m=\max_i r_{m_i},\qquad
+ d_g=\max_i\Big(\sum_k r_{a_{ik}}^2\Big)^{1/2}.
+\]
+Let \(J=\{i:\hat m_i\le\min_j\hat m_j+2d_m\}\), and let \(v\) be the
+nearest point to zero in \(\operatorname{conv}\{\hat a_i:i\in J\}\).
+Hats denote source averages.
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:S2.2}
+\stepid{a}
+With conditional probability at least \(1-\alpha\) all errors obey
+\(|m_i-\hat m_i|\le d_m,\ \|a_i-\hat a_i\|\le d_g\).
+These inequalities imply \(I\subseteq J\) and
+\[
+ (\|v\|-d_g)_+\le\rho\le\max_{i\in J}\|\hat a_i\|+d_g .
+\]
+If \(\|v\|>d_g\), the common unit direction \(v/\|v\|\) pairs with
+every active \(a_i\) by at least \(\|v\|-d_g\). The corresponding
+physical direction is \(H^{-1/2}v/\|v\|\).
+A zero lower bound is possible even if \(\rho>0\).
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:S2.2}
+Apply \hyperref[full:S1.2]{S1.2}(a) to the scalar records. Squaring and summing coordinate errors gives simultaneous bounds
+\(|m_i-\hat m_i|\le d_m,\ \|a_i-\hat a_i\|\le d_g\). For \(i\in I\)
+and every \(j\),
+\(\hat m_i\le m_i+d_m\le m_j+d_m\le\hat m_j+2d_m\).
+Hence \(I\subseteq J=\{i:\hat m_i\le\min_j\hat m_j+2d_m\}\).
+
+Let \(v\) minimize squared norm over the compact convex hull of
+\(\hat a_i,\ i\in J\). Differentiating the squared norm on the segment
+from \(v\) towards \(\hat a_i\) at its left endpoint yields
+\(\langle\hat a_i,v\rangle\ge\|v\|^2\). For \(i\in I\) this gives
+\(\langle a_i,v\rangle\ge(\|v\|-d_g)\|v\|\). The same inequality
+holds for every convex combination of true active rows. Apply
+Cauchy--Schwarz at their minimum-norm point when \(\|v\|>d_g\)
+and use nonnegativity otherwise. Any one true active row supplies
+the upper bound, giving
+\[
+ (\|v\|-d_g)_+\le\rho\le\max_{i\in J}\|\hat a_i\|+d_g .
+\]
+If \(\|v\|>d_g\), the common unit direction \(v/\|v\|\) pairs with
+every active \(a_i\) by at least \(\|v\|-d_g\). The corresponding
+physical direction is \(H^{-1/2}v/\|v\|\).
+
+A zero lower bound does not prove balance. In one dimension take
+\(H=1\), margins \(0,t\) with \(t>0\), and gradients \(1,-1\).
+Use exact observations and a conservative known margin width
+\(t\sqrt{2n/\log(2N/\alpha)}\), giving \(d_m=t\).
+Then \(I=\{1\}\subsetneq J=\{1,2\}\) and \(v=0\) although \(\rho=1\).
+A zero upper bound would prove balance. Gradients of heads profiled
+on the same sample need separate error control before this test.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{lemma}\label{claim:S2.2:2}
+
+
+\stepid{b}
+On any event with simultaneous bounds \(x\in[a,b]\), \(y\in[c,d]\)
+and \(c>0\), the ratio \(x/y\) lies between the minimum and maximum of
+\(\{a/c,a/d,b/c,b/d\}\). The rule withholds a ratio if \(c\le0\).
+\end{lemma}
+\begin{proof}\phantomsection\label{deriv:S2.2:2}
+At fixed positive denominator the ratio increases in the numerator. At each fixed numerator endpoint
+it is monotone in the denominator, with direction determined by that
+endpoint's sign. Thus its range is enclosed by the extrema of
+\(\{a/c,a/d,b/c,b/d\}\). For \(c\le0\) withhold this ratio and retain
+the unscaled differences.
+\end{proof}
+\returnlink{S2.2}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+
+\entry{S2.3}{A feasible improvement beyond the best linearized margin}
+Fix the training history, a writable ball \(\|x\|\le r\) and a
+certified population stationary point of the primary risk \(D\) at
+zero. For a finite nonempty task set write \(m_i=(c_i-R_i)/s_i\),
+\(s_i>0\), using the same code and coexisting heads. Each source
+supplies a predetermined weighted Gram matrix including the constant,
+readable features and labels. For fixed heads include the actual
+predictions as well. Each entry \(g(x)\) is \(C^3\) on a neighborhood
+of the ball with known uniform derivative bounds \(B_{g,k}\) through
+order three in multilinear operator norm.
+
+The only new observations are the origin entries and their first and
+second derivatives from \(n\) conditionally independent identically
+distributed sources.
+For \(n\ge1\), assume known widths \(w_l\) for the \(N\) scalar records.
+Let \(G\) be the mean Gram matrix. Use fixed predictions or refit
+free affine heads with \(z\) denoting the constant and readable features
+after removing known redundancies. Write
+\[
+ a_i=m_i(0),\qquad p_i=\nabla m_i(0),\qquad
+ Q_i=\nabla^2m_i(0),\qquad H=\nabla^2 D(0) .
+\]
+Use hats for substitution of empirical origin moments and derivatives.
+For a label \(Y\) and fixed-head output \(F\), use
+\(\tr(G_{FF}-G_{FY}-G_{YF}+G_{YY})\). With a refitted head, use
+\(\tr(G_{YY}-G_{Yz}G_{zz}^{-1}G_{zY})\) only under the rank condition
+below. These formulas apply to the primary prediction and each task.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S2.3}
+\stepid{a}
+For \(0<\alpha<1\), with conditional probability at least \(1-\alpha\),
+all origin means are in their empirical intervals of radii
+\(w_l\sqrt{\log(2N/\alpha)/(2n)}\). For \(k=0,1,2\), enlargement by
+\(rB_{g,k+1}\) covers the corresponding derivatives throughout the
+ball. Use \(B_{g,3}\) directly at order three. Impose symmetry and
+known derivative constraints on both boxes. For refitting, require
+\(G_{zz}\succeq\lambda I\), \(\lambda>0\), throughout both boxes and
+at the empirical center. The following simultaneous bounds admit
+finite enclosures by maximizing over the respective boxes.
+\[
+ \begin{aligned}
+ |a_i-\hat a_i|&\le\delta_i,& \|p_i-\hat p_i\|&\le\epsilon_i,\\
+ \|Q_i-\hat Q_i\|_{\rm op}&\le\kappa_i,&
+ \|H-\hat H\|_{\rm op}&\le\kappa_D,\\
+ \|D^3m_i(x)\|_{\rm op}&\le L_i,& \|D^3D(x)\|_{\rm op}&\le L_D .
+ \end{aligned}
+\]
+In particular
+\(\arg\min_i a_i\subseteq
+ \{i:\hat a_i-\delta_i\le\min_j(\hat a_j+\delta_j)\}\).
+
+\stepid{b}
+For every \(\|x\|\le r\), put
+\(T_i(x)=\hat a_i+\hat p_i^\top x+x^\top\hat Q_i x/2\). Then
+\[
+\begin{aligned}
+ |m_i(x)-T_i(x)| &\le E_i(x)
+   =\delta_i+\epsilon_i\|x\|+\kappa_i\|x\|^2/2+L_i\|x\|^3/6,\\
+ |D(x)-D(0)-x^\top\hat Hx/2| &\le E_D(x)
+   =\kappa_D\|x\|^2/2+L_D\|x\|^3/6 .
+\end{aligned}
+\]
+Suppose \(H_-=\hat H-(\kappa_D+L_Dr/3)I\succ0\).
+For any \(e>0\), every \(x\) in
+\(K_e=\{x:\|x\|\le r,\ D(x)-D(0)\le e\}\) satisfies
+\(x^\top H_-x\le2e\) and
+\(\|x\|\le R=\min(r,\sqrt{2e/\lambda_{\min}(H_-)})\).
+For any task probability vector \(w\) let \(v=\sum_i w_i\hat p_i\).
+Then on \(K_e\)
+\[
+ \min_i(a_i+p_i^\top x)
+ \le C_w:=\sum_iw_i(\hat a_i+\delta_i+R\epsilon_i)
+                 +\sqrt{2e}\|H_-^{-1/2}v\|.
+\]
+
+\stepid{c}
+For the same \(e,w\), any one writable point \(\|x_*\|\le r\) with
+\[
+ x_*^\top\hat Hx_*/2+E_D(x_*)\le e,\qquad
+ \min_i(T_i(x_*)-E_i(x_*))>C_w
+\]
+belongs to \(K_e\) and satisfies
+\[
+ \sup_{x\in K_e}\min_i m_i(x)\ \ge\
+ \min_i m_i(x_*)\ >\ C_w\ \ge\
+ \sup_{x\in K_e}\min_i(a_i+p_i^\top x).
+\]
+The event is simultaneous in the points, weights and budgets.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S2.3}
+The origin entries are integrable by their bounded
+ranges. Along a unit direction each successive difference quotient
+is dominated by the next derivative bound. The mean-value bound
+also supplies an integrable envelope for values on the ball.
+Difference quotients along rational steps give measurable derivatives.
+Applying dominated convergence at each order and using continuity in
+finite-dimensional coordinates gives
+\(D^k\mathbb E g=\mathbb E D^k g\) through order three.
+By \hyperref[full:S1.2]{S1.2}(a) all \(N\) origin scalar observations of known widths \(w_l\)
+have simultaneous radii \(w_l\sqrt{\log(2N/\alpha)/(2n)}\) about their
+empirical means. For \(k=0,1,2\), integration on the radial segment gives
+\[
+ \|D^k\mathbb Eg(x)-D^k\mathbb Eg(0)\|_{\rm op}
+ \le B_{g,k+1}\|x\|.
+\]
+Enlarge each interval by this amount, using \(r\) for the whole ball.
+Intersect with symmetry and the known closed derivative constraints,
+using \(B_{g,3}\) directly for the third derivatives. Keep separate
+origin and path boxes. The same event of probability at least
+\(1-\alpha\) covers every path point.
+
+Write \(G\) for the population Gram matrix. With fixed prediction
+\(F\) of label \(Y\), the risk is the linear function
+\(\tr(G_{FF}-G_{FY}-G_{YF}+G_{YY})\).
+For a refitted head take \(z\) to include the constant and readable
+features after removing known redundancies. Put \(B=G_{zz}\),
+\(C=G_{Yz}\), \(A_0=G_{YY}\). Require \(B\succeq\lambda I\) for
+some common \(\lambda>0\) over both boxes and at the empirical center.
+Expansion gives
+\[
+ \mathbb E\|Wz-Y\|^2=\tr(A_0-CB^{-1}C^\top)+
+ \tr\big((W-CB^{-1})B(W-CB^{-1})^\top\big).
+\]
+Free heads attain the first term simultaneously at \(CB^{-1}\)
+for their respective labels. For \(d_z=\dim z\),
+\(b=\det B\ge\lambda^{d_z}>0\). The profiled risk is \(A/b\) with
+\(A=\tr(A_0)b-\tr(C\operatorname{adj}(B)C^\top)\).
+Replace \(A\) by \((c_i b-A)/s_i\) for a margin.
+
+Label direction positions by a set \(S\) of size at most three,
+allowing repeated direction vectors. For \(v=A/b\), the product rule
+on \(bv=A\) gives the mixed derivatives recursively as
+\[
+ v_S=\frac{A_S-\sum_{\varnothing\ne R\subseteq S}
+                        b_R v_{S\setminus R}}{b}.
+\]
+Indeed each new derivative acts on either factor, partitioning the
+subsets according to membership of the new position. The determinants
+and minors are finite sums of products governed by the same rule.
+The recursion therefore gives continuous rational functions of just
+the input derivatives through the requested order. It avoids treating
+sample-fitted heads as independent observations.
+
+For clarity, a point in the derivative box need not encode an entire
+function. At the evaluation point assign a scalar value \(g_0\) and
+symmetric \(k\)-linear forms \(g_k\) for orders \(1\le k\le3\).
+The polynomial \(g_0+\sum_{k=1}^3g_k[y,\ldots,y]/k!\) in the local
+increment \(y\) realizes these derivatives at zero. In its degree-\(k\)
+term the \(k!\) permutations in the derivative have equal values by
+symmetry, and derivatives of all other degrees vanish there. Applying
+the recursion to these polynomials therefore gives exactly the same
+derivatives as any realization with the same input values and forms.
+At the origin, order two suffices. This representation can enlarge
+the set of possibilities, which preserves upper error bounds.
+
+At zero put \(a_i=m_i(0),\ p_i=\nabla m_i(0),\
+Q_i=\nabla^2m_i(0),\ H=\nabla^2D(0)\). Use hats for empirical
+substitution. Take the maximum errors relative to these centers over
+the origin box, in absolute, Euclidean and operator norms as appropriate,
+giving \(\delta_i,\epsilon_i,\kappa_i,\kappa_D\). Take \(L_i,L_D\)
+to bound third derivative norms over the path box. These maxima are
+finite by compactness of the boxes times the unit balls of directions.
+For a constructive enclosure bound polynomial derivatives by interval
+products. If \(\bar A_k,\bar b_k\) bound the order \(k\) derivatives
+on unit directions, the recursion gives
+\[
+ V_0=\bar A_0/\lambda^{d_z},\qquad
+ V_k=\frac{\bar A_k+\sum_{j=1}^k\binom{k}{j}\bar b_j V_{k-j}}
+                 {\lambda^{d_z}}
+\]
+as bounds for \(|v_S|\). Subtract the empirical value before bounding
+component errors. The Euclidean norm of all component errors also
+bounds the tensor operator-norm error. A subbox center's least
+eigenvalue minus its Frobenius half-width bounds the spectrum from
+below. Subdivide outwards as in \hyperref[full:S2.1]{S2.1}(a) if needed. On bounded closed
+record regions with denominator bounded away from zero, the existence
+of a candidate attaining or exceeding a threshold is a compact
+projection of closed constraints. Countable exhaustion by record
+bounds and positive lower bounds \(1/k\) gives measurable tests.
+Empty boxes or uncertified inverses require abstention.
+Finally, if \(a_i=\min_j a_j\), then
+\(\hat a_i-\delta_i\le a_i\le a_j\le\hat a_j+\delta_j\) for all \(j\),
+so the true active set is contained in
+\(\{i:\hat a_i-\delta_i\le\min_j(\hat a_j+\delta_j)\}\).
+
+For \(f=D,m_i\) put \(F(t)=f(tx)\). Differentiate
+\[
+ \frac{d}{dt}\big(F(t)+(1-t)F'(t)+(1-t)^2F''(t)/2\big)
+       =(1-t)^2F'''(t)/2 .
+\]
+Integrating from zero to one with \(|F'''(t)|\le L_f\|x\|^3\)
+bounds the second-order Taylor remainder by \(L_f\|x\|^3/6\).
+For \(T_i(x)=\hat a_i+\hat p_i^\top x+x^\top\hat Q_i x/2\)
+the three coefficient errors now give
+\[
+\begin{aligned}
+ |m_i(x)-T_i(x)| &\le E_i(x)
+   =\delta_i+\epsilon_i\|x\|+\kappa_i\|x\|^2/2+L_i\|x\|^3/6,\\
+ |D(x)-D(0)-x^\top\hat Hx/2| &\le E_D(x)
+   =\kappa_D\|x\|^2/2+L_D\|x\|^3/6 .
+\end{aligned}
+\]
+The primary constant cancels and its true gradient is certified zero.
+Empirical stationarity alone would not justify deleting it.
+
+Since \(\|x\|^3\le r\|x\|^2\), put
+\(H_-=\hat H-(\kappa_D+L_Dr/3)I\). If \(H_-\succ0\), each point of
+\(K_e=\{x:\|x\|\le r,\ D(x)-D(0)\le e\}\), \(e>0\), satisfies
+\(x^\top H_-x\le2e\), hence
+\(\|x\|\le R=\min(r,\sqrt{2e/\lambda_{\min}(H_-)})\).
+For simplex weights \(w_i\), let \(v=\sum_i w_i\hat p_i\).
+A minimum is at most the weighted mean. Apply the gradient errors
+using \(R\) and bound \(v^\top x\) by pairing
+\(H_-^{-1/2}v\) with \(H_-^{1/2}x\). We obtain
+\[
+ \min_i(a_i+p_i^\top x)
+ \le C_w:=\sum_iw_i(\hat a_i+\delta_i+R\epsilon_i)
+                 +\sqrt{2e}\|H_-^{-1/2}v\|.
+\]
+
+If one writable \(x_*\) in the ball satisfies
+\(x_*^\top\hat Hx_*/2+E_D(x_*)\le e\), it belongs to \(K_e\).
+If in addition \(\min_i(T_i(x_*)-E_i(x_*))>C_w\), the task lower
+bounds imply
+\[
+ \sup_{x\in K_e}\min_i m_i(x)\ \ge\
+ \min_i m_i(x_*)\ >\ C_w\ \ge\
+ \sup_{x\in K_e}\min_i(a_i+p_i^\top x).
+\]
+Both suprema use the same true feasible set. Subtracting the same
+baseline \(\min_i a_i\) preserves strictness. All points, weights and
+budgets share the same event, allowing measurable choices after seeing
+the records. Joint task success additionally requires every true margin
+to reach its threshold.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:S2.3:2}
+For \(r>0\), \(0<b<1\), a single writable scalar \(x\in[-r,r]\),
+the code \((x,x^2)\), and fixed heads predicting the two coordinates,
+take primary label zero and independent task signs of mean
+\(\mu\in[b,1)\). At unit task threshold and scale the test in (c)
+succeeds with probability at least \(1-\alpha\) simultaneously for
+\(0<e\le r^2,\ 8r\sqrt e<b\), using
+\(n\ge\lceil32\log(2N/\alpha)/b^2\rceil\) sources with \(N=45\).
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:S2.3:2}
+On \([-r,r]\), \(r>0\), a common writable code \((x,x^2)\) can be
+formed by applying the same scalar multiplier twice to input one.
+Take fixed heads reading the two coordinates, primary label zero,
+and independent source labels \(Y\in\{-1,1\}\) with mean
+\(\mu\in[b,1)\), \(0<b<1\). Using unit task threshold and scale gives
+\[
+ D(x)=x^2,\quad m(x)=1-\mathbb E(x^2-Y)^2=2\mu x^2-x^4,\quad
+ H=2,\quad a=p=0,\quad Q=4\mu .
+\]
+The row \((1,x,x^2,0,Y)\) supplies \(N=45\) columns from its fifteen
+upper triangular products and orders zero through two. Since \(Y^2=1\),
+the only random origin columns are \(Y,(xY)'=Y,(x^2Y)''=2Y\),
+of widths \(2,2,4\). Every product is a monomial of degree at most
+four with coefficient of magnitude at most one. On \(|x|<2r\)
+the \(j\)-th derivative of degree \(k\) is bounded by
+\(k!(2r)^{k-j}/(k-j)!\) for \(j\le k\) and zero otherwise.
+Thus for \(h=\sqrt{\log(2N/\alpha)/(2n)}\) one can use
+\[
+ \delta=\epsilon=\kappa_D=L_D=0,\quad
+ \hat Q=4\hat\mu,\quad \kappa=8h,\quad L=48r,\quad H_-=2,\quad C_1=0 .
+\]
+Here only the \(x^4\) term contributes a third derivative. If
+\(n\ge\lceil32\log(2N/\alpha)/b^2\rceil\), then \(h\le b/8\).
+On the event \(|\hat\mu-\mu|\le2h\), take \(x_*=\sqrt e\)
+for \(0<e\le r^2,\ 8r\sqrt e<b\). The primary upper bound equals
+\(e\), and the margin lower bound is
+\[
+ e(2\hat\mu-4h-8r\sqrt e)\ge e(2b-8h-8r\sqrt e)
+ \ge e(b-8r\sqrt e)>0 .
+\]
+Thus a single finite sample size suffices over this small-budget
+range. The constant task intercept and zero slope are essential to
+this sample calculation.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:S2.3:3}
+Primary observations alone can have identical transcript laws
+when the advantage of the true weakest margin over its linearization
+on the same budget set is \(2e-e^2>0\) in one world and zero in the
+other, for every \(0<e\le\min(1,r^2)\). Conversely a strict certificate
+in (c) can hold with nonzero gradient.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:S2.3:3}
+Hide the task label and all its feedback. Take \(Y=1\) in one world
+and \(Y=-1\) in the other. The visible row \((1,x,x^2,0)\)
+agrees at every \(x\), so coupling all initial data and randomness
+makes every adaptive visible history agree by induction. At the
+same \(0<e\le\min(1,r^2)\) the feasible interval is
+\([-\sqrt e,\sqrt e]\). Both linearized margins vanish. The first
+true margin \(2x^2-x^4\) increases in \(x^2\) up to one, giving
+supremum \(2e-e^2>0\). The second, \(-2x^2-x^4\), has supremum zero.
+Thus even the distinction between positive and zero improvement
+cannot be made from the primary history.
+
+Nor does a strict test certify exact gradient cancellation. With the
+same code, a fixed task head predicting \(x+x^2\) and label one gives
+\(m(x)=2x+x^2-2x^3-x^4\) with derivative \(2\) at zero. At
+\(t=\sqrt e\le r\) all observations can be exact and \(C_1=2t\).
+For a finite third derivative bound \(L\) and \(Lt<6\),
+\(2t+t^2-Lt^3/6>2t\). A strictly better nonlinear move is compatible
+with a nonzero first derivative. The test requires a certified
+writable ball, adequate supervision, the smoothness bounds and, when
+profiling, stable rank.
+\end{proof}
+\returnlink{S2.3}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+
+\entry{S3.1}{Partial sharing in a stationary exchange process}
+For an integer \(k\ge1\), \(0\le r<s<1\), set
+\[
+ T=\begin{pmatrix}0&sI_k\\rI_k&0\end{pmatrix},\qquad
+ Y=T^\top X+N\xi,\qquad N=(I-T^\top T)^{1/2},
+\]
+with independent standard Gaussian vectors \(X,\xi\) in \(\mathbb R^{2k}\).
+Repeat the step with fresh independent innovations.
+Take rank-\(k\) orthogonal projectors \(P,Q\) with
+\(\dim(\operatorname{ran}P\cap\operatorname{ran}Q)\ge k-b\),
+where \(0\le b\le k\) is an integer. The head observes \(PX\).
+For scalar task evaluation it also knows \(w=Z/\|Z\|\), for a fresh
+independent standard Gaussian vector \(Z\).
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S3.1}
+\stepid{a}
+The chain is stationary with jointly Gaussian consecutive states,
+identity marginal covariances and \(\mathbb EXY^\top=T\).
+The task law is rotation invariant with full spherical support.
+For every fixed rectangular \(W\), the optimal head for \(WY\) is
+\(u=WT^\top PX\), unique up to null sets. Every measurable
+finite-risk head obeys
+\[
+ \mathbb E\|f(PX)-WY\|^2
+ =\|W\|_F^2-\|WT^\top P\|_F^2+\mathbb E\|f(PX)-u\|^2 .
+\]
+
+\stepid{b}
+The minimum risk for \(Y\) is \(2k-ks^2\), attained only at
+\(P_0=\operatorname{diag}(I_k,0)\). For \(QY\), put
+\(h=(k+b)/2\), \(\omega=(k-b)\bmod 2\). The attained minimum is
+\[
+ k-\left[hs^2+(k-h)r^2-\omega(s-r)^2/4\right] .
+\]
+Every optimal pair satisfies \(P_{11}=Q_{22}\) and
+\(\tr P_{11}=h\). At \(b=k\) the unique pair is \(P_0,I-P_0\).
+At \(b=0\) and even \(k\), the optima are exactly
+\(P=Q=\operatorname{diag}(R,R)\) with \(R\) a rank-\(k/2\) orthogonal
+projector.
+
+\stepid{c}
+The average optimal risk for \(w^\top Y\) is
+\(\bar R(P)=1-\tr(PTT^\top)/(2k)\).
+Every optimal pair for \(QY\) satisfies
+\[
+ \bar R(P)-\bar R(P_0)=\frac{(s^2-r^2)(k-b)}{4k}.
+\]
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S3.1}
+For the standard
+product law in any dimension \(m\), the density
+\((2\pi)^{-m/2}\exp(-\|x\|^2/2)\) is unchanged by orthogonal
+substitution, whose absolute Jacobian is one. This applies also to
+the concatenated input and innovation. Coordinate sign changes
+give zero means and mixed second moments. For scalar density \(\phi\),
+\(\phi'=-x\phi\) and integration by parts give
+\(m_{2l}=(2l-1)m_{2l-2}\) since all polynomial boundary terms vanish.
+Thus \(m_2=1,\ m_4=3,\ m_8=105\). All linear forms are Gaussian
+by rotating to one coordinate. In particular the row \((X,Y)\) is
+jointly Gaussian with
+\[
+ \mathbb EXX^\top=I,\qquad\mathbb EXY^\top=T,\qquad
+ \mathbb EYY^\top=T^\top T+NN^\top=I.
+\]
+Equivalently the orthonormal rows of \([T^\top,N]\) extend to an
+orthogonal matrix, giving the same standard output law. Starting in
+this invariant law with a fixed transition kernel gives stationarity.
+
+Normalize another independent standard vector \(Z\) to \(w=Z/\|Z\|\).
+The exceptional origin has probability zero. Normalization commutes
+with orthogonal transformations. Each relatively open spherical
+patch has an inverse image containing an open cone segment of positive
+Gaussian measure. Thus the task law is rotation invariant with full
+spherical support. Sign changes and permutations, followed by taking
+the trace, give \(\mathbb Eww^\top=I/(2k)\).
+
+For a rank-\(k\) orthogonal projector \(P\) and arbitrary fixed
+rectangular \(W\), put \(u=WT^\top PX\). The reflection
+\((X,\xi)\mapsto((2P-I)X,-\xi)\) preserves the joint law and \(PX\)
+while sending \(WY\) to \(2u-WY\). A measurable head of finite risk
+is square integrable by \(\|f\|^2\le2\|f-WY\|^2+2\|WY\|^2\).
+Average the original squared error and its reflection. The two cross
+terms cancel, and the covariance identities above yield
+\[
+ \mathbb E\|f(PX)-WY\|^2
+ =\|W\|_F^2-\|WT^\top P\|_F^2+\mathbb E\|f(PX)-u\|^2 .
+\]
+Thus the displayed linear head is optimal among all measurable heads,
+and every optimizer equals it almost surely.
+
+For \(W=I\), the gain is \(kr^2+(s^2-r^2)\tr P_{11}\).
+Since \(0\preceq P_{11}\preceq I\), the largest gain is \(ks^2\).
+Equality forces every upper coordinate into the image of \(P\),
+exhausting its rank. The unique optimum \(P_0=\operatorname{diag}(I_k,0)\)
+gives risk \(2k-ks^2\).
+
+Now use \(W=Q\), another rank-\(k\) projector, imposing
+\(\dim(\operatorname{ran}P\cap\operatorname{ran}Q)\ge k-b\)
+for integer \(0\le b\le k\). The risk is \(k-\|PTQ\|_F^2\).
+Set \(X_1=P_{11},Y_2=Q_{22},C=(X_1+Y_2)/2,j=\tr C\),
+\(h=(k+b)/2,\ \omega=(k-b)\bmod 2\).
+The joint span has dimension at most \(k+b\). Extending it to that
+dimension gives a containing projector whose two diagonal block
+traces sum to \(k+b\), hence \(j\le h\).
+
+The eigenvalues of \(C\) lie in \([0,1]\). For fixed sum \(j\), moving
+mass from a smaller interior eigenvalue to a larger one until one
+reaches an endpoint increases their squared sum. Repetition gives
+\(\tr C^2\le\lfloor j\rfloor+(j-\lfloor j\rfloor)^2\).
+If \(h\) is half-integral and \(j\ge h-1/2\), put
+\(x=j-\lfloor h\rfloor\) and use \(x^2\le x/2\).
+Otherwise \(\tr C^2\le j\) suffices. Since
+\(\tr C^2=\tr(X_1Y_2)+\|X_1-Y_2\|_F^2/4\), both cases yield
+\[
+ \tr(X_1Y_2)+\tfrac14\|X_1-Y_2\|_F^2+(h-j)/2\le h-\omega/4.
+\]
+Let \(S\) exchange blocks, \(D_2\) project onto the lower one and
+\(L=SD_2\). Then \(\|PSQ\|_F^2\le k\) and
+\(\|PLQ\|_F^2=\tr(X_1Y_2)\) by cyclicity and idempotence. Also
+\(\langle PLQ,PSQ\rangle_F=\langle PL,SQD_2\rangle_F\)
+by the same identities and \(LD_2=L\). The latter inner product is
+at most \((\|PL\|_F^2+\|SQD_2\|_F^2)/2=j\).
+Expanding \(T=rS+(s-r)L\) gives
+\[
+ \|PTQ\|_F^2
+ \le kr^2+2r(s-r)h+(s-r)^2(h-\omega/4)
+ =hs^2+(k-h)r^2-\omega(s-r)^2/4 .
+\]
+Equality forces \(j=h,\ X_1=Y_2\) via the strictly positive coefficient
+\((s-r)^2\), including \(r=0\).
+
+For attainability put \(l=\lfloor(k-b)/2\rfloor\). Among the \(k\)
+paired coordinates take both axes for both projectors on \(l\) pairs,
+the upper axis for \(P\) and lower for \(Q\) on \(b\) pairs, the same
+positive diagonal line on \(\omega\) pairs and neither axis on the
+remaining \(l\) pairs. Each rank is \(k\), the intersection dimension
+is \(2l+\omega=k-b\) and the gain is
+\(l(s^2+r^2)+bs^2+\omega(s+r)^2/4\), exactly the bound. The minimum
+risk is \(k\) minus this gain. At \(b=k\), full diagonal block masses
+force the unique pair \(P_0,I-P_0\). At \(b=0\) and even \(k\), one
+has \(P=Q\) and equality forces \(\tr C^2=\tr C\), so the two equal
+blocks form a projector \(R\) of rank \(k/2\). Idempotence forces the
+off-diagonal blocks to vanish. Conversely every
+\(P=Q=\operatorname{diag}(R,R)\) of this kind attains the bound.
+
+Use \(W=w^\top\) with the task direction known to the head.
+Averaging (a) gives
+\(\bar R(P)=1-\tr(PTT^\top)/(2k)\).
+Every optimal pair in (b) has \(\tr P_{11}=h\). Subtraction therefore
+gives
+\[
+ \bar R(P)-\bar R(P_0)
+   =\frac{(s^2-r^2)(k-h)}{2k}
+   =\frac{(s^2-r^2)(k-b)}{4k}.
+\]
+This is a common scalar evaluation even though the two prediction
+objectives in (b) have different output dimensions.
+\end{proof}
+\returnlink{S3.1}{\hyperref[thm:sharing]{Main text, p.~\pageref*{thm:sharing}}}
+
+\entry{S3.2}{Expected risk for every fixed degree of symmetrization}
+Fix \(1\le d<p,\ 0<r<s<1\) and
+\(J\in\mathbb R^{(p-d)\times d}\). Put
+\[
+ \epsilon=n^{-1/2},\quad D=\operatorname{diag}(sI_d,rI_{p-d}),\quad
+ F=\begin{pmatrix}0&-J^\top\\J&0\end{pmatrix},\quad T_n=D+\epsilon F .
+\]
+For all sufficiently large \(n\), \(\|T_n\|_{\rm op}\le
+s+\epsilon\|J\|_{\rm op}<1\), since \(F^\top F\) has diagonal blocks
+\(J^\top J,JJ^\top\). Use \(n\) independent Gaussian rows as in
+\hyperref[full:S3.1]{S3.1}(a), now with \(T_n\) in dimension \(p\).
+Thus \(X_i,\xi_i\) are independent standard normals and
+\(Y_i=T_n^\top X_i+(I-T_n^\top T_n)^{1/2}\xi_i\).
+Only the observed pairs and an independent tie-breaking tape are
+available for selecting the projector. Put
+\(M=n^{-1}\sum_i X_iY_i^\top=S+K\) with symmetric and skew parts.
+For a fixed \(u\in[0,1]\) let \(P_u\) be any measurable leading left singular
+\(d\)-projector of \(S+uK\). At \(u=0\) also allow any global maximizer
+of \(\|PMP\|_F^2\) over rank-\(d\) orthogonal projectors. Require these choices almost surely for each \(n\).
+On a fresh independent row, use a population-optimal affine head on
+\(PX\) for \(w^\top Y\), with \(w\) known and independently uniform on
+the unit sphere. Let \(R_n(P)\) be its risk averaged over \(w\),
+and \(R_n^*=\min_P R_n(P)\) over rank-\(d\) orthogonal projectors.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S3.2}\label{pf:finite}
+\stepid{a}
+The row law is centered jointly Gaussian with unit marginal
+covariances, cross moment \(T_n\) and finite eighth moments. The
+normalized sum and difference of independent rows are independent
+copies of that law. For every \(P\),
+\(R_n(P)=1-\tr(PT_nT_n^\top)/p\). For every fixed \(u\in[0,1]\)
+and every permitted choice of \(P_u\), put \(q=d(p-d)\),
+\(v_\pm=(1\pm sr)/2\). Taking expectation over the sample and tie tape,
+\[
+ n\,\mathbb E[R_n(P_u)-R_n^*]\ \longrightarrow\
+ \frac{s^2-r^2}{p}\left(
+ \frac{qv_+}{(s-r)^2}+
+ \frac{(1-u)^2\|J\|_F^2+u^2qv_-}{(s+r)^2}\right).
+\]
+
+\stepid{b}
+On the same sample, for either allowed choice at \(u=0\),
+\[
+ n\,\mathbb E[R_n(P_1)-R_n(P_0)]\ \longrightarrow\
+ \frac{s-r}{p(s+r)}
+ \left(\frac{d(p-d)(1-sr)}2-\|J\|_F^2\right).
+\]
+A strictly positive bracket makes the direct estimator eventually
+worse in expectation. A negative bracket makes it better. At equality
+the difference is \(o(1/n)\).
+This gives no ordering of individual realizations.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S3.2}
+We compare all choices to a common population projector.
+
+\emph{The row law and the common test criterion.}
+Since \(\|T_n\|_{\rm op}\le s+n^{-1/2}\|F\|_{\rm op}<1\)
+eventually, \(I-T_n^\top T_n\) has a positive square root.
+In the construction of \(Y\), the independent Gaussian inputs make
+\((X,Y)\) jointly centered Gaussian. Direct multiplication gives
+\(\mathbb E XY^\top=T_n\) and
+\(\mathbb E YY^\top=T_n^\top T_n+(I-T_n^\top T_n)=I\).
+The orthogonal extension in \hyperref[full:S3.1]{S3.1}(a) gives standard normal marginals
+and finite eighth moments. On two independent input-innovation pairs the normalized
+sum and difference form an orthogonal change of variables. Passing
+both through the same linear row map yields independent rows of
+the original law.
+Condition on the training sample, the tie choice and a unit direction
+\(w\). A scalar affine prediction on \(PX\) has form \(c+v^\top X\)
+with \(Pv=v\). For the fresh row its risk equals
+\[
+ 1+c^2+\|v\|^2-2v^\top T_nw
+ =1-\|PT_nw\|^2+c^2+\|v-PT_nw\|^2 .
+\]
+Thus \(c=0,\ v=PT_nw\) attain the optimum. Sign changes and coordinate
+permutations make \(\mathbb E ww^\top\) a scalar multiple of \(I\)
+and its trace is one. Averaging gives
+\(R_n(P)=1-\tr(PT_nT_n^\top)/p\). In an eigenbasis of
+\(T_nT_n^\top\), the diagonal weights of any rank-\(d\) projector
+lie in \([0,1]\) and sum to \(d\). Moving weight to a larger
+eigenvalue cannot decrease the trace, so a leading projector \(P_*\)
+minimizes this risk.
+Write \(\epsilon=n^{-1/2},\ Z=(M-T_n)/\epsilon\), with symmetric
+and skew parts \(Z_s,Z_a\). Put \(\delta=\epsilon(\|F\|_F+\|Z\|_F)\)
+and \(g=s^2-r^2\). First compare leading left singular projectors for
+\(D+\epsilon H\), with \(H=Z_s+u(F+Z_a)\), \(u\in[0,1]\).
+Indeed \(S=D+\epsilon Z_s\) and \(K=\epsilon(F+Z_a)\), so this is
+\(S+uK\). The population comparison uses \(H=F\). All matrix
+remainders below use Frobenius norm in the fixed dimensions.
+
+\emph{The perturbed singular space.}
+Let \(P^\circ=\operatorname{diag}(I_d,0)\). Denote the left Gram
+matrix by \(G=(D+\epsilon H)(D+\epsilon H)^\top\). Since
+\(\epsilon\|H\|_F\le 2\delta\),
+\[
+ G=D^2+\epsilon(HD+DH^\top)+\epsilon^2HH^\top,
+ \qquad G_{21}=\epsilon(sH_{21}+rH_{12}^\top)+O(\delta^2).
+\]
+For \(U=G-D^2\) we have \(\|U\|_{\rm op}\le
+4s\delta+4\delta^2\). The min--max principle bounds the movement
+of each eigenvalue by \(\|U\|_{\rm op}\), since this bounds the
+change of every unit Rayleigh quotient. Choose a fixed small threshold
+on \(\delta\) ensuring \(\|U\|_{\rm op}\le g/4\). The two spectral
+groups remain separated by at least \(g/2\). Here the subspace
+estimate~\cite{yuDK} can be seen directly. For any leading unit
+eigenvector \(x\) with eigenvalue \(\lambda\), the lower block of
+the eigenvalue equation is
+\((\lambda-r^2)x_2=(Ux)_2\). Since \(\lambda-r^2\ge3g/4\),
+\(\|x_2\|\le4\|U\|_{\rm op}/(3g)\). Summing these squares over an
+orthonormal basis of the leading space yields
+\[
+ \tfrac12\|P-P^\circ\|_F^2=d-\tr(PP^\circ)
+ =\tr((I-P^\circ)P)\le d(4\|U\|_{\rm op}/(3g))^2.
+\]
+To see the stronger diagonal bounds,
+write \(P_{11}=I+A,\ P_{22}=B,\ P_{21}=C\).
+Idempotence implies
+\[
+ -A=A^2+C^\top C,\qquad B=B^2+CC^\top .
+\]
+The right sides are \(O(\delta^2)\). In the equation
+\(G_{21}P_{11}+G_{22}P_{21}=P_{21}G_{11}+P_{22}G_{21}\),
+substitute \(G_{11}=s^2I+O(\delta)\) and
+\(G_{22}=r^2I+O(\delta)\). Every product of two first-order
+perturbations is \(O(\delta^2)\). Thus \(gP_{21}=G_{21}+O(\delta^2)\)
+and
+\[
+ P_{21}=\epsilon(sH_{21}+rH_{12}^\top)/g+O(\delta^2).
+\]
+
+\emph{Why all shared maximizers have the same first term.}
+At \(u=0\) the perturbed matrix is the symmetric part of the data.
+We have to compare its leading projector with a maximizer of the
+full compression objective. These need not coincide.
+Write \(M=S+K\) in symmetric and skew parts. The objective splits
+into \(\|PSP\|_F^2+\|PKP\|_F^2\). Let \(R\) lead \(S^2\).
+Since \(r>0\), restricting to \(\delta<r\) gives
+\(\lambda_{\min}(S)\ge r-\epsilon\|Z_s\|_{\rm op}>0\), so the
+same \(R\) leads \(S\). Let \(p_i\) be the diagonal weights of \(P\)
+in a decreasing eigenbasis of \(S^2\). Since the rank is fixed,
+\[
+ \sum_{i\le d}(1-p_i)=\sum_{i>d}p_i=d-\tr(PR)
+          =\tfrac12\|P-R\|_F^2 .
+\]
+Thus the gap of at least \(g/2\) gives
+\[
+ \|RSR\|_F^2-\|PSP\|_F^2
+ \ge \tr((R-P)S^2)\ge \tfrac{g}{4}\|P-R\|_F^2 .
+\]
+Here \(\|PSP\|_F^2\le\|SP\|_F^2\), with equality at \(R\).
+For the skew term, subtract its two squared norms in trace form.
+\[
+ \tr((P-R)K^\top P K)+\tr(RK^\top(P-R)K).
+\]
+By cyclicity, Cauchy--Schwarz and contractivity of projectors the
+absolute value is at most \(2\|P-R\|_F\|K\|_F^2\). At a shared
+optimum the increase in this term must pay for the loss in the
+symmetric term. If \(P\ne R\), divide by their distance to get
+\(\|P-R\|_F\le 8\|K\|_F^2/g=O(\delta^2)\). For \(P=R\)
+the estimate is immediate. This argument uses only optimality and
+is uniform over every measurable way to resolve ties.
+
+\emph{The bias paid by sharing.}
+In the lower block the symmetric perturbation contributes
+\((s+r)(Z_s)_{21}\) and the skew perturbation contributes
+\(u(s-r)(J+(Z_a)_{21})\) before division by \(g\).
+Subtract the population projector \(P_*\) obtained with \(H=F\).
+The leading cross-block difference is \(\epsilon L_u\), where
+\[
+ L_u=\frac{(Z_s)_{21}}{s-r}
+        +\frac{(u-1)J+u(Z_a)_{21}}{s+r}.
+\]
+Consequently
+\[
+ P_u-P_*=\epsilon\begin{pmatrix}0&L_u^\top\\ L_u&0\end{pmatrix}
+               +E_u,\qquad \|E_u\|_F\le C\delta^2 .
+\]
+Indeed the two diagonal block errors are second order by
+idempotence, and the shared maximizer adds only a second-order
+error to the symmetric solution. Since \(\epsilon\|L_u\|_F\le
+C\delta\), the cross term with \(E_u\) is \(O(\delta^3)\) and its
+squared norm is \(O(\delta^4)\). Thus
+\(\tfrac12\|P_u-P_*\|_F^2=\epsilon^2\|L_u\|_F^2+O(\delta^3)\)
+for small \(\delta\).
+
+To justify the conversion from subspace error to task risk,
+write the population eigenvalues \(\lambda_i\) in
+decreasing order and let \(p_i\) be the diagonal masses of \(P_u\) in that
+basis. The loss relative to \(P_*\), multiplied by \(p\), is
+\[
+ \sum_{i\le d}\lambda_i(1-p_i)-\sum_{i>d}\lambda_i p_i.
+\]
+The two missing and incoming masses coincide. Replacing upper
+eigenvalues by \(s^2\) and lower ones by \(r^2\) costs at most
+\(O(\epsilon\|F\|_F)\) times this mass. The common mass equals \(d-\tr(P_uP_*)\), exactly half
+the squared projector distance. Since
+\(\epsilon\|F\|_F\le\delta\), we have shown
+\[
+ \left|p(R_n(P_u)-R_n(P_*))-g\epsilon^2\|L_u\|_F^2\right|
+ \le C\delta^3 .
+\]
+For \(\delta\) above the fixed small threshold, all risks lie in
+\([0,1]\) and the leading term has magnitude at most \(C'\delta^2\).
+Both \(1\) and \(\delta^2\) on this region are bounded by fixed
+multiples of \(\delta^3\). Increasing \(C\) gives the same inequality
+everywhere, uniformly in the tie choices.
+
+\emph{Controlling the remainder under expectation.}
+The centered independent row products have uniformly bounded fourth
+moments. Indeed
+\(\mathbb E|X_jY_i|^4\le
+(\mathbb E|X_j|^8\,\mathbb E|Y_i|^8)^{1/2}\)
+by Cauchy--Schwarz, uniformly in \(n\) since the marginals are
+standard Gaussian. Centering preserves a uniform bound by
+\(|a-b|^4\le8(|a|^4+|b|^4)\) and Jensen's inequality. Expanding the fourth moment
+of the scaled sum leaves only paired indices or four equal indices.
+Indeed for a single entry with centered row errors \(W_j\),
+\[
+ \mathbb E\left(n^{-1/2}\sum_j W_j\right)^4
+ =n^{-2}\left(\sum_j\mathbb E W_j^4+
+        6\sum_{i<j}\mathbb E W_i^2\,\mathbb E W_j^2\right)=O(1).
+\]
+Summing over a fixed number of entries and using Cauchy--Schwarz
+gives \(\sup_n\mathbb E\|Z\|_F^4<\infty\). Hence
+\(n\mathbb E\delta^3\le Cn^{-1/2}
+(\|F\|_F^3+(\mathbb E\|Z\|_F^4)^{3/4})\to0\).
+This is the step that permits comparison of expected risks after
+multiplication by \(n\).
+The tie tape leaves the row law unchanged, and the deterministic
+estimate holds on the almost sure admissibility event at each \(n\).
+
+\emph{Entrywise variances and the limit.}
+For a single row let \(A=X_jY_i\) and \(B=X_iY_j\) with \(i\)
+in the high block and \(j\) in the low block. Write \(b=J_{j-d,i}\).
+Their means are \(\epsilon b,-\epsilon b\), respectively. For four
+centered jointly Gaussian coordinates the fourth moment is the sum
+of the three covariance pairings. Indeed in the generating function
+\(\exp(t^\top\Sigma t/2)\), the coefficient of \(t_1t_2t_3t_4\)
+comes from \((t^\top\Sigma t)^2/8\). Each pairing occurs eight times
+before division, a calculation valid also for repeated coordinates.
+Thus \(\mathbb E A^2=\mathbb E B^2=1+2\epsilon^2b^2\), and
+\[
+ \operatorname{Cov}(A,B)=\mathbb E[X_j X_i]\mathbb E[Y_iY_j]
+ +\mathbb E[X_jY_j]\mathbb E[X_iY_i]=rs .
+\]
+Centering and summing over \(n\) independent rows with coefficient
+\(1/\sqrt n\) preserves these covariances and the variances
+\(1+b^2/n\). Therefore
+\[
+ \operatorname{Var}((Z_s)_{ji})=\frac{1+sr+b^2/n}{2},\qquad
+ \operatorname{Var}((Z_a)_{ji})=\frac{1-sr+b^2/n}{2}.
+\]
+The covariance of the half-sum and half-difference is one quarter
+of the difference of variances, hence zero.
+The centered terms have zero cross moment with the deterministic
+bias. Squaring each entry of \(L_u\) and summing gives
+\[
+ \mathbb E\|L_u\|_F^2
+ =\frac{qv_++\|J\|_F^2/(2n)}{(s-r)^2}
+ +\frac{(1-u)^2\|J\|_F^2+
+             u^2(qv_-+\|J\|_F^2/(2n))}{(s+r)^2}.
+\]
+There is no independence assumption between entries. Since
+\(n\epsilon^2=1\), the scaled expected risk difference from \(P_*\)
+equals \(g\mathbb E\|L_u\|_F^2/p\) up to an error bounded by
+\(Cn\mathbb E\delta^3/p\), which tends to zero. This proves (a).
+
+\emph{Comparing the two endpoints.}
+To check the cancellation explicitly put
+\(U=(Z_s)_{21}/(s-r)\) and \(V=(Z_a)_{21}/(s+r)\).
+Then \(L_1=U+V\) and \(L_0=U-J/(s+r)\).
+The equal variances make \(\mathbb E\langle U,V\rangle_F=0\)
+entry by entry. Also \(\mathbb E U=0\), so the common
+\(\mathbb E\|U\|_F^2\) cancels and only
+\(\mathbb E\|V\|_F^2-\|J\|_F^2/(s+r)^2\) remains.
+Summing over entries requires no independence between positions.
+In fact
+\[
+ \mathbb E\|V\|_F^2
+ =\frac{d(p-d)(1-sr)+\|J\|_F^2/n}{2(s+r)^2}.
+\]
+Consequently the limiting difference of expected squared norms for
+\(u=1\) and \(u=0\) is
+\[
+ \frac{d(p-d)(1-sr)/2-\|J\|_F^2}{(s+r)^2}.
+\]
+Subtract the two risk expansions against the same \(P_*\).
+The expected remainder after multiplying by \(n\) tends to zero
+by the uniform bound above. Since \(n\epsilon^2=1\) and
+\(g/(s+r)^2=(s-r)/(s+r)\), multiplication of the last display by
+\(g/p\) yields the limit in (b). A strictly positive constant
+means lower expected risk for sharing for all sufficiently large
+\(n\). A strictly negative one reverses the comparison. At zero,
+the bound gives no sign. In
+particular the expected difference at equality is \(o(1/n)\).
+The argument does not rank individual batches, data-dependent
+choices of \(u\), or correlated windows.
+\end{proof}
+\returnlink{S3.2}{\hyperref[thm:sharing]{Main text, p.~\pageref*{thm:sharing}}}
+
+\entry{S4.1}{Opposite task effects on the same visible history}
+Let \(h\) be centered and white, \(h'\) centered in the same coordinates,
+and \(F\) an external primary target, all square integrable. Use
+\(K=\operatorname{Cov}(h,F)\operatorname{Cov}(F,h)\),
+\(T=\mathbb E hh'^\top,\ V=\mathbb E h'h'^\top\).
+In a descending eigenbasis \(q_i\) of \(K\) assume
+\(g=k_d-k_{d+1}>0\) and let \(P_0\) be the leading projector. Set
+\[
+ A(P)=\tr(PT^\top PT)-\tr(PV),\qquad
+ G(P)=T^\top PT+TPT^\top-V .
+\]
+For \(\tau>0\) let \(P_\tau\) maximize
+\(\tr(PK)+\tau A(P)\) over all rank-\(d\) orthogonal projectors.
+For fixed \(i\le d<j\), assume \(B_{ji}=q_j^\top G(P_0)q_i\ne0\).
+Allow hidden tasks \(Y_\pm=(q_i\pm q_j)^\top h\). Let \(U_\pm(P)\)
+be the population reduction in squared error relative to a constant
+by an optimal affine readout of \(Ph\). The two worlds change only the
+hidden task. Training, pretraining, initial states, visible signals
+and authorized random tapes have the same joint law. Each causal
+request gets a reply from the same kernel using the request,
+common visible variables and independent noise. Neither task index,
+task labels nor task-dependent feedback are visible.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S4.1}
+\stepid{a}
+Maximizers exist and every selection as \(\tau\downarrow0\) satisfies
+\[
+ \lim_{\tau\downarrow0}
+ \frac{U_\pm(P_\tau)-U_\pm(P_0)}{\tau}
+       =\pm\frac{2B_{ji}}{k_i-k_j}.
+\]
+
+\stepid{b}
+Every finite-budget adaptive rule sees identical transcript laws.
+For any measurable sign decision with abstention let \(c\) be the
+common probability of deciding and \(e_\pm\) the unconditional
+probabilities of a wrong sign. Then
+\[
+ e_++e_-=c,\qquad
+ \max\{e_+,e_-\}\ge c/2,\qquad
+ \max\{e_+/c,e_-/c\}\ge1/2\quad(c>0).
+\]
+For every \(c\in[0,1]\) an independent randomized rule attains
+\(e_+=e_-=c/2\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S4.1}
+Continuity and compactness give existence. Since \(A\) is a quadratic
+polynomial it is Lipschitz on a bounded ball containing the set.
+Writing \(\Delta=P_\tau-P_0\), optimality and the mass bound of
+\hyperref[full:S2.1]{S2.1}(a) give
+\[
+ \tfrac g2\|\Delta\|_F^2
+ \le\tau(A(P_\tau)-A(P_0))\le\tau L\|\Delta\|_F .
+\]
+Thus \(\Delta=O(\tau)\) for every choice. Idempotence gives
+\(\Delta_{11}=-(\Delta^2)_{11}\),
+\(\Delta_{22}=(\Delta^2)_{22}\) in the two spectral blocks.
+
+Along the curve \(\exp(tR)P_\tau\exp(-tR)\) for skew \(R\), the
+derivative of the objective pairs \(K+\tau G(P_\tau)\) with
+\(RP_\tau-P_\tau R\). Cyclicity and vanishing for every skew \(R\)
+force the skew commutator \([K+\tau G(P_\tau),P_\tau]\) to vanish,
+where \([A,B]=AB-BA\) in this entry. For \(i\le d<j\) let
+\(B_{ji}=q_j^\top G(P_0)q_i\ne0\). The \(ji\) entry yields
+\[
+ (k_i-k_j)q_j^\top\Delta q_i
+   =\tau q_j^\top[G(P_\tau),P_\tau]q_i
+   =\tau(B_{ji}+O(\tau)).
+\]
+Assume the two hidden tasks \(Y_\pm=(q_i\pm q_j)^\top h\) are
+permitted. Each has mean zero and variance two. For
+\(l=q_i\pm q_j\), whiteness makes the squared prediction error of
+a centered affine head with vector \(v\) in the image of \(P\)
+equal to \(\|l-v\|^2\), minimized at \(v=Pl\). The optimal gain over
+a constant is \(U_\pm(P)=l^\top Pl\). The diagonal blocks contribute
+only \(O(\tau^2)\) to its change, so
+\[
+ \lim_{\tau\downarrow0}
+ \frac{U_\pm(P_\tau)-U_\pm(P_0)}{\tau}
+       =\pm\frac{2B_{ji}}{k_i-k_j}.
+\]
+Repeated roots within either block do not affect the argument.
+
+Only the hidden task changes. Couple training data, pretraining,
+initialization, primary and auxiliary observations and legal random
+tapes. Equal visible prefixes give the same causal request. Since
+the response kernel uses only this request, common visible inputs
+and fresh equal-law noise, the replies can be coupled identically.
+Make stopping absorbing and induct through the finite budget to get
+identical visible record laws, including the returned state.
+
+Let \(p,q\) be the common probabilities of decisions positive and
+negative, allowing abstention. The true signs are opposite, so the
+two unconditional error probabilities are \(p,q\) in some order.
+Thus \(e_++e_-=c=p+q\). Forced decisions have worst error at least
+\(1/2\), and for \(c>0\) the worst conditional error is at least
+\(1/2\) as well. Splitting an independent uniform draw into intervals
+of lengths \(c/2,c/2,1-c\) attains the two unconditional errors \(c/2\)
+for every \(c\in[0,1]\). At \(c=0\) conditional errors are undefined.
+The construction requires admissible history-based tasks and excludes
+feedback revealing their labels or index.
+In particular, a family requiring tasks measurable from future
+observations alone may exclude this pair.
+\end{proof}
+\returnlink{S4.1}{\hyperref[sec:library]{Main text, p.~\pageref*{sec:library}}}
+
+\entry{S4.2}{Action selection with calibrated proxy scores}
+Condition on frozen history. There are \(K\ge2\) equal-budget actions
+including a fallback \(a_0\), each delivering one code with coexisting
+heads. The deployment record \(X\) is standard Borel. Write
+\(v_a(x)=\mathbb E[U_a\mid X=x,\text{history}]\) for measurable
+versions of the means of \(U_a\in[0,1]\). Fix a measurable partition
+of \(L\) cells \(C_l\) and known bounds \(b_l\) on the essential
+oscillation of every \(v_a\) within that cell. Use \(n\ge1\)
+conditionally independent identically distributed calibration sources
+independent of deployment, observing \(X_i\) and all authorized
+\(W_{ia}\in[0,1]\). Direct scores use \(W=U\). For proxies require a
+structural bound \(t_{la}\) on the absolute conditional mean of \(W_a-U_a\)
+in the cell or an independent paired sample from the same protocol.
+All samples use the deployment source law. A rule can use the frozen
+history, calibration records, deployment \(X\) and independent
+randomness. For \(0<\alpha<1\) put \(L_*=\log(4KL/\alpha)\).
+With \(n_l,m_l\) the cell counts in the calibration and independent
+paired samples, define for positive counts
+\[
+ h_l=\sqrt{L_*/(2n_l)},\qquad h'_l=2\sqrt{L_*/(2m_l)}
+\]
+Take \(t_{la}=0\) for direct labels. When estimating the proxy error
+use \(t_{la}=\min(1,|\overline{W_a-U_a}_l|+h'_l)\).
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:S4.2}
+\stepid{a}
+With conditional probability at least \(1-\alpha\), for every
+covered cell and action and almost every \(x\in C_l\),
+\[
+ |\hat v_{la}-v_a(x)|\le\delta_{la}
+   :=\min(1,b_l+t_{la}+h_l),\qquad
+ \hat v_{la}=\frac1{n_l}\sum_{i:X_i\in C_l}W_{ia}.
+\]
+Take \(\delta_l=\max_a\delta_{la}\). In an empty cell, with missing
+required paired labels or an uncertified proxy, set \(\delta_l=1\)
+and fall back.
+
+\stepid{b}
+In a covered cell select the smallest index maximizing \(\hat v_{la}\).
+Alternatively switch from fallback to this winner only when its
+estimated advantage exceeds \(2\delta_l\). Both rules are measurable.
+On coverage the second rule has conditional mean utility at
+least that of fallback almost everywhere. Their expected
+regret relative to the best rule given the same information satisfies
+\[
+ \mathbb E[\max_a v_a(X)-v_{\hat a}(X)]
+ \le\min\{1,\alpha+\mathbb E\min(1,C\delta_{l(X)})\},
+\]
+with \(C=2\) for direct choice and \(C=4\) for the guarded rule.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:S4.2}
+Condition on the full string of cell memberships of each sample.
+For a string of positive probability, the probability of a rectangle
+intersected with that string factors over sources. Dividing by the
+product of membership probabilities proves conditional independence
+with the respective within-cell laws. Thus random counts \(n_l\)
+and paired counts \(m_l\) may be treated as fixed at this step.
+For \(L_*=\log(4KL/\alpha)\), the tail calculation in \hyperref[full:S1.2]{S1.2}(a) gives
+the radii
+\[
+ h_l=\sqrt{L_*/(2n_l)},\qquad h'_l=2\sqrt{L_*/(2m_l)}
+\]
+for nonempty score columns and nonempty paired difference columns,
+of widths one and two respectively. Each failure probability is at
+most \(\alpha/(2KL)\). A union bound over at most \(2KL\) columns
+and averaging over membership strings proves simultaneous coverage.
+
+Take \(t_{la}=0\) for direct labels. When estimating the proxy error
+use \(t_{la}=\min(1,|\overline{W_a-U_a}_l|+h'_l)\).
+The true cell mean of \(U_a\) is the cell average of \(v_a\) and
+differs from \(v_a(x)\) by at most \(b_l\) almost everywhere there.
+The triangle inequality and unit range therefore give, simultaneously,
+\[
+ |\hat v_{la}-v_a(x)|\le\delta_{la}
+   :=\min(1,b_l+t_{la}+h_l),\qquad
+ \hat v_{la}=\frac1{n_l}\sum_{i:X_i\in C_l}W_{ia}.
+\]
+Take \(\delta_l=\max_a\delta_{la}\). In an empty cell, with missing
+required paired labels or an uncertified proxy, set \(\delta_l=1\)
+and fall back. All action scores and any additional independent paired
+labels are charged to the protocol.
+
+In certified cells select the smallest index maximizing the score
+mean. Its event is a finite intersection of strict comparisons with
+earlier indices and weak comparisons with later ones, hence measurable.
+Given \(X\) and the frozen history, calibration does not alter the
+deployment conditional means. Any permitted randomized rule thus has
+conditional value at most \(\max_a v_a(X)\), attained by an oracle
+using the smallest true maximizing index. For true winner \(i\)
+and empirical winner \(j\), on coverage
+\(v_i-v_j\le\hat v_{li}-\hat v_{lj}+2\delta_l\le2\delta_l\).
+If switching only for \(\hat v_{lj}-\hat v_{la_0}>2\delta_l\),
+each switch improves the true conditional mean over fallback.
+Otherwise retaining \(a_0\) costs at most
+\(v_i-v_{a_0}\le2\delta_l+\hat v_{lj}-\hat v_{la_0}\le4\delta_l\).
+Uncertified cells have the trivial unit bound. Failure also costs at
+most one. Integrating over calibration and deployment therefore gives
+\[
+ \mathbb E[\max_a v_a(X)-v_{\hat a}(X)]
+ \le\min\{1,\alpha+\mathbb E\min(1,C\delta_{l(X)})\},
+\]
+with \(C=2\) for direct choice and \(C=4\) for the guarded rule.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:S4.2:2}
+
+
+\stepid{c}
+With unlabeled, uncalibrated proxies, two actions suffice for
+identical record laws and respective utility vectors \((1,0)\)
+and \((0,1)\). The minimax expected regret is then \(1/2\).
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:S4.2:2}
+Take constant \(X\), identical zero proxies and no true labels
+available. Two equal-cost actions predict constants zero and one.
+Score them by one minus squared error against a hidden label that
+is always zero in one world and always one in the other. Utilities
+are \((1,0)\) and \((0,1)\). If the common history induces probability
+\(p\) of action one in the ordering of this pair, the regrets are
+\(1-p,p\), with maximum at least \(1/2\). A fair draw attains it.
+The calibration guarantee requires its finite partition, authorization
+and common source law. It gives no corresponding guarantee under
+arbitrary distribution drift or single-action feedback.
+\end{proof}
+\returnlink{S4.2}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+
+\entry{Plans}{Plan choice with a uniform error in score differences}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:Plans}\label{pf:plans}
+On a common nonempty plan set, let real costs \(C\) and scores \(s\) satisfy
+\(\left|s(a)-s(b)-\lambda(C(a)-C(b))\right|\le\delta\)
+for all ordered pairs, with \(\lambda>0,\ \delta,\epsilon\ge0\).
+If \(s(\hat a)\le s(a)+\epsilon\) for every \(a\), then
+\(C(\hat a)-\inf C\le(\delta+\epsilon)/\lambda\).
+The strict exclusion threshold is sharp. Replacing calibrated costs by true costs within uniform error \(r\) adds at most \(2r\) to the regret bound.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:Plans}
+Fix a history, goal and nonempty feasible plan set. Suppose
+\(\lambda>0,\ \delta,\epsilon\ge0\) and
+\[
+ |(s(a)-s(b))-\lambda(C(a)-C(b))|\le\delta
+ \quad\text{for every feasible }a,b .
+\]
+An additive offset \(k\) common to all plans cancels in
+\((s(a)+k)-(s(b)+k)\). It also cancels on both sides of each
+inequality \(s(\hat a)+k\le s(a)+k+\epsilon\).
+This permits history-dependent offsets when the comparison fixes
+the history.
+
+\paragraph{Regret and strict exclusion.}
+Take any \(\hat a\) satisfying these inequalities for all \(a\).
+The lower side of the absolute-value bound at \((\hat a,a)\) gives
+\[
+ -\delta\le s(\hat a)-s(a)-\lambda(C(\hat a)-C(a)),
+ \qquad
+ \lambda(C(\hat a)-C(a))\le\delta+\epsilon .
+\]
+Thus \(C(\hat a)-(\delta+\epsilon)/\lambda\) is a lower bound on
+all feasible costs. It cannot exceed their infimum. This proves
+the regret inequality even without an attaining comparison plan.
+If \(C(b)-C(a)\ge\gamma>0\), the same side of calibration gives
+\(s(b)-s(a)\ge\lambda\gamma-\delta\). Whenever
+\(\lambda\gamma>\delta+\epsilon\), plan \(b\) violates the required
+comparison with \(a\). If every other plan has this strict separation
+from \(a\), any eligible selection must equal \(a\).
+
+\paragraph{The boundary and indistinguishable histories.}
+Take two plans with costs \(0,\gamma\), scores \(0,\epsilon\),
+and \(0\le\epsilon\le\lambda\gamma\). Equal-plan contrasts vanish,
+and the other two have absolute error
+\(\delta=\lambda\gamma-\epsilon\). Both plans are eligible.
+The tied-score case takes \(\epsilon=0\).
+Now suppose two histories give the same scores, but
+\(C_1(b)-C_1(a)\ge\gamma\) and \(C_2(a)-C_2(b)\ge\gamma\).
+Applying calibration to opposite ordered pairs and adding yields
+\[
+ 0=(s(b)-s(a))+(s(a)-s(b))\ge 2(\lambda\gamma-\delta).
+\]
+This forces \(\delta\ge\lambda\gamma\) for this pair. A third plan
+might still perform well under both histories.
+
+\paragraph{Changing the cost reference.}
+If calibration holds for an estimated cost \(E\) and
+\(|C(a)-E(a)|\le r\) uniformly, add and subtract the estimated
+contrast. The triangle inequality gives
+\begin{align*}
+ |s(a)-s(b)-\lambda(C(a)-C(b))|
+ &\le |s(a)-s(b)-\lambda(E(a)-E(b))|\\
+ &\quad+\lambda|E(a)-C(a)|+\lambda|E(b)-C(b)|\\
+ &\le\delta+2\lambda r .
+\end{align*}
+Use this last bound in the regret argument. The resulting overhead
+is \(2r\) in cost units. This deduction assumes a uniform error
+bound on the same plan set, which an average prediction error alone
+does not supply.
+\end{proof}
+\returnlink{Plans}{\hyperref[sec:robot-predictability]{Main text, p.~\pageref*{sec:robot-predictability}}}
+
+\entry{Ia.8}{Forward and reverse gains of a physically installed layer}
+Assume frozen endpoints \(X,Y\in\mathbb R^p\) with identical marginal
+law, mean \(\mu\), covariance \(\Sigma\succ0\). Set
+\(h=\Sigma^{-1/2}(X-\mu),\ h'=\Sigma^{-1/2}(Y-\mu)\) and
+\(T=\mathbb E hh'^\top\). Fix \(U^\top U=I_d,\ 1\le d\le p\).
+Use the code \(U^\top h\) to predict \(w^\top h'\) for an independent
+uniform unit vector \(w\), and reverse the endpoints for the backward
+test. The free affine head knows \(w\) and is refitted for each task.
+Write \(F(U),B(U)\) for the respective gains over the best constant
+averaged over \(w\). Use operator norms for matrices in this entry.
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:Ia.8}
+\stepid{a}
+For \(C(T)=TT^\top-T^\top T\), every \(U\) satisfies
+\[
+ F(U)-B(U)=\tr(U^\top C(T)U)/p,\qquad
+ |F(U)-B(U)|\le(d/p)\|C(T)\|_{\rm op}
+\]
+The difference vanishes at \(d=p\). Equal compressions \(U^\top TU\)
+can coexist with opposite nonzero differences.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:Ia.8}
+For an independent uniform spherical task \(w\) known to the head,
+the squared risk of \(v^\top U^\top h+b\) for \(w^\top h'\) is
+\[
+ 1-\|U^\top Tw\|^2+\|v-U^\top Tw\|^2+b^2 .
+\]
+This follows by expanding and using the two identity covariances.
+The gain over a constant is therefore \(\|U^\top Tw\|^2\) after
+refitting. Reversal replaces \(T\) by \(T^\top\).
+By \hyperref[full:S3.1]{S3.1}(a)'s reflection and permutation argument,
+\(\mathbb Eww^\top=I_p/p\). For \(C(T)=TT^\top-T^\top T\),
+the mean gains \(F(U),B(U)\) obey
+\[
+ F(U)-B(U)=\tr(U^\top C(T)U)/p,\qquad
+ |F(U)-B(U)|\le(d/p)\|C(T)\|_{\rm op}
+\]
+by bounding each unit-column quadratic form. At \(d=p\) trace
+cyclicity makes the difference zero.
+
+The full cross moment matters. Let \(X_1,X_2,Z\) be independent fair
+signs and let \(S\) be another independent sign with mean \(s>0\).
+Take \(X=(X_1,X_2),Y=(Z,SX_1)\). The marginal laws coincide and
+the only nonzero cross entry is \(T_{12}=s\). For the two separate
+coordinate axes at \(d=1\) the gains differ by \(s^2/2\) and
+\(-s^2/2\), respectively, although each scalar compression of \(T\)
+onto its own axis vanishes.
+\end{proof}
+
+As in \hyperref[full:S1.3]{S1.3}(a), given frozen history use only the weighted Gram records
+of \(z=(1,X,Y)\) from \(n\) conditionally independent identically
+distributed sources and the verifiable layer weights. Intersect the
+positive semidefinite moment box with top-left entry one, radii
+\(r_l=w_l\sqrt{\log(2N/\alpha)/(2n)}\) for its \(N\) columns,
+and equality of endpoint first and second moments.
+Here \(0<\alpha<1,\ n\ge1\), widths \(w_l\) are known and source
+weights are predetermined. Write \(\mathcal C\) for this set.
+The empirical center \(\hat H\) need not meet the
+equality constraints. Compute at each matrix, including this center,
+\[
+ \Sigma_H=\tfrac12\sum_{j=X,Y}(H_{jj}-\mu_j\mu_j^\top),
+ \qquad K_H=H_{XY}-\mu_X\mu_Y^\top,\qquad
+ T_H=\Sigma_H^{-1/2}K_H\Sigma_H^{-1/2} .
+\]
+Here \(\mu_j\) comes from the corresponding first moments. Require
+a nonempty set, \(\inf_{\mathcal C}\lambda_{\min}(\Sigma_H)>0\)
+and \(\hat\Sigma=\Sigma_{\hat H}\succ0\). Put \(\hat T=T_{\hat H}\),
+\(\eta=\max_{\mathcal C}\|T_H-\hat T\|_{\rm op}\).
+Let \(\epsilon\) be the Frobenius norm of the matrix of radii,
+\(m\) bound all endpoint mean norms, \(u=(1+2m)\epsilon\), and
+\(a>0\) lower-bound the eigenvalues of \(\Sigma_H\) throughout the set
+and at the empirical center.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:Ia.8:2}
+
+
+\stepid{b}
+The true moment matrix belongs to \(\mathcal C\) with conditional
+probability at least \(1-\alpha\). On this event, under the stated
+positivity conditions, \(\eta\le u/a+u\|K_{\hat H}\|/a^2\) and
+\[
+ \|C(T)-C(\hat T)\|\le c=2(2\|\hat T\|+\eta)\eta,\qquad
+ \|C(T)\|\le M=\|C(\hat T)\|+c .
+\]
+For a fixed positive definite population covariance in fixed dimension with
+bounded widths, \(\eta=O(\max_l w_l\sqrt{\log(2N/\alpha)/n})\) on
+coverage as the radii shrink.
+
+\stepid{c}
+Install the same slope \(A\in\mathbb R^{p\times d}\) at both endpoints,
+with arbitrary fixed biases, and refit the heads on these codes.
+Keep the tasks in the true whitened coordinates. Allow \(U,A\)
+to depend on the record. If
+\(\gamma=\max_{\mathcal C}\|\Sigma_H^{1/2}A-U\|<1\),
+the installed forward minus reverse gain \(D_A\) satisfies
+\[
+ |D_A|\le dM/p,\qquad
+ |D_A-\tr(U^\top C(\hat T)U)/p|\le(d/p)(c+2\gamma M).
+\]
+For \(A=\hat\Sigma^{-1/2}U+E\), one may take
+\(\gamma\le\sqrt{\|\hat\Sigma\|}\|E\|+u\|A\|/(2\sqrt a)\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:Ia.8:2}
+\hyperref[full:S1.2]{S1.2}(a) covers all Gram entries. The population matrix is positive
+semidefinite with top-left entry one and satisfies the endpoint
+equalities by the common marginal law. The constrained box is
+therefore nonempty on coverage. Continuity of the root and inverse
+on the positive region and compactness imply attainment of the
+defining maxima. Expanding
+\(TT^\top-\hat T\hat T^\top=(T-\hat T)T^\top+\hat T(T-\hat T)^\top\)
+and using \(\|T\|\le\|\hat T\|+\eta\) gives
+\(\|TT^\top-\hat T\hat T^\top\|\le(2\|\hat T\|+\eta)\eta\).
+Apply this to the transposed matrices too. The sum bounds
+\(\|C(T)-C(\hat T)\|\) by \(c\), hence \(\|C(T)\|\le M\).
+
+Each mean vector and raw moment block moves by at most \(\epsilon\).
+Expanding the difference of two mean outer
+products shows both \(\|\Sigma_H-\hat\Sigma\|\) and
+\(\|K_H-K_{\hat H}\|\) are at most \(u\).
+Let \(a>0\) lower-bound every covariance eigenvalue here.
+For \(P,Q\succeq aI\), set \(Z=P^{1/2}-Q^{1/2}\).
+Then \(P^{1/2}Z+ZQ^{1/2}=P-Q\). Differentiate
+\(e^{-tP^{1/2}}Z e^{-tQ^{1/2}}\) and integrate to infinity.
+Each exponential norm is at most \(e^{-t\sqrt a}\), yielding
+\(\|Z\|\le\|P-Q\|/(2\sqrt a)\). The inverse identity gives the
+inverse-root bound \(\|P-Q\|/(2a^{3/2})\).
+Change the middle factor in \(T_H\) first, then each inverse root,
+to obtain \(\eta\le u/a+u\|K_{\hat H}\|/a^2\).
+On coverage all candidates are within \(2\epsilon\) of the truth.
+With fixed dimension, bounded widths and fixed positive population
+covariance, \(a\) is eventually bounded below and the other factors
+above as the radii shrink. Thus
+\(\eta=O(\max_l w_l\sqrt{\log(2N/\alpha)/n})\).
+
+Install the same physical slope \(A\in\mathbb R^{p\times d}\)
+at both endpoints, with arbitrary fixed biases absorbed by free
+refitted intercepts. Allow \(U,A\) to depend on these records.
+If \(\gamma=\max_{\mathcal C}\|\Sigma_H^{1/2}A-U\|<1\), then
+\(B=\Sigma^{1/2}A\) satisfies
+\(\|Bv\|\ge(1-\gamma)\|v\|\). Write \(B=VR\) for an orthonormal
+frame \(V\) and invertible \(R\). Refitting preserves all affine
+functions under this change, hence the installed difference is
+\(D_A=\tr(V^\top C(T)V)/p\), with \(|D_A|\le dM/p\).
+
+For \(P=UU^\top,Q=VV^\top\) each column \(u_i\) lies within
+\(\gamma\) of the corresponding installed column of \(B\). Therefore
+\[
+ \sum_i\|(I-Q)u_i\|^2=d-\tr(PQ)
+       =\sum_j\|(I-P)v_j\|^2\le d\gamma^2 .
+\]
+Both sums of unsquared distances are at most \(d\gamma\) by
+Cauchy--Schwarz. Expanding the two double sums and using symmetry of
+\(C=C(T)\) gives
+\(\sum_i\langle Qu_i,Cu_i\rangle=\sum_j\langle Pv_j,Cv_j\rangle\).
+Subtract this common term from the two trace expressions to bound
+their difference by \(2d\gamma M\). Replacing \(C(T)\) by \(C(\hat T)\)
+on \(U\) costs at most \(dc\). Thus
+\[
+ |D_A-\tr(U^\top C(\hat T)U)/p|\le(d/p)(c+2\gamma M).
+\]
+If \(A=\hat\Sigma^{-1/2}U+E\), the root bound in (b) gives
+\(\gamma\le\sqrt{\|\hat\Sigma\|}\|E\|+u\|A\|/(2\sqrt a)\).
+For a prescribed meaningful gap \(\zeta>0\) the structural bound alone
+excludes that magnitude only if \(dM/p<\zeta\). Withhold a directional
+claim if the interval contains zero. Uncertified rank, unstable whitening,
+nonaffine writes and heads kept fixed across tasks require other checks.
+\end{proof}
+\returnlink{Ia.8}{\hyperref[sec:changing]{Main text, p.~\pageref*{sec:changing}}}
+
+\entry{Ib.1}{Joint pass probabilities on one delivery}
+Let \(Z\) include all randomness shared by one delivery, including
+training, calibration, archive choice, common evaluation noise and
+the states of all simultaneously deployable heads. Conditional on
+\(Z\), draw task and private-noise pairs \((T_i,\xi_i)\) independently
+with a common conditional law and fixed task marginal \(\pi\). The
+same code and permitted heads give measurable indicators
+\(A_i=\mathbf1\{R(Z,T_i,\xi_i)\le c(T_i)\}\). Write
+\(q(Z)=\Pr(A_i=1\mid Z)\), \(S_n=\Pr(A_1=\cdots=A_n=1)\).
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:Ib.1}
+\stepid{a}
+For each \(n\ge1\), the conditional all-pass probability is \(q(Z)^n\)
+almost surely, and
+\[
+ S_n=\mathbb E q^n,\qquad S_2-S_1^2=\operatorname{Var}(q),\qquad
+ S_1^n\le S_n\le S_1 .
+\]
+For \(n\ge2\), equality on the left holds exactly for almost surely
+constant \(q\), and equality on the right exactly for
+\(q\in\{0,1\}\) almost surely.
+
+\stepid{b}
+For each rational \(0<u<1\), two delivery laws attain both extremes
+\(u^n,u\) for every \(n\ge2\) with the same \(S_1=u\), finite uniform
+task library, code width, readout permissions and zero squared-risk
+threshold.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:Ib.1}
+Each \(A_i\) depends on both the common state and a private pair.
+To pass conditional independence to these indicators, first consider
+products of a bounded measurable function of \(Z\) and an indicator
+of a private event. The common factors can be taken outside the
+conditional expectation and the conditional law factors on the private
+events. Extend by finite linear combinations and bounded monotone
+limits in each argument successively. The functional monotone class
+theorem applies because the rectangles generate the product sigma
+field. It gives
+\[
+ \mathbb E\!\left[\prod_{i=1}^n A_i\ \middle|\ Z\right]
+       =\prod_{i=1}^n\mathbb E[A_i\mid Z].
+\]
+Equivalently one can condition the finite vector of pass indicators.
+the conditional probabilities of its finitely many binary strings are
+nonnegative and sum to one outside a common null set. This argument
+requires no regular conditional law on the full private-noise space.
+The product on the left indicates the intersection, so the conditional
+all-pass probability is \(q(Z)^n\)
+almost surely. Averaging over deliveries gives
+\[
+ S_n=\mathbb E q^n,\qquad S_2-S_1^2=\operatorname{Var}(q).
+\]
+For \(n\ge2,\ x,a\in[0,1]\), multiplication and cancellation give
+\[
+ x^n-a^n-na^{n-1}(x-a)
+  =(x-a)^2\sum_{k=0}^{n-2}(k+1)a^k x^{n-2-k}.
+\]
+If \(x\ne a\), one endpoint power in the sum is positive. Integrating
+at \(x=q,\ a=S_1\) kills the linear term and proves \(S_1^n\le S_n\),
+with equality exactly when \(q\) is almost surely constant. Since
+\(x-x^n\ge0\) vanishes only at zero and one, \(S_n\le S_1\), with
+equality precisely when \(q\) takes only these two values almost
+surely. At \(n=1\) there are no equality restrictions.
+
+For any rational \(u=k/L\in(0,1)\), use a common uniform library of
+\(L\) tasks. The input consists of \(L\) independent fair signs.
+Task \(j\) predicts sign \(j\) with squared-risk threshold zero.
+The width-\(L\) code retains coordinates or zeros them according to
+a delivery mask. All coordinate heads coexist. Retention gives risk
+zero. A dropped sign is independent of the code and has variance one,
+so even a refitted affine head cannot improve on risk one.
+A stable delivery always retains the first \(k\) coordinates.
+A second delivery retains everything with probability \(u\) and
+nothing otherwise. The same width, permissions and task prior give
+\(S_1=u\) for both, but the two joint rates are \(u^n\) and \(u\)
+for every \(n\ge2\). Repeated draws reuse the same heads.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:Ib.1:2}
+
+
+\stepid{c}
+For every \(0<u<1\), omitting one shared noise variable can give
+conditional one-task probabilities \(u\) and two-task probability
+\(u\ne u^2\) on the incomplete record.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:Ib.1:2}
+Keep the recorded archive constant but omit a shared independent
+\(B\sim\operatorname{Bernoulli}(u)\). Let both evaluation risks be
+\((1-B)^2\) with threshold zero. Each passes with probability \(u\)
+given the incomplete record, yet the joint probability is \(u>u^2\).
+Including \(B\) restores the product formula with \(q=B\).
+Task-dependent shared noise requires rechecking the conditional task
+law. Repeated random tasks and a fixed prescribed checklist are
+distinct evaluation protocols.
+\end{proof}
+\returnlink{Ib.1}{\hyperref[sec:library]{Main text, p.~\pageref*{sec:library}}}
+
+\entry{Ib.2}{Estimation from sampled task outcomes}
+For integers \(m\ge n\ge1\) use the complete delivery \(Z\) of \hyperref[full:Ib.1]{Ib.1}
+and the observed pass count \(K=\sum_{i=1}^m A_i\). No outcomes of
+unobserved tasks are accessible.
+One protocol draws independent Bernoulli passes of common parameter
+\(q(Z)\) given \(Z\). The other samples uniformly without replacement
+from a fixed table of \(L\ge m\) tasks, of which \(H(Z)\) pass.
+In both cases all tasks use the delivered code and its coexisting
+heads. Define \(\hat s=\binom K n/\binom m n\), taking the numerator
+as zero if \(K<n\).
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:Ib.2}
+\stepid{a}
+The statistic is conditionally unbiased for the all-pass probability
+on a fresh draw of \(n\) tasks under the same protocol.
+\[
+ \mathbb E[\hat s\mid Z]=
+ \begin{cases}
+ q(Z)^n &\text{for conditionally independent passes},\\
+ \binom{H(Z)}n/\binom L n &\text{for sampling without replacement}.
+ \end{cases}
+\]
+The second target can be strictly below \((H(Z)/L)^n\).
+
+\stepid{b}
+For either protocol let \(S\) be its unconditional target.
+For \(B\ge1\) independent identically distributed complete deliveries
+with independent repetitions of task sampling and \(0<\alpha<1\),
+\[
+ \mathbb E\!\left[B^{-1}\sum_b\hat s_b\right]=S,\qquad
+ \Pr\!\left(\left|B^{-1}\sum_b\hat s_b-S\right|>
+              \sqrt{\frac{\log(2/\alpha)}{2B}}\right)\le\alpha .
+\]
+
+\stepid{c}
+If instead \(m<n\), no statistic based only on \(m\) independent
+Bernoulli outcomes and independent randomness is integrable and
+unbiased for \(q^n\) for every \(q\in[0,1]\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:Ib.2}
+Counting successful subsets gives
+\[
+ \hat s=\frac{\binom K n}{\binom m n}
+       =\left(\binom m n\right)^{-1}\sum_{\substack{I\subseteq\{1,\ldots,m\}\\|I|=n}}
+                  \prod_{i\in I}A_i ,
+\]
+where the numerator is zero if \(K<n\). The identity counts all
+subsets of successful positions. With conditionally independent
+Bernoulli draws of common parameter \(q(Z)\), every product has
+conditional expectation \(q(Z)^n\), hence so does \(\hat s\).
+
+Alternatively fix a table of \(L\ge m\) tasks of which \(H(Z)\)
+pass, and sample \(m\) uniformly without replacement. Every ordered
+distinct tuple in \(n\) specified positions has exactly
+\((L-n)!/(L-m)!\) completions to the full draw. Thus the chance of
+success in those positions is \(\binom{H(Z)}n/\binom L n\), also
+the conditional expectation of \(\hat s\). Each target is the
+all-pass probability on a fresh \(n\)-draw under its own protocol.
+For \(L=m=n=2,\ H=1\), the second target is zero, strictly below
+\((H/L)^2=1/4\). If table entries still have common random effects,
+fix their realization in the conditioning information before counting.
+
+For either protocol, let \(S\) average its conditional target over
+deliveries. Repeat the complete delivery and task sampling independently
+\(B\ge1\) times with the same law. By iterated expectation and the
+width-one column bound of \hyperref[full:S1.2]{S1.2}(a),
+\[
+ \mathbb E\!\left[B^{-1}\sum_b\hat s_b\right]=S,\qquad
+ \Pr\!\left(\left|B^{-1}\sum_b\hat s_b-S\right|>
+              \sqrt{\frac{\log(2/\alpha)}{2B}}\right)\le\alpha .
+\]
+All overlapping subsets of one delivery contribute one bounded
+statistic. They do not increase \(B\). Withhold a strict threshold
+decision if the interval includes that threshold.
+
+For fixed \(m<n\) suppose an estimator based solely on \(m\) independent
+Bernoulli outcomes and independent randomness were integrable and
+unbiased for \(q^n\) for every \(q\in[0,1]\). At \(q=1/2\) every
+binary string \(x\) has positive probability, so the estimator's
+mean \(a_x\) over its independent random tape is finite for each
+string. These means are independent of \(q\). Consequently its
+expectation is
+\[
+ \sum_{x\in\{0,1\}^m}a_x q^{|x|}(1-q)^{m-|x|},
+ \qquad |x|=\sum_i x_i .
+\]
+This polynomial has degree at most \(m\). Its difference from \(q^n\)
+has nonzero leading coefficient and cannot vanish throughout the unit
+interval. The impossibility includes randomized and signed estimators.
+\end{proof}
+\returnlink{Ib.2}{\hyperref[sec:learn]{Main text, p.~\pageref*{sec:learn}}}
+

@@ -1,0 +1,54 @@
+\phantomsection\label{results}
+\addcontentsline{toc}{section}{Can JEPA Alone Be the Foundation of a General-Purpose World Model?}
+\begingroup
+\setlength{\parskip}{0pt}
+\newcommand{\resultline}[5]{%
+  \par\vfill
+  \ifnum#1=1\def\linecolor{teal}\else\ifnum#1=5\def\linecolor{teal}\else\def\linecolor{mist}\fi\fi
+  {\color{\linecolor}\rule{\linewidth}{.46pt}\par}\vspace{.65mm}%
+  \phantomsection\label{question:#1}%
+  {\fontsize{11.7}{14}\selectfont\bfseries\color{ink}\textsf{\color{teal}#1}\enspace #2\hfill
+    {\normalfont\small\sffamily\hyperref[#3]{p.~\pageref*{#3}}\enspace\textcolor{mist}{/}\enspace
+      \hyperref[#4]{Proof, p.~\pageref*{#4}}}\par}\nobreak
+  \vspace{.55mm}{\fontsize{10.8}{13.3}\selectfont\ifnum#1=5\textbf{No, not in general.}\else\textbf{No.}\fi\ #5\par}}
+{\fontsize{19.5}{21.8}\selectfont\bfseries\color{ink}Can JEPA Alone Be the Foundation\\
+of a General-Purpose World Model?\par}
+\vspace{1.6mm}
+{\fontsize{11}{13.5}\selectfont
+A low loss alone gives no such guarantee. Some limits apply beyond JEPA.\par}
+\resultline{01}{Must a JEPA optimum predict its own target best?}{cor:interval}{pf:interval}
+{\textbf{One rival predicts each winner's future features more accurately.}
+This holds for every global optimum in a stationary Gaussian family with two spectral gaps. We allow all
+centered, whitened measurable encoders of a given width and optimal affine predictors.}
+\resultline{02}{Can the JEPA score tell the future from the past?}{sec:arrow}{deriv:Ia.2}
+{Reversing time leaves the shared affine loss unchanged for every encoder. Yet it can
+reverse the ranking on forecasts averaged over random external directions.}
+\resultline{03}{Can probabilistic JEPA prevent this reversal?}{sec:log}{deriv:Ia.7:2}
+{Even with exact conditional distributions, the shared log score improves along our
+Gaussian path while the average log score on external forecasts deteriorates.}
+\resultline{04}{Does freezing the JEPA target guarantee transfer?}{thm:floor}{pf:floor}
+{Under squared loss with unrestricted measurable encoders and heads, every optimum
+protects a task exactly when the target's conditional mean determines the task's conditional mean.}
+\resultline{05}{Can JEPA scale its way out of the problem?}{sec:scaling}{deriv:B3.3:3}
+{Width can suffice in a \hyperref[claim:B3.3]{fixed world}. In our growing Gaussian family,
+\textbf{every optimum stays at chance on all tasks at every width.} At fixed positive noise and
+accuracy gain, protecting \(k\) of \(d\) tasks costs \(\Theta(k/d)\) in excess loss per coordinate.}
+\resultline{06}{If one code passes every test, must JEPA?}{sec:bundle-fail}{pf:interval}
+{One rival can pass an entire list of tests that every JEPA optimum fails.
+A \hyperref[ex:gap]{separate example} shows how averaging across models can understate the cost of one code.}
+\resultline{07}{Can a more expressive encoder always rescue JEPA?}{thm:global}{pf:global}
+{The first result already allows every measurable encoder subject to whitening and width.
+In restricted networks, \hyperref[sec:curve]{curvature} can change what the same width achieves.}
+\resultline{08}{Can auxiliary losses reliably repair JEPA?}{sec:aux}{pf:background-aux}
+{In the \hyperref[sec:growing]{growing family}, adding a background forecast leaves every optimum at chance. Using JEPA as the \hyperref[deriv:C4.1]{auxiliary loss} can help one hidden task and hurt another.}
+\resultline{09}{Do high average scores make JEPA general-purpose?}{sec:joint-pass}{deriv:Ib.1}
+{With the same mean pass rate \(u\), the probability that one model passes all \(n\)
+independent task draws can be \(u^n\) or \(u\). Both extremes occur for every rational \(0<u<1\).}
+\resultline{10}{Does action-conditioned JEPA guarantee good control?}{sec:robot-predictability}{pf:plans}
+{In an \hyperref[sec:earlier-action]{earlier example}, every optimum loses the control state.
+Here we prove a control bound from errors in the score differences between plans.}
+\vfill
+{\color{mist}\rule{\linewidth}{.5pt}\par}\vspace{1.3mm}
+{\small\color{ink}Sharing can \hyperref[thm:sharing]{reduce finite-sample error}. \hfill\hyperref[sec:open]{Two conjectures}\enspace/\enspace\hyperref[sec:community]{Community studies}\par}
+\endgroup
+\clearpage

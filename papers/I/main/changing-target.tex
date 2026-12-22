@@ -1,0 +1,88 @@
+\par\needspace{6\baselineskip}\section{When the representation sets the target}\label{sec:changing}
+
+In the shared encoder model,
+a change to the encoder alters the description of both the present
+and the future. Can a new representation earn a better score on its
+own target, yet be worse at predicting \emph{either} fixed target?
+
+\subsection{Four predictions on one law}
+
+Let \(X,X'\) have the same marginal law. Take any two measurable codes
+\(f_i\), \(i=0,1\), with mean zero and identity covariance in
+\(\mathbb R^d\), \(d\ge1\). Fit the best affine head separately in
+each cell under the same population law. Define
+\[
+ M_{ij}=\mathbb E[f_i(X)f_j(X')^\top],\qquad
+ S_{ij}=\|M_{ij}\|_{\rm F}^2/d,\qquad L_{ij}=1-S_{ij}.
+\]
+Proposition~\ref{prop:trace} with only the intercept as common input,
+or direct least squares, gives the fitted output \(M_{ij}^\top f_i(X)\)
+and per-coordinate risk \(L_{ij}\). Equal covariance fixes the scale
+of all four prediction problems.
+
+Identify A with index 0 and B with index 1 in the introduction.
+Reading down a column changes only the present code. Moving along
+the diagonal changes both codes. Reversing time transposes the score
+table since \(M^{\rm rev}_{ij}=M_{ji}^\top\). In particular, even the
+entire collection of shared scores is insensitive to this reversal.
+These four fits are diagnostics. They cannot be pooled into the
+single candidate required by \eqref{eq:band}.
+
+\subsection{A strict reversal over an interval}
+
+Split a frame into two \(d\)-vectors. Take \(a>0,\ b>c>0,\ a\ge c\),
+and suppose the matrix \(T\) below has operator norm less than one.
+Let two adjacent frames of a stationary Gaussian process have standard
+normal marginals and cross moment
+\[
+ T=\mathbb E[X{X'}^\top]=
+ \begin{pmatrix}a&b\\-c&0\end{pmatrix}\otimes I_d .
+ \qquad
+ g_x(X)=\cos x\,X_1+\sin x\,X_2,\qquad
+ h=\tfrac12\arctan\!\left(\frac{b-c}{a}\right).
+\]
+Each \(g_x\) is whitened. Write \(L(x,y)\) for the risk with present code \(g_x\) and future target \(g_y\). The assumptions describe a family at every
+width. Positive common rescaling of \(a,b,c\) can enforce strict
+contraction without changing \(h\).
+
+\needspace{9\baselineskip}
+\par\needspace{6\baselineskip}\begin{theorem}[The diagonal winner loses in both columns]
+\label{thm:columns}
+For every \(0\le t<u\le h\), put \(f_0=g_t,\ f_1=g_u\).
+Then the four risks satisfy
+\begin{equation}\label{eq:four}
+ \boxed{L_{01}<L_{11}<L_{00}<L_{10}.}
+\end{equation}
+More generally, holding \emph{any} \(g_y\), \(0\le y\le h\),
+fixed as the future target gives \(L(t,y)<L(u,y)\).
+Reversing time reverses this last comparison while preserving
+both self-prediction scores.
+\end{theorem}
+
+Along the diagonal, the relevant covariance increases until \(h\). At every fixed future angle, the same covariance decreases as the present angle increases. The proof constructs a stationary process and verifies both signs, including the endpoint.\prooflink{columns}
+
+\paragraph{A separate check on target difficulty.}
+Let \(C_j=d^{-1}\|\mathbb E[f_j(X')\mid X]\|_2^2\).
+With the full history and all measurable heads, the minimum risk
+per coordinate is \(1-C_j\), by the projection identity in
+Theorem~\ref{thm:floor}. The fitted affine predictor using just
+\(f_i(X)\) is one such function of the full history. Thus
+\(S_{ij}\le C_j\). Adding and subtracting these two ceilings gives
+\[
+ S_{11}-S_{00}=(C_1-C_0)
+       -\big[(C_1-S_{11})-(C_0-S_{00})\big].
+\]
+The first difference measures how much more predictable the new
+target is from the full observation. The bracket measures a change
+in the gap to that reference. For any square-integrable full-history output \(p(X)\),
+\(1-d^{-1}\mathbb E\|f_j(X')-p(X)\|^2\le C_j\).
+A poor fit alone cannot establish this ceiling.
+
+\paragraph{What the reversal rules out.}
+A lower diagonal loss alone cannot certify that the present code
+improved even on the two target descriptions used in the comparison.
+The direction holds throughout the stated interval, including arbitrarily
+close pairs. This is a comparison of population optima for separately
+refitted heads. It specifies neither an optimization trajectory nor the
+probability that training reaches these representations.
+

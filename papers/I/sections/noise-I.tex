@@ -1,0 +1,61 @@
+
+\subsection{How many tasks can beat a background predictor?}
+
+A code can carry several independent distinctions through its last
+few digits. Independent deployment noise creates a cost for this
+strategy even with unrestricted measurable heads. Let \(A=A(X)\)
+be a specified background variable and \(Z=f(X)\) any square-integrable
+code. Write \(H_A=\mathbb E\|Z-\mathbb E[Z\mid A]\|^2\).
+Deploy \(W=Z+\sigma G\), where \(\sigma>0\) and \(G\) is a standard
+Gaussian independent of the observations and labels. For sign labels
+\(Y\in\{-1,1\}^m\), put \(U=\mathbb E[Y\mid X]\). Assume a
+conditional moment bound, almost surely for every \(t\in\mathbb R^m\),
+\[
+ \log\mathbb E[\exp\langle t,U-\mathbb E[U\mid A]\rangle\mid A]
+ \le \Lambda\|t\|^2/2 .
+\]
+Let \(a_j(V)\) denote the best accuracy reading \(V\) for label \(j\).
+With \(N=\#\{j:a_j(W)\ge a_j(A)+\tau\}\), \(\tau>0\), one has
+\begin{equation}\label{eq:noise}
+ 4\tau^2\sigma^2 N\le\Lambda H_A.
+\end{equation}
+
+To prove it, keep the original data and labels in a reference law
+\(Q\), changing only the deployment mean to \(\mathbb E[Z\mid A]\).
+Under the actual law \(P\) the expected log likelihood ratio is
+\(H_A/(2\sigma^2)\), by expanding the two Gaussian squares and using
+the independent noise. Let \(d_j(W)\) be the optimal sign decisions
+on the counted rows, zero elsewhere. For
+\(F=\langle d(W),U-\mathbb E[U\mid A]\rangle\) we have
+\(\mathbb E_P F\ge2\tau N\). Indeed the actual signed reward is
+\(2a_j(W)-1\), while the subtracted term is bounded by
+\(\mathbb E|\mathbb E[Y_j\mid A]|=2a_j(A)-1\).
+Under \(Q\), conditioning on \(A,W\) fixes the coefficients without
+revealing any extra signal. For \(t>0\), Jensen's inequality gives
+\[
+ 2t\tau N-H_A/(2\sigma^2)\le\log\mathbb E_Q e^{tF}
+ \le\Lambda t^2N/2 .
+\]
+Take \(t=2\tau/\Lambda\) if \(\Lambda>0\), or let \(t\) grow without
+bound if \(\Lambda=0\). A universal choice is \(\Lambda=m\), by the
+bounded-variable moment bound and \(\|t\|_1^2\le m\|t\|^2\).
+Repeating one fair sign visible in \(X\) and independent of \(A\)
+forces this value by variance along the normalized all-ones vector.
+
+\paragraph{Relating the bound to prediction.}
+Use the shared code model above and \(K=T^*T\). Suppose an invariant subspace of background-measurable functions \(E\) of dimension \(R\) has eigenvalues
+at least \(b+g\), with \(K\preceq bI\) on its complement, \(g>0\).
+Let \(P\) project onto the white code columns and \(\Pi\) onto \(E\).
+For total excess \(e\) above \(d-M_d\), even with a suboptimal
+prediction head,
+\[
+ H_A\le d-\tr(P\Pi)\le (d-R)_++e/g .
+\]
+Indeed compress \(K\) to \(E+\operatorname{ran}P\). Subtracting
+\(g\Pi\) preserves the order of the two blocks, so it decreases
+the leading \(d\)-sum by \(g\min(d,R)\). Before subtraction the
+sum is at most \(M_d\), afterwards it is at least
+\(\tr(PK)-g\tr(P\Pi)\). The risk is at least \(d-\tr(PK)\).
+Finally, every predictor in \(E\) is measurable with respect to \(A\).
+Combining with \eqref{eq:noise} yields an obstruction for one noisy
+code even if every task can use its own optimal head.

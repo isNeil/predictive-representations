@@ -1,0 +1,137 @@
+
+\subsection{Can a nonlinear encoder rescue the global optimum?}
+\label{sec:global}
+
+The interval comparison leaves open whether an encoder outside the
+family wins. Retain the Gaussian law in Theorem~\ref{thm:columns}.
+Write \(s=\|T\|_{\rm op}\), \(k=(b+c)/2\),
+\(\Delta=\sqrt{a^2+(b-c)^2}\) and \(\lambda=(a+\Delta)/2\).
+Let \(\Pi_1\) project onto linear functions of a standard Gaussian
+frame. All coordinates of the code may now be arbitrary measurable
+functions with finite second moment. We still refit an affine head.
+
+\begin{theorem}[All global optimizers under two gaps]\label{thm:global}
+Suppose \(2k^2<a\Delta\) and \(2s^4<\lambda^2\).
+For every centered, whitened, shared \(d\)-coordinate code \(f\),
+write \(C_f=\mathbb E[f(X)f(X')^\top]\). Then
+\[
+ d\lambda^2-\|C_f\|_F^2
+ \ \ge\ (\lambda^2-2s^4)\sum_{i=1}^d\|(I-\Pi_1)f_i\|_2^2.
+\]
+The minimum total prediction risk is \(d(1-\lambda^2)\).
+The entire set of minimizers is \(O f_h\) almost surely, with
+\(O^\top O=I_d\). Any subclass containing a member of this orbit
+has precisely its intersection with the orbit as minimizers.
+\end{theorem}
+
+Both gaps can hold on an open parameter set. First make \(b,c\)
+small relative to \(a\) with \(0<c<b\). Common positive rescaling
+preserves the first inequality. The left side of the second then
+shrinks to fourth order and the right side to second order.
+The first gap compares competing linear subspaces. The second
+limits what can be gained by using higher Gaussian degrees.
+
+\begin{proof}
+\emph{Step 1. Linear compression at every smaller width.}
+For an orthonormal \(m\)-frame \(F\) in \(\mathbb R^{2d}\), \(m\le d\),
+rotate the two blocks by \(h\) into the eigenbasis of the symmetric
+part of \(T\). Denote the resulting blocks by \(U,V\).
+With \(D=V^\top V,\ K=U^\top V,\ A=VU^\top\), we obtain
+\[
+ F^\top TF=\lambda I-\Delta D+k(K-K^\top).
+\]
+The two parts are Frobenius orthogonal. Write \(v=\tr D,w=\tr D^2\).
+Using \(U^\top U=I-D\) and cycling traces gives
+\[
+ 4v-2w-\|K-K^\top\|_F^2
+ =2\|V-UK\|_F^2+2\|VK\|_F^2+\|A+A^\top\|_F^2 .
+\]
+Thus the deficit \(m\lambda^2-\|F^\top TF\|_F^2\) is at least
+\[
+ (2\lambda\Delta-4k^2)(v-w)+(a\Delta-2k^2)w .
+\]
+Since \(0\preceq D\preceq I\), both contributions are nonnegative
+and equality in the optimum forces \(V=0\). The first gap has a
+boundary witness for \(m=d\ge2\). Use both signs of one block
+coordinate and omit another positive coordinate. The deficit is
+exactly \(a\Delta-2k^2\).
+
+\emph{Step 2. Higher Gaussian degrees.}
+Rotate the input and output coordinates separately for a singular
+value decomposition of \(T\). These rotations preserve each Gaussian
+degree. In the new coordinates, the pairs are independent across
+indices with correlations \(s_j\le s\). Expanding the conditional
+Gaussian exponential
+\[
+ \mathbb E[\exp(tY_j-t^2/2)\mid X_j]
+ =\exp(s_jt X_j-(s_jt)^2/2)
+\]
+in normalized Hermite polynomials shows that the conditional
+expectation on a multi-index \(\alpha\) has multiplier
+\(\prod_j s_j^{\alpha_j}\). The product Hermite basis is complete.
+Indeed, a square-integrable function orthogonal to all polynomials
+has an entire Gaussian-weighted Laplace transform by Cauchy--Schwarz,
+with every derivative zero at the origin. Fourier uniqueness gives
+the zero function. Thus degrees at least two have operator norm at
+most \(s^2\) in either direction and have zero cross terms with degree one.
+
+\emph{Step 3. The same coordinates at both ends.}
+Rotate the output coordinates of \(f\) together to diagonalize the
+Gram matrix of its linear parts. Write the diagonal as \(p_i\), and
+\(q_i=1-p_i\). Normalizing the nonzero parts gives orthonormal
+families in the two sectors. Write their cross moments as \(M,N\)
+respectively, padding missing rows and columns with zeros. We have
+\[
+ C_{ij}=\sqrt{p_i p_j}M_{ij}+\sqrt{q_i q_j}N_{ij},\qquad
+ C_{ij}^2\le\min(p_i,p_j)M_{ij}^2+\max(q_i,q_j)N_{ij}^2.
+\]
+For \(p_i\le p_j\) apply Cauchy--Schwarz with the unit vector
+\((\sqrt{p_j},\sqrt{q_j})\), and exchange indices otherwise.
+Integrate the linear sum over the common sets \(\{i:p_i>t\}\),
+\(0<t<1\). Step 1 bounds each principal block by its size times
+\(\lambda^2\). The sum is at most \(\lambda^2\sum_i p_i\).
+Every row and column of \(N\) has squared norm at most \(s^4\).
+Using \(\max(q_i,q_j)\le q_i+q_j\) bounds the remaining sum by
+\(2s^4\sum_iq_i\). This proves the inequality. Equality at the
+optimum kills every higher component. Step 1 at full width
+identifies the orbit, and direct substitution verifies attainment.
+\end{proof}
+
+Set \(t=0\) in the interval comparison. Use the fixed task of predicting \(f_0(X')\). Every
+global winner in the theorem loses to the present code \(f_0(X)\)
+on this task, since an input rotation can be absorbed by the head.
+Any risk threshold strictly between the two fitted risks separates
+the candidates. This failure persists under small parameter changes
+that keep the strict gaps and risk inequalities. It does not supply
+a probability of failure under random initialization.
+
+\subsection{A positive case for shared prediction}
+
+On a finite stationary chain, let \(Tg=\mathbb E[g(X')\mid X]\)
+on centered \(L^2\). Assume detailed balance and nonnegative spectrum.
+For a shared whitened frame let \(P\) project onto its columns,
+\(M=s_d(T^2)\) the sum of the top \(d\) eigenvalues and
+\(D=d-\|PTP\|_F^2\) the affine risk. Set
+\(\Delta_{\rm sp}=M-\tr(PT^2)\).
+Then
+\[
+ \Delta_{\rm sp}\le D-(d-M)\le2\Delta_{\rm sp}.
+\]
+Indeed detailed balance makes \(T\) self-adjoint. Its leading space
+attains the minimum. The difference between the middle quantity
+and the left one is \(\|(I-P)TP\|_F^2\). In the spectral basis,
+with eigenvalues \(a_i\), this is
+\(\frac12\sum_{ij}(a_i-a_j)^2P_{ij}^2\).
+For nonnegative \(a_i\) use
+\((a_i-a_j)^2\le|a_i^2-a_j^2|\), split at the cutoff \(t=a_d^2\)
+and omit diagonal terms. The bound is
+\(\sum_i |a_i^2-t|P_{ii}(1-P_{ii})\le\Delta_{\rm sp}\),
+by dropping \(P_{ii}\) above and \(1-P_{ii}\) below the cutoff.
+
+On three equally likely states, average the identity and the swap of
+the first two states. The centered eigenvalues are \(1,0\). A unit
+line with squared first coordinate \(p\) has excesses \(1-p,1-p^2\).
+Their ratio approaches two. The swap alone has eigenvalues \(1,-1\)
+and gives excesses zero and one at \(p=1/2\). Nonnegative spectrum
+therefore matters. Even in the positive case, the desired tasks must
+align with the retained space.

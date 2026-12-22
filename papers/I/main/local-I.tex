@@ -1,0 +1,131 @@
+\par\needspace{6\baselineskip}\section{The local price of improving the weakest task}
+\label{sec:local}
+
+The previous calculation treats fixed linear scores. Many real
+constraints act on parameters. Suppose the available parameters form
+a compact set \(K\subset\mathbb R^p\) containing a neighborhood of
+zero. The continuous prediction risk \(D\) has its unique minimum at
+zero and
+\[
+ D(x)-D(0)=\tfrac12 x^\top Hx+o(\|x\|^2),\qquad H\succ0.
+\]
+Let \(m=\min_i m_i\) for finitely many continuous normalized margins,
+\(b=m(0)\), and let \(I\) be the indices at \(b\). Assume each active margin is differentiable at zero, with gradient \(g_i\). Denote the maximum and minimum of \(m\) at
+cost at most \(e\) by \(M_+(e),M_-(e)\).
+The prediction Hessian fixes the cost of moving in each direction.
+Use \(\|v\|_H^2=v^\top Hv\) and its dual norm.
+
+\subsection{Two different summaries of task gradients}
+
+\par\needspace{6\baselineskip}\begin{theorem}[Opportunity and protection]\label{thm:first}
+With \(\rho=\min_{g\in\operatorname{conv}\{g_i:i\in I\}}\|g\|_{H^{-1}}\)
+and \(a=\max_{i\in I}\|g_i\|_{H^{-1}}\),
+\[
+ M_+(e)=b+\sqrt{2e}\,\rho+o(\sqrt e),\qquad
+ M_-(e)=b-\sqrt{2e}\,a+o(\sqrt e).
+\]
+\end{theorem}
+The band shrinks to the optimum. At scale \(\sqrt{2e}\) its limiting shape is the unit ball in the prediction metric. The nearest point in the dual gradient hull gives a direction supporting every active row. A single largest row controls the lower endpoint.\prooflink{first} See \hyperref[full:J2.1]{the lower endpoint} for the matching adverse direction.
+
+A large gradient for one task increases the possible loss of protection.
+The best common gain has a positive \(\sqrt{2e}\) coefficient exactly when the active gradient hull misses zero. If \(\rho>0\)
+and a sequence spends actual cost \(e_n\downarrow0\) with
+\(x_n/\sqrt{2e_n}\to v\), the fraction of the best possible gain is
+\[
+ \frac{m(x_n)-b}{M_+(e_n)-b}\longrightarrow
+ \frac{\min_{i\in I}g_i^\top v}{\rho}.
+\]
+It can be negative even if the average margin increases. A single
+cosine with the average task gradient fails to evaluate this ratio.
+
+\subsection{When first-order gains cancel}
+
+Suppose each active margin has the additional term
+\(\tfrac12 Q_i[x,x]+o(\|x\|^2)\) after its linear term. Let
+\[
+ \Lambda=\{w\ge0:\textstyle\sum_{i\in I}w_i=1,\
+                  \sum_{i\in I}w_i g_i=0\},\qquad
+ K_0=\{v:g_i^\top v\ge0\text{ for every }i\in I\}.
+\]
+\par\needspace{6\baselineskip}\begin{theorem}[One correction for all contacting tasks]\label{thm:second}
+If \(\Lambda\ne\varnothing\), then
+\begin{equation}\label{eq:second}
+ M_+(e)=b+e\beta+o(e),\qquad
+ \beta=\max_{v\in K_0,\ \|v\|_H\le1}
+            \min_{w\in\Lambda}\sum_{i\in I}w_i Q_i[v,v].
+\end{equation}
+\end{theorem}
+Balanced weights cancel any first-order gain. For a critical velocity \(v\), a finite system of inequalities determines a single correction \(z\) for the rows still in contact. The resulting curved path \(x=\sqrt{2e}\,v+ez\) attains the coefficient after an arbitrarily small inward approximation of \(v\).\prooflink{second}
+
+On the unit disk take \(D=x^2+y^2\) and \(m_\pm=\pm x+y^2\).
+The gradients cancel, yet \(\min(m_+,m_-)=y^2-|x|\le e\) at cost at most \(e\).
+The single choice \((0,\sqrt e)\) attains \(e\) on both tasks
+for \(0\le e\le1\). See \hyperref[full:J3.3]{the interior criterion}
+for a condition precluding all small gains.
+
+\subsection{What a network can change without changing its width}\label{sec:curve}
+
+Theorem~\ref{thm:global} rules out any rescue by a more expressive
+encoder in its Gaussian setting. When the model class is restricted,
+what changes can two networks of equal width actually realize? When first-order task effects cancel, the answer
+depends on how the network bends away from that common tangent.
+
+For a continuous parameterization, locally \(C^2\), \(x=\Phi(\theta)\) with full-column-rank
+derivative \(A\) at zero, use \(H'=A^\top HA,\ g_i'=A^\top g_i\)
+and
+\[
+ Q_i'[u,u]=Q_i[Au,Au]+g_i^\top D^2\Phi(0)[u,u].
+\]
+These follow by expansion when \(\Phi(0)=0\). To apply the global
+band statement on a compact parameter domain, zero must again be an
+interior and unique preimage of the optimum. Recompute the balanced
+weights after restriction. A weight balancing only \(A^\top g_i\)
+need not cancel the last term.
+
+Here is a one-output network where every coefficient can be read
+off. Take a white three-coordinate input \(h\), external target \(h_1\)
+and one unit linear neuron with weights \((s,x,y)\), \(s\ge0\).
+Use both vector tasks \(C_\pm^{1/2}h\) where
+\[
+ C_\pm=aI\pm\tfrac{b_0}{2}(e_1e_2^\top+e_2e_1^\top)
+             +d_\pm e_3e_3^\top ,
+\]
+with \(b_0>0,\ d_+>0>d_-,\ d_++d_->0\) and
+\(a>\max(b_0/2,-d_-)\). These matrices are positive definite.
+Set each threshold to its risk at \(e_1\) and fit both affine heads.
+Proposition~\ref{prop:trace} gives cost \(x^2+y^2\) and margins
+\(\pm b_0sx+d_\pm y^2\).
+
+Tie \(x=cy^2\) and \(s=\sqrt{1-y^2-c^2y^4}\) on \(|y|\le r\)
+with \(r^2+c^2r^4<1\). Every fixed \(c\) has the same tangent at zero.
+Feasibility is exactly \(y^2+c^2y^4\le e\), whose maximal
+\(y^2\) is \(e+o(e)\). The minimum of the two margins equals
+\(y^2\min(d_++b_0c,d_- -b_0c)+O(y^4)\) uniformly near zero.
+Keeping \(y=0\) available gives
+\[
+ \lim_{e\downarrow0}\frac{M_c(e)}e
+   =\max\{0,\min(d_++b_0c,d_- -b_0c)\}.
+\]
+In particular, every straight ray in the free \((x,y)\) chart
+initially loses on some row. If its \(x\)-component is nonzero, one
+linear term is negative. Otherwise \(d_-y^2<0\) for nonzero \(y\).
+For the curved parameterization the coefficient of \(e\) is positive on
+\((-d_+/b_0,d_-/b_0)\) and vanishes elsewhere. A zero coefficient need not rule out a higher-order gain. Its peak is
+\((d_++d_-)/2\). A sampling law for \(c\) would assign the interval
+a probability. A law on trained weights needs its own analysis.
+The
+\hyperref[claim:J3.5]{restricted coefficient in Theorem~\ref*{claim:J3.5}}
+therefore distinguishes two parameterizations of the same width.
+See \hyperref[full:J3.4]{the exact budget curve} and
+\hyperref[full:J3.5]{the parameterized-path theorem}.
+
+\paragraph{Where the smooth model comes from.}
+For a finite family of \(C^2\) columns in \(L^2\) with locally constant
+rank, choose independent columns at the base point. Their Gram matrix
+stays invertible nearby and they continue to span the family.
+The fitted projection \(P=A(A^*A)^{-1}A^*\) using this subfamily
+is \(C^2\). With a \(C^2\) target column, the squared norm of
+\(r=(I-P)Y\) has second derivative
+\(2\|\dot r\|^2+2\langle r,\ddot r\rangle\).
+This also handles a changing target. Rank changes, activation switches
+and redundant directions require separate checks before the local theorems apply. See \hyperref[full:J2.3]{the readout differentiation proof}.

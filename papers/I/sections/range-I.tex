@@ -1,0 +1,153 @@
+\section{How much task utility fits in a prediction budget?}
+\label{sec:range}
+
+Fixing the prediction target restores a useful common scale. In the
+whitened dictionary of Section~\ref{sec:trace} put \(K=M_FM_F^\top\).
+For one task or a specified average write the gain as \(\tr(PC)\)
+up to a constant. Assume all rank-\(d\) orthogonal projectors are
+available with coexisting optimal heads. Write \(s_d(A)\) for the sum
+of the largest \(d\) eigenvalues of a symmetric matrix. The prediction
+cost above the optimum is \(s_d(K)-\tr(PK)\).
+For \(A=C,-C\) and \(e>0\) define
+\[
+ V_A(e)=\max_{\tr(PK)\ge s_d(K)-e}\tr(PA).
+\]
+Both endpoints are attainable, with the lower gain given by
+\(-V_{-C}(e)\). They can occur at different codes. We will not combine
+coordinates from different optimizers to form a task vector.
+
+\subsection{A scalar price for each endpoint}
+
+\begin{proposition}[One task and one prediction constraint]
+For \(a=s_d(K)-e\), \(e>0\),
+\begin{equation}\label{eq:price}
+ V_A(e)=\min_{\lambda\ge0}\{s_d(A+\lambda K)-\lambda a\}.
+\end{equation}
+At zero tolerance the feasible subspaces contain the strict leading
+block of \(K\) and fill the remaining slots in its cutoff eigenspace.
+The value is the trace on the forced block plus the leading spectral
+sum of the compression of \(A\) to the tie block for the remaining slots.
+\end{proposition}
+
+\begin{proof}
+Allow \(0\preceq X\preceq I,\ \tr X=d\) temporarily. Its image
+\((z,y)=(\tr(XK),\tr(XA))\) is compact and convex.
+Maximizing any linear combination fills the largest eigenvalues,
+as the diagonal entries in the eigenbasis lie in \([0,1]\) and sum
+to \(d\). Let \(v\) be the relaxed optimum for \(z\ge a\).
+A point strictly above \(a\) exists. Interpolating any pair with
+\(z_-<a<z_+\) to \(a\) gives
+\[
+ \frac{y_--v}{a-z_-}\le\frac{v-y_+}{z_+-a}.
+\]
+A nonnegative finite price between all such bounds exists, taking
+zero if there are no lower bounds. Thus
+\(y+\lambda(z-a)\le v\) on the whole image. The converse follows by
+evaluating at a feasible optimizer. The two-row recovery argument
+in Section~\ref{sec:joint} produces an actual projector. At zero
+tolerance, equality in the diagonal filling bound fixes the strict
+blocks. A second application inside the tie gives the stated value.
+\end{proof}
+
+\subsection{An exact change of coordinates below the first gap}
+
+Suppose the eigenvalues \(k_i\) of \(K\) are decreasing in the weak
+sense and \(g=k_d-k_{d+1}>0\). Work in this eigenbasis and write
+\(P_0\) for the leading projector. If \(0\le e<g\), any feasible frame
+can be rotated on the right into the form
+\[
+ F(Z)=\begin{pmatrix}(I-Z^\top Z)^{1/2}\\ Z\end{pmatrix},\quad
+ Q(Z)=\sum_{i\le d<j}(k_i-k_j)Z_{ji}^2\le e .
+\]
+Indeed the escaped mass in the lower block is at most \(e/g<1\).
+The top block is invertible. Its polar decomposition fixes the frame
+with positive top block. Expanding the two diagonal blocks of
+\(FF^\top\) gives exactly \(Q\) as the cost. Conversely this cost
+bound ensures the square root is positive definite and the frame is
+legal. At the gap the top block can lose rank.
+
+Partition \(C\) accordingly, write \(L=C_{21}\), and define
+\[
+ \langle L,B\rangle_*=\sum_{i\le d<j}\frac{L_{ji}B_{ji}}{k_i-k_j},
+ \quad \ell^2=\langle L,L\rangle_*,\qquad
+ T_C(Z)=\tr(C_{22}ZZ^\top)-\tr(C_{11}Z^\top Z).
+\]
+Let \(O_\sigma(e)\) maximize the signed change
+\(\sigma\tr((P-P_0)C)\) for \(\sigma=\pm1\).
+Writing \(A_Z=(I-Z^\top Z)^{1/2}\), the exact unsigned change is
+\(2\langle L,ZA_Z\rangle_F+T_C(Z)\). Consequently
+\begin{align*}
+ |O_\sigma(e)-2\ell\sqrt e|
+ &\le (\|C_{11}\|_{\rm op}+\|C_{22}\|_{\rm op})e/g
+       +2\|L\|_F(e/g)^{3/2}.
+\end{align*}
+To see both directions, \(\|I-A_Z\|_{\rm op}\le\|Z\|_F^2\)
+bounds the error uniformly. Weighted Cauchy--Schwarz bounds the
+linear part. When \(\ell>0\) take
+\(Z_{ji}=\sigma\sqrt e L_{ji}/[(k_i-k_j)\ell]\) to attain its bound.
+For \(L=0\) homogeneity gives the exact expression
+\[
+ O_\sigma(e)=e\max\bigl(0,\max_{Q(Z)=1}\sigma T_C(Z)\bigr).
+\]
+Thus utility can change at order \(\sqrt e\), at order \(e\),
+or stay fixed on one side. A measurement of prediction loss alone
+does not determine the relevant coefficient.
+
+\subsection{When the prediction head can read every digit}
+
+Return to a shared code. Take equal marginals and let \(T\) be the
+conditional expectation operator on centered real \(L^2\). For a
+whitened \(d\)-frame \(f\) set \(M_d=\sup_u\|Tu\|_2^2\) over all such
+frames. With unrestricted measurable square-integrable outputs,
+two successive conditional projections give
+\[
+ D(f)=d-M_d+(M_d-\|Tf\|_2^2)
+        +\|Tf-\mathbb E[Tf\mid f(X)]\|_2^2.
+\]
+The last term asks whether the present code can read the conditional
+mean of its own future. Vanishing of both nonnegative terms is
+necessary and sufficient for attaining \(d-M_d\).
+
+To verify that this is always the infimum in the unrestricted real
+model, fix a frame \(u\), step \(h>0\) and an injection
+\(c:\mathbb Z^d\to(0,1)\). Change only its first coordinate to
+\[
+ v_1=h\bigl(\lfloor u_1/h\rfloor+c(\lfloor Tu/h\rfloor)\bigr).
+\]
+The change is bounded by \(h\), so the covariance converges to
+identity. Centering and whitening give a frame \(f_h\to u\) in
+\(L^2\). Both operations can be undone, and the fractional part
+recovers \(h\lfloor Tu/h\rfloor\) measurably. Its distance to
+\(Tf_h\) is at most \(\sqrt d\,h+\|f_h-u\|_2\) by contraction.
+Use the same \(f_h\) at both times. First approach \(M_d\) with
+\(u\), then shrink \(h\). Neither a maximizing frame nor a compact
+operator is needed. Such encoding requires population information
+and unbounded precision.
+
+For a sharp nonattainment example take independent fair signs \(A,B\).
+The next pair is \((B\xi,\eta)\) with independent fresh signs of means
+\(0<\rho<1\) and zero. On the centered basis \(A,B,AB\), only
+\(TA=\rho B\) is nonzero. The unique leading line is \(A\), which
+cannot recover \(B\). The exact band at width one is empty.
+An arbitrarily small nonzero coefficient on \(B\) can separate the
+four states, yet the limiting line loses that ability.
+
+\subsection{Which distinctions survive deployment?}
+
+An independent centered noise of covariance \(\nu I\) on a white
+code changes its best affine gain for a fixed external target from
+\(\|M\|_F^2\) to \(\|M\|_F^2/(1+\nu)\), where \(M\) is their cross
+covariance. This follows from the normal equation \((1+\nu)B=M\).
+For singular nonwhite codes use the inverse on the positive spectrum
+of the noisy covariance. A null direction is orthogonal to the target.
+
+A different protection comes from a common nonempty class of
+\(L\)-Lipschitz heads. If \(\|Z-\widetilde Z\|_2\le r\), then
+\[
+ |\sqrt{R(Z)}-\sqrt{R(\widetilde Z)}|\le Lr .
+\]
+Apply the triangle inequality for each head and take both infima.
+With all measurable heads and a fair sign \(Y\), \(Z=tY\) has
+risk zero for every \(t>0\), while the zero code has risk one.
+The two examples explain why a specification of width needs a
+specification of usable precision.

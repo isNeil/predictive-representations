@@ -1,0 +1,104 @@
+\subsection{Can JEPA scale its way out of the problem?}\label{sec:scaling}
+
+For \hyperref[question:05]{question 5}, we ask how much predictive accuracy one shared encoder must
+give up to protect several tasks. We vary its output width and compare
+two regimes. In both, we fix the deployment noise and the required
+accuracy gain. The cost is measured per output coordinate.
+
+Let \(A\in\mathbb R^r\) and \(B\in\mathbb R^m\) be independent
+standard Gaussian blocks, \(r,m\ge1\), with independent fresh standard
+Gaussian innovations \(\xi,\zeta\). Set
+\[
+ A'=\alpha A+\sqrt{1-\alpha^2}\,\xi,\qquad
+ B'=\beta B+\sqrt{1-\beta^2}\,\zeta,\qquad 0<\beta<\alpha<1.
+\]
+Use any measurable centered whitened shared code \(Z\) of width
+\(d\ge1\), with optimal measurable prediction of its future code.
+At deployment each task reads the same \(W=Z+\sigma G\) as in
+Theorem~\ref{thm:noise}, \(\sigma>0\). Count the signs of \(B'_j\)
+for which the best measurable decision reaches accuracy \(1/2+\tau\)
+or higher. Call the count \(N\), and require
+\[
+ 0<\tau\le \pi^{-1}\arcsin\!\left(\frac{\beta}{\sqrt{1+\sigma^2}}\right).
+\]
+The upper endpoint is the advantage obtained by directly reading a
+noisy copy of \(B_j\). Write \(\epsilon=(D-D_*)/d\).
+
+\paragraph{Fixed world.}\phantomsection\label{sec:fixed-width}
+Assume \(\beta\ne\alpha^i\) for every positive integer \(i\).
+Define \(L=\max\{i\ge1:\alpha^i>\beta\}\) and
+\(R=\binom{r+L}{L}-1\). Exactly \(R\) nonconstant background Hermite
+modes outrank every task coordinate. The next \(m\) modes tie.
+Every prediction optimum therefore obeys the following description.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Code width & What one optimal representation retains\\
+\midrule
+\(d\le R\) & Only background features. Every task has accuracy \(1/2\).\\
+\(d=R+q,\ 0<q<m\) & All leading background modes and an arbitrary
+ \(q\)-plane of the task block. The choice can matter.\\
+\(d\ge R+m\) & All \(m\) task coordinates are linearly readable before
+ noise. Every task reaches the required accuracy after noise.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The multipliers of the conditional expectation operator are
+\(\alpha^{|u|}\beta^{|v|}\). A leading space attains the full-state
+prediction bound because it is invariant under the operator. Equality
+forces inclusion of all directions strictly above the cutoff.
+For the middle row let \(p_j\) be the squared projection of the \(j\)th
+task axis onto the selected plane. Gaussian regression gives
+\[
+ a_j=\tfrac12+\pi^{-1}\arcsin
+       \left(\frac{\beta\sqrt{p_j}}{\sqrt{1+\sigma^2}}\right).
+\]
+All these optimal codes have the same prediction loss.
+See \hyperref[claim:B3.3]{Theorem~\ref*{claim:B3.3}}
+for the \hyperref[deriv:B3.3]{spectral count} and
+\hyperref[claim:B3.3:2]{Theorem~\ref*{claim:B3.3:2}} for the
+\hyperref[deriv:B3.3:2]{sharp range of task counts and stability bounds}.
+
+\paragraph{Growing world.}\phantomsection\label{sec:growing}
+Now set \(r=m=d\). The restriction on ties is unnecessary.
+For either optimal measurable or optimal affine training predictors,
+let \(v_\beta=2\arcsin(\beta^2)/\pi\). For every \(1\le k\le d\),
+\begin{equation}\label{eq:scaling}
+ \boxed{\quad
+ \frac{4\tau^2\sigma^2}{v_\beta}(\alpha^2-\beta^2)\frac{k}{d}
+ \ \le\ \inf_{N\ge k}\epsilon
+ \ \le\ (\alpha^2-\beta^2)\frac{k}{d}.\quad}
+\end{equation}
+\paragraph{Why every optimum stays at chance.}\phantomsection\label{sec:chance}
+The \(d\) background coordinates attain the largest multiplier
+\(\alpha\). Their future conditional means are linear in the code, so
+they attain the risk \(d(1-\alpha^2)\) under either predictor class.
+Every mode involving \(B\) has multiplier at most \(\beta\).
+Its contribution to code energy counts toward \(H_A\). Bounding
+predictable energy by that available from the full state gives
+\[
+ d\epsilon\ \ge\ (\alpha^2-\beta^2)H_A,\qquad
+ H_A=\mathbb E\|Z-\mathbb E[Z\mid A]\|^2.
+\]
+At \(\epsilon=0\) the strict gap forces \(H_A=0\).
+Thus \(Z\) is a function of \(A\) almost surely. The pair \((A,G)\) is independent of \(B'\).
+Every future sign is fair conditional on \(W\). For every \(d\ge1\)
+and every optimum, the best accuracy on each task is exactly \(1/2\).
+This conclusion holds even before adding noise.
+
+\paragraph{Why a fixed fraction costs more.}
+With positive noise, combine the last display with
+Theorem~\ref{thm:noise} using \(\Lambda=v_\beta\) from the
+\hyperref[deriv:B3.3:2]{Gaussian sign calculation}. This yields the
+lower bound in \eqref{eq:scaling}. For the upper bound replace \(k\)
+background coordinates by \(k\) task coordinates. Each replacement
+costs \(\alpha^2-\beta^2\) and meets its threshold. A partial rotation
+gives the sharper upper bound in
+\hyperref[claim:B3.3:3]{Theorem~\ref*{claim:B3.3:3}}
+(\hyperref[deriv:B3.3:3]{proof}).
+
+For fixed \(k\) the cost per coordinate vanishes. If \(k/d\ge\rho>0\),
+it is at least \(4\tau^2\sigma^2(\alpha^2-\beta^2)\rho/v_\beta>0\)
+at every width. This distinction concerns the coordinate budget of
+one representation. It gives no scaling law for parameter count,
+training data or compute.

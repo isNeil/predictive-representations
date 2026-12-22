@@ -1,0 +1,11 @@
+﻿id	question	body	page	proof	proof_page
+01	Must a JEPA optimum predict its own target best?	cor:interval	12	pf:interval	12
+02	Can the JEPA score tell the future from the past?	sec:arrow	13	deriv:Ia.2	113
+03	Can probabilistic JEPA prevent this reversal?	sec:log	13	deriv:Ia.7:2	61
+04	Does freezing the JEPA target guarantee transfer?	thm:floor	8	pf:floor	35
+05	Can JEPA scale its way out of the problem?	sec:scaling	16	deriv:B3.3:3	76
+06	If one code passes every test, must JEPA?	sec:bundle-fail	12	pf:interval	12
+07	Can a more expressive encoder always rescue JEPA?	thm:global	11	pf:global	59
+08	Can auxiliary losses reliably repair JEPA?	sec:aux	21	pf:background-aux	21
+09	Do high average scores make JEPA general-purpose?	sec:joint-pass	24	deriv:Ib.1	156
+10	Does action-conditioned JEPA guarantee good control?	sec:robot-predictability	26	pf:plans	153

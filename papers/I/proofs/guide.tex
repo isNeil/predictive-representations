@@ -1,0 +1,55 @@
+\section*{Proof index}\phantomsection\label{proofs}\addcontentsline{toc}{section}{Proof index}
+Choose a result to return to the claim in the main text, or open its proof at the corresponding mathematical statement. Each section index uses a stable key for a family of arguments. For example, B1.3 is the entry on width, while Theorem~\ref{pf:width} is its numbered statement.
+
+\begingroup\small\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule Argument & Result & Proof\\ \midrule
+\hyperref[pf:trace]{Common columns and the three fitted scores} & \hyperref[prop:trace]{\pageref*{prop:trace}} & \hyperref[pf:trace]{\pageref*{pf:trace}}\\
+\hyperref[pf:width]{The five contributions to risk} & \hyperref[thm:width]{\pageref*{thm:width}} & \hyperref[pf:width]{\pageref*{pf:width}}\\
+\hyperref[pf:floor]{Worst task risk at optimal prediction} & \hyperref[thm:floor]{\pageref*{thm:floor}} & \hyperref[pf:floor]{\pageref*{pf:floor}}\\
+\hyperref[pf:bundle]{A sufficient test for coexisting heads} & \hyperref[cor:bundle]{\pageref*{cor:bundle}} & \hyperref[pf:bundle]{\pageref*{pf:bundle}}\\
+\hyperref[pf:alternating]{Why an optimal sequence can oscillate} & \hyperref[thm:floor]{\pageref*{thm:floor}} & \hyperref[pf:alternating]{\pageref*{pf:alternating}}\\
+\hyperref[pf:columns]{A stationary law with a strict reversal} & \hyperref[thm:columns]{\pageref*{thm:columns}} & \hyperref[pf:columns]{\pageref*{pf:columns}}\\
+\hyperref[pf:global]{Two gaps, all optimizers and the near-optimal band} & \hyperref[thm:global]{\pageref*{thm:global}} & \hyperref[pf:global]{\pageref*{pf:global}}\\
+\hyperref[pf:gaussian]{Gaussian contraction in eleven steps} & \hyperref[thm:global]{\pageref*{thm:global}} & \hyperref[pf:gaussian]{\pageref*{pf:gaussian}}\\
+\hyperref[pf:positive]{Reversibility and the sharp factor of two} & \hyperref[sec:positive]{\pageref*{sec:positive}} & \hyperref[pf:positive]{\pageref*{pf:positive}}\\
+\hyperref[pf:price]{A scalar price for the best and worst utility} & \hyperref[prop:price]{\pageref*{prop:price}} & \hyperref[pf:price]{\pageref*{pf:price}}\\
+\hyperref[pf:digits]{Nonattainment and unrestricted precision} & \hyperref[sec:digits]{\pageref*{sec:digits}} & \hyperref[pf:digits]{\pageref*{pf:digits}}\\
+\hyperref[pf:noise]{Task counts under deployment noise} & \hyperref[thm:noise]{\pageref*{thm:noise}} & \hyperref[pf:noise]{\pageref*{pf:noise}}\\
+\hyperref[pf:recover]{Realizing two scores in one subspace} & \hyperref[thm:recover]{\pageref*{thm:recover}} & \hyperref[pf:recover]{\pageref*{pf:recover}}\\
+\hyperref[pf:three]{The exact cost of a third requirement} & \hyperref[ex:gap]{\pageref*{ex:gap}} & \hyperref[pf:three]{\pageref*{pf:three}}\\
+\hyperref[pf:first]{The convex hull of active gradients} & \hyperref[thm:first]{\pageref*{thm:first}} & \hyperref[pf:first]{\pageref*{pf:first}}\\
+\hyperref[pf:second]{A common correction after first-order cancellation} & \hyperref[thm:second]{\pageref*{thm:second}} & \hyperref[pf:second]{\pageref*{pf:second}}\\
+\hyperref[pf:aux]{Auxiliary efficiency at the cost incurred} & \hyperref[thm:auxiliary]{\pageref*{thm:auxiliary}} & \hyperref[pf:aux]{\pageref*{pf:aux}}\\
+\hyperref[pf:tube]{Selection among many primary minima} & \hyperref[thm:tube]{\pageref*{thm:tube}} & \hyperref[pf:tube]{\pageref*{pf:tube}}\\
+\hyperref[pf:library]{Simultaneous statistical bounds} & \hyperref[sec:library]{\pageref*{sec:library}} & \hyperref[pf:library]{\pageref*{pf:library}}\\
+\hyperref[pf:finite]{The change of sign in expected transfer} & \hyperref[thm:sharing]{\pageref*{thm:sharing}} & \hyperref[pf:finite]{\pageref*{pf:finite}}\\
+\hyperref[pf:plans]{How plan-score differences control regret} & \hyperref[sec:robot-predictability]{\pageref*{sec:robot-predictability}} & \hyperref[pf:plans]{\pageref*{pf:plans}}\\
+\bottomrule\end{tabularx}\endgroup
+\paragraph{Statements and proofs by subject.}\mbox{}\par
+\hyperref[group:A]{\textbf{\ref*{group:A}}\enspace Information, prediction and admissible readouts}\hfill \hyperref[group:A]{\pageref*{group:A}}\par
+\hyperref[group:B]{\textbf{\ref*{group:B}}\enspace Shared representations, capacity and simultaneous decisions}\hfill \hyperref[group:B]{\pageref*{group:B}}\par
+\hyperref[group:C]{\textbf{\ref*{group:C}}\enspace Auxiliary losses, joint margins and changes of target}\hfill \hyperref[group:C]{\pageref*{group:C}}\par
+\hyperref[group:G]{\textbf{\ref*{group:G}}\enspace Nonisolated optima and realizable network layers}\hfill \hyperref[group:G]{\pageref*{group:G}}\par
+\hyperref[group:S]{\textbf{\ref*{group:S}}\enspace Temporal observations, sampling and deployment}\hfill \hyperref[group:S]{\pageref*{group:S}}\par
+\paragraph{The Gaussian argument.}
+Read \hyperref[full:Ia.4]{the linear compression calculation},
+then \hyperref[gs:1]{the eleven steps for higher degrees} and
+\hyperref[full:Ia.6]{the joint bound and equality case}. The fixed-target
+order follows from \hyperref[full:Ia.3]{the angle comparison}.
+The \hyperref[pf:interval]{interval argument} and
+\hyperref[pf:rotated]{change of target coordinates} prove
+Corollary~\ref{cor:interval} in the main text.
+\paragraph{Width and task coverage.}
+For \hyperref[question:05]{question 5}, compare
+\hyperref[claim:B3.3]{the fixed-world cutoff} and
+\hyperref[claim:B3.3:2]{the tied subspace} with
+\hyperref[claim:B3.3:3]{the growing-world bound}.
+The \hyperref[sec:chance]{equality case} explains why every optimum
+stays at chance. The same argument applies when the auxiliary target
+is \hyperref[pf:background-aux]{the future background}.
+\input{proofs/A}
+\input{proofs/B}
+\input{proofs/C}
+\input{proofs/G}
+\input{proofs/S}

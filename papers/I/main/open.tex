@@ -1,0 +1,208 @@
+\clearpage
+\section{Two conjectures about shared prediction}\label{sec:open}
+\noindent\textbf{Both conjectures are unproved.} The results above use neither.
+Each page gives a mathematical statement and its outer quantifiers in Lean~4.
+The file \texttt{questions/Open172.lean} in the companion repository defines
+every predicate, including the probability law in the second question.
+
+\subsection{Can nonlinear features overturn the JEPA optimum?}\label{open:first}
+In \hyperref[thm:global]{Theorem~\ref*{thm:global}}, the best linear
+direction has correlation \(\lambda\). On all higher Gaussian degrees
+the operator norm is at most \(s^2\). Even when \(\lambda>s^2\), a
+code can mix these features and use correlations \emph{between}
+coordinates. Our proof needs \(\lambda^2>2s^4\). Does the factor two
+reflect a real opportunity for a nonlinear competitor?
+
+\paragraph{Conjecture 1 (uniform gap for compressions).}
+Take \(0<c<b,\ c\le a,\ 0\le s<1\) with
+\(\left\|\left(\begin{smallmatrix}a&b\\-c&0\end{smallmatrix}\right)\right\|_{\rm op}\le s\).
+Put \(\Delta=\sqrt{a^2+(b-c)^2}\),
+\(\lambda=(a+\Delta)/2,\ \mu=(a-\Delta)/2,\ k=(b+c)/2\). Suppose
+\[
+ a\Delta>2k^2,\qquad s^2<\lambda,\qquad \lambda^2\le 2s^4 .
+\]
+There exists \(\delta>0\), depending only on \(a,b,c,s\), such that for
+every \(d\ge1\) and all real \(d\times d\) matrices \(U,V,R,H\) satisfying
+\[
+ U^\top U+V^\top V+R^\top R=I_d,\qquad \|H\|_{\rm op}\le s^2,
+\]
+the following bound holds for their joint compression
+\[
+ C=\lambda U^\top U+\mu V^\top V+
+       k(U^\top V-V^\top U)+R^\top H R .
+\]
+\[
+ \boxed{\quad\|C\|_F^2+\delta\bigl(\|V\|_F^2+\|R\|_F^2\bigr)
+                     \le d\lambda^2 .\quad}
+\]
+\paragraph{Why this would settle the Gaussian case.}
+Expand each code coordinate in the two rotated linear blocks and
+the orthogonal remainder. The first two coefficient matrices are
+\(U,V\). The \(d\) residual functions span at most \(d\) dimensions.
+In an orthonormal basis of their span write their coefficients as
+\(R\) and compress the lag operator to \(H\), padding both by zeros
+if necessary. Whitening gives the displayed identity. The
+\hyperref[pf:gaussian]{Gaussian degree decomposition} eliminates
+cross terms with the residual and bounds \(\|H\|_{\rm op}\).
+Thus \(C=C_f\) and the outside energy is \(V_-+Q\). A positive
+answer would force every optimizer back into the same linear
+subspace. The rival in \hyperref[cor:interval]{Corollary~\ref*{cor:interval}}
+would still beat every optimum on its own future features.
+
+\paragraph{What would refute it?}
+At fixed parameters, a nonpositive deficit \(d\lambda^2-\|C\|_F^2\)
+at positive outside energy suffices. So does a sequence with their
+ratio tending to zero. An arbitrary \(H\) may be impossible to realize
+by Gaussian features. Such a witness would refute the matrix conjecture
+and leave the Gaussian question open.
+
+{\small\color{ink}
+\begin{verbatim}
+def CompressionGap : Prop :=
+  forall a b c s : Real, strip a b c s ->
+    Exists fun r : Real => 0 < r /\
+      forall d : Nat, 0 < d -> uniformBound a b c s r d
+\end{verbatim}}
+\clearpage
+\subsection{Can precision buy back every task as width grows?}\label{open:second}
+\hyperref[question:05]{Question 5} holds deployment noise fixed.
+If the representation becomes more precise as it widens, the
+lower bound in \eqref{eq:scaling} weakens. Does the least price
+of protecting \emph{all} tasks then depend on how fast width grows?
+
+\paragraph{One encoder, one noisy observation.}
+Fix \(0<\beta<\alpha<1\) and \(0<\tau<\arcsin(\beta)/\pi\).
+For every \(d\ge1\) take independent standard Gaussian \(d\)-vectors
+\(A,B,\xi,\zeta,G\). Set
+\[
+ A'=\alpha A+\sqrt{1-\alpha^2}\,\xi,\qquad
+ B'=\beta B+\sqrt{1-\beta^2}\,\zeta .
+\]
+Use one measurable \(f\) with \(Z=f(A,B)\) centered and whitened
+in \(\mathbb R^d\). Let \(Z'=f(A',B')\), \(W=Z+\sigma G\),
+\(\sigma>0\). A feasible triple consists of \(f\), a real \(d\times d\)
+predictor \(M\) and one measurable \(h:\mathbb R^d\to\{0,1\}^d\) with
+\[
+ \Pr\{h_j(W)=\mathbf 1_{\{B'_j\ge0\}}\}\ge\tfrac12+\tau
+                      \quad(1\le j\le d).
+\]
+The same \(W\) goes to all heads. Each accuracy is a population
+probability. The tasks need not all be correct on the same draw.
+Define the price, with the empty infimum equal to \(+\infty\), by
+\[
+ P_d(\sigma)=\inf_{f,M,h\ {\rm feasible}}
+ \left\{\frac{\mathbb E\|Z'-MZ\|^2}{d}-(1-\alpha^2)\right\}.
+\]
+The predictor sees the clean code. Centering makes its optimal
+intercept zero. Only the task heads face deployment noise.
+
+\paragraph{Conjecture 2 (a common small-noise price).}
+There is a finite \(L=L(\alpha,\beta,\tau)>0\) such that
+\[
+ \boxed{\quad\lim_{\substack{d\to\infty\\ \sigma\downarrow0}}
+                  \frac{P_d(\sigma)}{\sigma^2}=L .\quad}
+\]
+Explicitly, for every \(\eta>0\) there are \(n\) and \(r>0\) such that
+for all \(d\ge\max\{1,n\}\) and \(0<\sigma<r\), every feasible price
+is at least \((L-\eta)\sigma^2\) and some feasible price is at most
+\((L+\eta)\sigma^2\). This is the predicate \texttt{window} below.
+It allows the minimizing sequence to depend on \(d,\sigma\).
+
+\paragraph{What remains to be shown?}
+For small enough \(\sigma\), \eqref{eq:scaling} gives the lower
+bound \(4\tau^2(\alpha^2-\beta^2)\sigma^2/v_\beta\), with
+\(v_\beta=2\arcsin(\beta^2)/\pi\). Its upper bound is constant.
+A possible approach is to encode task signs by small displacements
+that remain distinguishable after noise, then bound how much a joint
+decoder can save. Even matching orders would leave the common
+coefficient open. Two paths with provably separated normalized
+infima would refute the conjecture. Comparing two trained models
+only compares two feasible candidates, provided both pass.
+
+\paragraph{Why require a joint limit?}
+An encoder might need many coordinates to share the cost of protecting
+one sign. Taking width to infinity first would hide that requirement.
+A common limit would say that even a slow increase in width suffices
+for the same leading price. The claim concerns additive Gaussian
+noise and arbitrary measurable codes. Quantization and finite networks
+pose separate questions.
+
+{\small\color{ink}
+\begin{verbatim}
+def JointPrice : Prop :=
+  forall a b t : Real, regime a b t ->
+    Exists fun L : Real => 0 < L /\
+      forall eta : Real, 0 < eta -> window a b t L eta
+\end{verbatim}}
+\clearpage
+\section{An invitation to test JEPA}\label{sec:community}
+Can a lower JEPA loss help us choose a model for a particular world?
+We invite independent groups to test when it does, when the ranking
+reverses and when the data cannot distinguish the two. This paper
+reports theory only. These studies would measure how often a mechanism
+appears under specified training conditions. A single example cannot
+give that frequency.
+
+\paragraph{1. Separate the encoder from the predictor.}
+Freeze each encoder at several layers. On common data, estimate
+centering and whitening on the fitting split and refit the same
+affine heads. Compare the installed predictor, the refit and a
+separately budgeted nonlinear readout. Repeat with the time order
+reversed and with a fixed forecast of change between frames. Does
+the ranking survive a better head? A change after refitting points
+to a different explanation from a persistent loss on a fixed target.
+
+\paragraph{2. Ask the winner to defend its own target.}
+Choose encoders A and B before inspecting test scores. Fit all four
+present--future pairs in \hyperref[sec:changing]{Section~\ref*{sec:changing}}
+on identical splits. With \(L_{ij}\) predicting \(j\)'s future from
+\(i\)'s present, report the three paired differences
+\[
+     L_{AA}-L_{BB},\qquad L_{BA}-L_{AA},\qquad L_{BB}-L_{AB}.
+\]
+Three positive gaps mean B wins on self-prediction and A wins on both
+fixed targets. Also test tasks chosen independently of both encoders.
+Report how often the gaps agree, reverse or remain unresolved.
+
+\paragraph{3. Vary width, precision and the number of tasks separately.}
+Use a fixed environment first. Then increase distracting and relevant
+coordinates together. Compare a fixed task list with a fixed fraction
+of all tasks. Vary deployment noise independently of width. Report the
+weakest margin and whether one frozen model clears every threshold.
+In the \hyperref[open:second]{Gaussian model}, compare feasible prices
+with the known prediction floor. On video, identify the reference
+model used for each loss difference. A sample of checkpoints cannot
+establish a global optimum.
+
+\paragraph{4. Check what an auxiliary loss buys.}
+At matched cost compare prediction alone, a task-relevant auxiliary
+target and a background-only target. Measure the change in the
+weakest margin against the extra prediction loss. For tied tasks,
+record each directional derivative along the same feasible update.
+If first-order gains cancel, compare curves with the same tangent
+and different accelerations at fixed width. Check whether the
+second-order gains survive smaller displacements and fresh data.
+
+\paragraph{5. Test control beyond predictable scenes.}
+On independent videos and robot environments, vary object motion,
+occlusion and action consequences separately. Hold the planner,
+action budget and feedback protocol fixed. Compare errors in
+\hyperref[sec:robot-predictability]{score differences between plans}
+with control regret. Compare against the same controller with the representation
+removed or replaced. A reproducible advantage in dynamic scenes
+would challenge the idea that JEPA helps only because scenes are static.
+
+\paragraph{How common is a reversal?}
+Specify the distribution of environments and initializations.
+Count reversals over independent training runs, including unsuccessful
+starts in the accounting. Perturb the data and model locally to test
+stability separately. A stable example can still have low probability
+under the chosen distribution.
+
+\medskip
+{\small\color{ink}\textbf{What to report.}
+Fix the selection rule, thresholds and resource limits before testing.
+Use one checkpoint and coexisting heads for joint success. Repeat across
+architectures, optimizers and random starts. Report uncertainty over
+independent sources and training runs, including failures and null
+results. The companion guide gives a reporting template.\par}

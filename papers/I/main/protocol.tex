@@ -1,0 +1,148 @@
+\par\needspace{6\baselineskip}\section{One model, several requirements}\label{sec:protocol}
+
+Return to the cup. We want to predict where it will be and whether a proposed grasp will tip it over.
+A model that localizes the cup and another that anticipates tipping
+would answer two separate questions. Can the model we actually supply
+answer both? We start with population risks, leaving the distribution
+over trained models open.
+
+\subsection{What does a good score guarantee?}
+
+Fix a joint law of the available history \(X\), a future view \(X'\),
+a prediction target \(F\), and a finite nonempty list of tasks \(Y_j\).
+Actions belong in \(X\) only when available at decision time. A
+candidate \(z\) specifies preprocessing, a code \(Z=f(X)\), the predictor
+and all task heads that fit together within the stated resources.
+Shared side inputs count as part of the information delivered to the
+heads. Specify a nonempty class \(\mathcal C\) of candidates before
+optimizing.
+
+Let \(D(z)\) be prediction risk and \(R_j(z)\) the risk of the installed
+head for task \(j\). For thresholds \(c_j\) and positive scales \(s_j\)
+in the same units as their risks, set
+\begin{equation}\label{eq:band}
+ m(z)=\min_j\frac{c_j-R_j(z)}{s_j},\quad
+ D_*=\inf_{z\in\mathcal C}D(z),\quad
+ \mathcal N_e=\{z\in\mathcal C:D(z)\le D_*+e\}.
+\end{equation}
+We assume \(D_*\) finite. The tolerance \(e\ge0\) is in prediction
+loss units. It is distinct from the resources available for training.
+Without justified thresholds we report risks as functions of tolerance.
+
+\begin{center}
+\begin{tabular}{@{}p{.41\linewidth}p{.53\linewidth}@{}}
+\toprule
+Question for a nonempty band & Exact test\\ \midrule
+Must every candidate pass? & \(\inf_{\mathcal N_e}m\ge 0\).\\[2pt]
+Can one candidate pass? & \(\sup_{\mathcal N_e}m>0\), or the supremum is zero and attained.\\[2pt]
+How often will one pass? & A probability law on candidates is needed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These tests follow from \(m(z)\ge0\) exactly when all inequalities
+hold. A zero supremum approached from below need not yield a solution.
+At zero tolerance the band itself can be empty. An average task score
+can conceal failure on one task.
+
+\subsection{A common coordinate system for three scores}
+\label{sec:trace}
+
+A skip connection can carry a useful signal even if the bottleneck
+discards it. We first account for what every head already receives.
+The reduction applies to a frozen feature dictionary, possibly nonlinear,
+followed by a linear projection and free, jointly deployable affine heads.
+
+For square-integrable real columns write
+\((A^*B)_{ij}=\mathbb E[A_iB_j]\) and
+\(\|A\|_2^2=\tr(A^*A)\). Let \(G_0(X)\) be common columns spanning
+the constant and \(H(X)\) the features available to the projection.
+Take an orthonormal basis \(G=G_0B\) of the common space and put
+\(A^\circ=A-GG^*A\). Denote the positive spectral part of
+\((H^\circ)^*H^\circ\) by \(V_+\Sigma_+ V_+^\top\). Set
+\[
+ L=V_+\Sigma_+^{-1/2},\quad W=H^\circ L,\quad
+ P=UU^\top,\quad U^\top U=I_d,\quad 0\le d\le \operatorname{rank}\Sigma_+ .
+\]
+\par\needspace{11\baselineskip}
+The variable code is \(WU\). Let \(W'\) be the output of the same
+fixed preprocessing and whitening map evaluated on the future view.
+This requires the map to be executable separately at both ends.
+The predictor never receives \(W'\). Define \(M_A=W^*A^\circ\),
+\(T=M_{W'}\) and \(V=(W'^\circ)^* W'^\circ\).
+
+\par\needspace{6\baselineskip}\begin{proposition}[What each score counts]\label{prop:trace}
+The optimal coefficients on \(G\) and \(WU\) for a target \(A\) are
+\(G^*A\) and \(U^\top M_A\). With the same \(P\),
+\begin{align}
+ D_{\rm fixed}(P)&=\|F^\circ\|_2^2-\tr(PM_FM_F^\top),\label{eq:fixed}\\
+ U_{\rm task}(P)&=U_0+\tr\!\left(P\sum_j\pi_j M_{Y_j}M_{Y_j}^\top\right),\\
+ D_{\rm self}(P)&=\tr(PV)-\tr(PT^\top PT).\label{eq:self}
+\end{align}
+The weights \(\pi_j\ge0\) sum to one. Gain is relative to the best
+constant prediction, with
+\(U_0=\sum_j\pi_j(\|Y_j-\mathbb E Y_j\|_2^2-\|Y_j^\circ\|_2^2)\).
+The shared prediction target in \eqref{eq:self} is \(W'U\).
+\end{proposition}
+
+Projecting onto the common columns first leaves a white dictionary orthogonal to them. Fitting the remaining columns gives the same projection \(P\) for every task. For the shared objective the future code carries a second copy of the frame.\prooflink{trace}
+
+If the positive support is empty, \(d=0\), the fixed and task scores
+reduce to the common terms and the empty self-target has zero total
+loss. A per-channel mean requires a positive channel count and scales
+both target and prediction by its inverse square root. Residualizing
+\(W'\) is an algebraic step inside the risk. Supplying a history-dependent
+residual to the future encoder would change the protocol. Additional tying of head coefficients can change the optimum.
+
+\subsection{How much could width alone explain?}\label{sec:width}
+
+We now allow \emph{any} \(k\) square-integrable scalar features
+measurable with respect to the available information \(\mathcal I\),
+followed by free affine heads. Count every varying feature visible to
+the heads. When some features must remain fixed, the unrestricted
+result is a benchmark. For a weighted average, center each task and
+multiply its columns by \(\sqrt{\pi_j}\). Stack them into \(Y\) with
+\(p\ge1\) columns. Write \(M=\mathbb E[Y\mid\mathcal I]\),
+\(K=M^*M\), \(d=\min(k,p)\), and let \(s_d(K)\) be the sum of the
+largest \(d\) eigenvalues, with \(s_0=0\).
+
+\par\needspace{6\baselineskip}\begin{theorem}[A width benchmark and its shortfalls]\label{thm:width}
+The largest explained energy at width \(k\) is \(s_d(K)\). For a
+nonempty restricted family let \(V\) range over its centered feature
+spans and let \(B_k=\sup_V\|\Pi_VM\|_2^2\), with \(\Pi_V\) acting
+columnwise. Every candidate span \(V\) and centered affine output
+\(f\) on it satisfy
+\begin{align}
+ \|Y-f\|_2^2
+ &=\underbrace{\|Y-M\|_2^2}_{\text{observation}}
+ +\underbrace{\tr K-s_d(K)}_{\text{width}}
+ +\underbrace{s_d(K)-B_k}_{\text{restricted family}}\notag\\
+ &\quad+\underbrace{B_k-\|\Pi_VM\|_2^2}_{\text{chosen features}}
+ +\underbrace{\|\Pi_VM-f\|_2^2}_{\text{fitted head}} .\label{eq:width}
+\end{align}
+All five terms are nonnegative. A mismatch in the fitted means adds
+the squared norm of that mismatch.
+\end{theorem}
+
+The best unrestricted fit uses the leading right singular directions of the conditional means. The construction works even with tied eigenvalues and leaves the heads on one code. This is the population version of a reduced-rank argument~\cite{izenman,fan}.\prooflink{width}
+
+This construction includes \(k=0\) and \(k>p\). The restricted
+supremum need not be attained. An empty family is infeasible.
+Knowing conditional means would suffice to construct the optimal
+features. A learner given only unlabeled histories may lack that knowledge.
+
+\paragraph{Using the width benchmark.}
+Suppose a wider feature layer improves the performance of a linear
+probe. Equation~\eqref{eq:width} tells us which comparison to make
+before attributing the gain to width. Hold the observation, task
+weights and head permissions fixed. The theoretical ceiling changes
+from \(s_d(K)\) to \(s_{\min(k+1,p)}(K)\) when we add a channel.
+The other three terms concerned with the family, the chosen features
+and the head can also change. In particular, the ceiling is unchanged
+once the conditional means already fit. A gain after that point calls
+for a different explanation.
+
+A weighted average leaves a second question open. Even at the
+best average risk, individual task errors may sit on opposite sides of
+their thresholds. We therefore retain the original task columns
+and their units whenever we return to \eqref{eq:band}.

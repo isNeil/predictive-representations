@@ -1,0 +1,67 @@
+\subsection{What does a successful robot need to predict?}
+\label{sec:robot-predictability}
+
+A cup can remain in the same place until the instant a gripper closes.
+The table may be easy to predict throughout. Its persistence says little
+about whether lifting now will carry the cup or leave it behind.
+The distinction that matters for this decision is how the outcomes of
+\emph{two candidate actions} differ. A fixed camera, a lack of external
+disturbances, and predictable consequences of the robot's own actions
+are three separate properties.
+
+\paragraph{Which system succeeded?}
+V-JEPA~2-AC uses a frozen visual encoder, an action-conditioned predictor
+with proprioceptive inputs, image goals, and closed-loop replanning.
+The pick-and-place protocol also provides intermediate goal
+images~\cite{assran2025}. Such a setup may allow useful decisions from
+short forecasts. The planning procedure and the information it receives
+are part of the explanation~\cite{terver2026,alrasheed2026}.
+Other systems give prediction a different role. La-JEPA trains on
+actions and future features together, then generates actions without
+predicting future features at deployment~\cite{clemente2026}.
+In simulated UAV navigation, JEPTERA uses JEPA to predict the vehicle's
+response to commands and separate LiDAR tracking to estimate obstacle
+motion~\cite{belva2026}. The three systems place different demands on
+their representations.
+
+\paragraph{When does an easy feature matter?}
+Fix a history, a goal, and a common set of feasible plans. Let \(C(a)\)
+denote the expected task cost of executing plan \(a\) under a specified
+continuation rule. Let \(s(a)\) be the score minimized by the planner.
+For a fixed unit conversion \(\lambda>0\) and tolerances
+\(\delta,\epsilon\geq0\), suppose every pair satisfies
+\[
+ \big|(s(a)-s(b))-\lambda(C(a)-C(b))\big|\leq\delta .
+\]
+If \(s(\hat a)\leq s(a)+\epsilon\) for every candidate \(a\), applying
+the bound to \((\hat a,a)\) gives
+\[
+ \lambda\big(C(\hat a)-C(a)\big)\leq\delta+\epsilon .
+\]
+A background contribution shared additively by all scores cancels.
+A texture that stays fixed within an episode but varies across
+episodes can still compete for capacity during training, as the
+wood-texture setting of MotionJEPA illustrates~\cite{karmann2026}.
+Even a decodable control state can coexist with poor rankings of
+candidate plans~\cite{li2026}.
+
+Conversely, consider two histories with the same goal, candidates,
+and complete input to a fixed scoring rule, so that both induce the
+same \(s\). If \(C_1(b)-C_1(a)\geq\gamma>0\) and
+\(C_2(a)-C_2(b)\geq\gamma\), the same bound at both histories requires
+\(\delta\geq\lambda\gamma\). Indeed, the two required score differences
+sum to zero, whereas their lower bounds sum to
+\(2(\lambda\gamma-\delta)\). This identifies a lost distinction for
+that pair. A third plan could still work in both histories.
+
+\paragraph{Scope.}
+Low latent prediction loss alone supplies no estimate of the
+pairwise error above. Estimating it requires information about
+alternative actions, for example through interventions or justified
+identification and coverage assumptions. A plausible explanation for
+some tabletop successes is that stable surroundings, nearby goals,
+and feedback reduce the distinctions required before the next
+observation. Establishing which factor matters calls for varying them
+separately. Evidence for one task and interface leaves open whether
+the same representation preserves the distinctions needed across
+a wider family of tasks.

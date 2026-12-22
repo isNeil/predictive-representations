@@ -1,0 +1,179 @@
+\par\needspace{6\baselineskip}\section{Introduction}\label{sec:intro}
+
+A model chooses which features of the future to predict and achieves
+the lowest possible loss. A rival gets the same observations and the
+same number of features. Can it predict the winner's targets better?
+
+This question arises in a joint-embedding predictive architecture
+(JEPA), where the encoder can determine both sides of a prediction.
+A robot watching a gripper close on a cup might encode the motion
+of the cup relative to the fingers or the texture of the table.
+A failed grasp could be blamed on a
+mismatch between pretraining and control. We can test the quality
+of the present representation before choosing any control task.
+
+\paragraph{What the earlier counterexample leaves open.}
+In the refresh process of Chen~\cite[Theorem~1 and Proposition~1]{chen},
+every optimum of the scalar whitened problem retains only the persistent
+background \(A\). It loses a specified task. Yet for such a code
+\(g(A)\), with \(m=\mathbb E g(A)\) and retention probability \(\alpha\),
+\[
+ \mathbb E[g(A')\mid X]=m+\alpha\big(g(A)-m\big).
+\]
+Indeed, the background is either copied or drawn afresh. The right
+side is already an affine function of the present code. Even a predictor
+given the full state \(X\) cannot improve on it in mean square.
+Thus in that example the optimum answers its own question as well as
+anyone could. Here we show that even this property can fail.
+
+\paragraph{Two encoders, four forecasts.}
+Write \(L_{ij}\) for the minimum mean squared error per coordinate
+when the present code comes from encoder \(i\) and the future target
+from encoder \(j\). Use the same law, width and whitening constraint in
+every comparison. Fit an affine predictor separately in each cell.
+With A and B denoting encoders, we obtain
+\begin{equation*}
+ \underbrace{L_{AB}<L_{BB}}_{\text{A wins on B's target}}
+ \quad < \quad
+ \underbrace{L_{AA}<L_{BA}}_{\text{A wins on A's target}} .
+\end{equation*}
+B wins when each predicts its own features. A wins on either fixed target. No external label
+or choice of downstream task enters this comparison. In the Gaussian
+construction both codes are linear and their conditional means are
+affine, so a more flexible predictor cannot reverse any of these four
+comparisons. The ordering holds for every ordered pair along an
+interval of encoders (Theorem~\ref{thm:columns}).\prooflink{columns}
+
+\paragraph{One challenger against every optimum.}
+Theorem~\ref{thm:global} considers all measurable, centered, whitened
+encoders of width \(d\) on the same \(2d\)-dimensional Gaussian process,
+with optimal affine prediction. Two spectral gaps rule out nonlinear
+competitors and identify the entire set of global optima. One fixed
+encoder then beats every optimum on its own future features
+(Corollary~\ref{cor:interval}).\prooflink{global}
+The earlier scalar problem allowed arbitrary measurable predictors.
+Our global claim uses affine predictors. Enlarging the predictor class
+could change which encoders are globally optimal.
+
+\paragraph{Can JEPA scale its way out of the problem?}
+There are two ways to make a code wider. We can give it more room for
+the same tasks, or ask it to retain more independent signals as it grows.
+In a second Gaussian family the distinction changes the answer.
+With a fixed world, all sufficiently wide optimal codes protect every
+task. When \(d\) background coordinates compete with \(d\) task
+coordinates for a width-\(d\) code, every optimal code retains only
+background. This holds even with unrestricted measurable prediction.
+At fixed noise and accuracy requirements, the per-coordinate cost
+of protecting \(k\) tasks is of order \(k/d\)
+(\hyperref[sec:scaling]{Section~\ref*{sec:scaling}}).
+We can therefore make any fixed number of tasks cheap without
+making a fixed fraction cheap.
+
+\subsection{Scope and contributions}
+
+Joint-embedding predictive architectures (JEPAs) learn by predicting
+a target representation from available context~\cite{ijepa,vjepa}.
+Our use of \emph{alone} asks what a low value of a specified predictive
+objective certifies about the representation. The principal negative
+result uses the same encoder at both times, centered identity covariance,
+and an affine predictor refitted at population level. These assumptions
+hold throughout the comparison. An evolving teacher, a prescribed
+masking scheme, a different regularizer, additional actions or a
+different predictor may change which solution is selected.
+
+\paragraph{An exact positive criterion.}
+With a fixed target, attaining \(R_F(X)\), the full-history squared risk, forces the code to
+retain the target's conditional mean. Over all measurable codes and heads, the variance of the task's conditional mean within those
+level sets gives the exact worst task loss above the full-history
+baseline, even in the limit of small positive prediction tolerance.
+Section~\ref{sec:target} also accounts for the cost of the head that
+is actually installed. Section~\ref{sec:changing} shows why the same reasoning fails when
+the target moves. A second test there reverses the direction of time.
+The entire shared score can stay unchanged while the ranking on
+external questions reverses, even with logarithmic scoring.
+
+\paragraph{What a general-purpose claim entails.}
+The same deployed code must support all required uses with heads that
+can coexist. We distinguish the worst performance allowed by a loss,
+the best attainable within a budget, and the chance that training
+returns a successful model. The last quantity requires a distribution
+over deliveries. We compute utility endpoints, examine when they are
+attained and bound the effect of noisy deployment
+(Section~\ref{sec:range}). The projection problem in
+Section~\ref{sec:joint} shows why optimizing each task separately
+can give a physically impossible answer. A primary prediction
+constraint already counts as one row. With two more, a relaxed
+certificate can underestimate the exact cost.
+
+\paragraph{Which change should the learner make?}
+The prediction Hessian prices local directions. The active task
+gradients determine whether any direction helps all the weakest
+tasks at once. At first-order balance, a second-order correction
+can succeed even when every straight ray fails
+(Section~\ref{sec:local}). An auxiliary loss may spend the same
+prediction budget in a different direction or at a less favorable
+primary minimum (Section~\ref{sec:aux}). To decide between these
+possibilities one needs information about the intended tasks.
+Section~\ref{sec:learn} shows when that information is missing,
+and gives a finite-sample regime where sharing is beneficial.
+Section~\ref{sec:decision} asks which assumptions would connect
+predictive accuracy to action choice.
+
+\subsection{Related work}\label{sec:related}
+
+\paragraph{Selection, identifiability and collapse.}
+Image and video JEPA learn predictive features from partial
+observations~\cite{ijepa,vjepa}. LeJEPA studies a distributional
+constraint on embeddings~\cite{lejepa}. Klindt, LeCun and Balestriero
+establish linear identifiability under a latent transition model
+with specific Gaussian assumptions~\cite{klindt}. We allow a bottleneck
+from \(2d\) observed coordinates to \(d\) code coordinates. Our
+question is which directions remain accessible to an affine readout. Width alone need not bound the information available to a measurable readout. Whitening fixes second moments only.
+The alignment criterion, predictor class, capacity and generative
+assumptions matter to any comparison of these guarantees.
+
+Levy, Lidayan and Goldberg show why the value of a feature can depend
+on which other features the predictor can use~\cite{closure}.
+Section~\ref{sec:range} isolates the penalty for failing to predict
+the conditional mean of the future code from the current code.
+Chen exhibits a fixed-task obstruction at all global
+optima of two specified predictive objectives~\cite{chen}. The new
+comparison here fixes \emph{both} candidate targets in turn, locates
+the entire optimal orbit in a nonreversible Gaussian family, and
+quantifies the price of supporting additional tasks. Kakati studies
+a related discrepancy between monitoring signals and factor
+readability during training~\cite{kakati}. Our comparison instead
+holds the population law and readout protocol fixed.
+
+\paragraph{Prediction, transfer and dynamics.}
+Lee et al.\ connect pretext prediction to downstream learning under
+conditional independence assumptions~\cite{leePredict}. Luthra
+et al.\ study how a task's posterior projects onto the space selected
+by two-view learning~\cite{survive}. Spectral analyses of
+self-supervision~\cite{spectralSSL} and singular-function approaches
+to time-lagged data~\cite{vamp} explain the role of leading spaces.
+In a shared code the same subspace enters twice. The distinction
+between a free left and right subspace and a common one is crucial
+to our four predictions. Training dynamics can add a further bias,
+as illustrated for deep linear networks by Littwin et al.~\cite{bias}.
+
+\paragraph{Optimization and deployment.}
+The width calculation draws on reduced-rank regression and variational
+spectral sums~\cite{izenman,fan}. We use the convex hull of fixed-rank
+projectors, also called the Fantope~\cite{vu}, and local coordinates
+on a Grassmann manifold~\cite{edelman}. Common descent directions
+and minimum-norm gradient combinations are classical in multicriteria
+optimization and multi-task learning~\cite{fliege,sener}.
+Here the primary risk sets the metric, only the weakest margins
+are active, and the second-order correction must work for every
+contacting task. We use standard ideas from perturbation analysis
+and exact regularization~\cite{bonnans,exactReg} to compare auxiliary
+choices with the actual opportunity at their cost.
+
+Yu et al.\ give conditions under which an auxiliary regression task
+can keep distinct states separated in deterministic dynamics~\cite{yu}.
+Cui et al.\ relate prediction to planning through an action-conditioned
+model~\cite{cuiWorld}. We keep action choice separate until
+Section~\ref{sec:decision}, where an explicit condition on differences
+of plan scores gives a decision guarantee. The condition can be
+tested only with appropriate evidence about alternative actions.

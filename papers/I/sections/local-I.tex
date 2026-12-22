@@ -1,0 +1,157 @@
+\section{The local price of improving the weakest task}
+\label{sec:local}
+
+The previous calculation treats fixed linear scores. Many real
+constraints act on parameters. Suppose the available parameters form
+a compact set \(K\subset\mathbb R^p\) containing a neighborhood of
+zero. The continuous prediction risk \(D\) has its unique minimum at
+zero and
+\[
+ D(x)-D(0)=\tfrac12 x^\top Hx+o(\|x\|^2),\qquad H\succ0.
+\]
+Let \(m=\min_i m_i\) for finitely many continuous normalized margins,
+\(b=m(0)\), and let \(I\) be the indices at \(b\). Write \(g_i\) for
+their gradients at zero. Denote the maximum and minimum of \(m\) at
+cost at most \(e\) by \(M_+(e),M_-(e)\).
+The prediction Hessian fixes the cost of moving in each direction.
+Use \(\|v\|_H^2=v^\top Hv\) and its dual norm.
+
+\subsection{Two different summaries of task gradients}
+
+\begin{theorem}[Opportunity and protection]\label{thm:first}
+With \(\rho=\min_{g\in\operatorname{conv}\{g_i:i\in I\}}\|g\|_{H^{-1}}\)
+and \(a=\max_{i\in I}\|g_i\|_{H^{-1}}\),
+\[
+ M_+(e)=b+\sqrt{2e}\,\rho+o(\sqrt e),\qquad
+ M_-(e)=b-\sqrt{2e}\,a+o(\sqrt e).
+\]
+\end{theorem}
+\begin{proof}
+Compactness and uniqueness force the entire band into every prescribed
+neighborhood of zero as \(e\downarrow0\). The quadratic bound implies
+\(x=O(\sqrt e)\) uniformly. All inactive rows retain a positive gap.
+Put \(v=x/\sqrt{2e}\). Then \(\|v\|_H\le1+o(1)\) uniformly, and
+every fixed direction strictly inside the unit ball is eventually
+feasible. A finite minimum preserves the uniform remainder in
+\[
+ m(x)=b+\sqrt{2e}\min_{i\in I} g_i^\top v+o(\sqrt e).
+\]
+Let \(g_*\) be the nearest point of the convex hull to zero in the
+dual metric. The minimum is bounded above by \(g_*^\top v\).
+If \(\rho>0\), the projection inequality gives
+\(g_i^\top H^{-1}g_*\ge\rho^2\) for every active row. Taking
+\(v=H^{-1}g_*/\rho\) attains the linear upper bound. For \(\rho=0\)
+use zero. For the lower endpoint every row is at least \(-a\)
+on the unit ball, and a largest row attains it in its negative dual
+direction when \(a>0\). Approximate boundary directions from within.
+\end{proof}
+
+A large gradient for one task increases the possible loss of protection.
+A positive common gain requires that the hull miss zero. If \(\rho>0\)
+and a sequence spends actual cost \(e_n\downarrow0\) with
+\(x_n/\sqrt{2e_n}\to v\), the fraction of the best possible gain is
+\[
+ \frac{m(x_n)-b}{M_+(e_n)-b}\longrightarrow
+ \frac{\min_{i\in I}g_i^\top v}{\rho}.
+\]
+It can be negative even if the average margin increases. A single
+cosine with the average task gradient fails to evaluate this ratio.
+
+\subsection{When first-order gains cancel}
+
+Suppose each active margin has the additional term
+\(\tfrac12 Q_i[x,x]+o(\|x\|^2)\) after its linear term. Let
+\[
+ \Lambda=\{w\ge0:\textstyle\sum_{i\in I}w_i=1,\
+                  \sum_{i\in I}w_i g_i=0\},\qquad
+ K_0=\{v:g_i^\top v\ge0\text{ for every }i\in I\}.
+\]
+\begin{theorem}[One correction for all contacting tasks]
+If \(\Lambda\ne\varnothing\), then
+\begin{equation}\label{eq:second}
+ M_+(e)=b+e\beta+o(e),\qquad
+ \beta=\max_{v\in K_0,\ \|v\|_H\le1}
+            \min_{w\in\Lambda}\sum_{i\in I}w_i Q_i[v,v].
+\end{equation}
+\end{theorem}
+\begin{proof}
+Both extrema exist by compactness and joint continuity. A maximizing
+sequence in shrinking bands does at least as well as zero. Any limit
+\(v\) of its scaled directions therefore lies in \(K_0\) and in the
+unit ball. For each balanced weight, bound the weakest margin by the
+weighted mean. Linear terms cancel exactly, including any error in the
+scaled direction. Dividing by \(e\) and taking the upper limit gives
+the inner bound for every such weight. This proves the upper estimate.
+
+For a fixed critical direction \(v\), let
+\(J=\{i:g_i^\top v=0,\ i\in I\}\). Every balanced weight is supported
+on \(J\), since the nonnegative directional derivatives average to zero.
+Write \(l\) for the inner minimum at \(v\). There exists a single
+\(z\) with
+\[
+ g_i^\top z+Q_i[v,v]\ge l\qquad(i\in J).
+\]
+Otherwise the finite linear alternative gives nonnegative multipliers
+on \(J\) with zero weighted gradient and strictly negative weighted
+sum of \(Q_i[v,v]-l\). Normalizing contradicts the definition of \(l\).
+Now \(x=\sqrt{2e}\,v+ez\) is feasible for every sufficiently small
+\(e>0\) if \(\|v\|_H<1\). Rows outside \(J\) either have slack or gain
+at order \(\sqrt e\). The same \(z\) protects all remaining rows at
+order \(e\). Shrinking a boundary direction scales its value
+quadratically, so the bound extends to the closed ball.
+\end{proof}
+
+\subsection{What a network can change without changing its width}
+
+For a local parameterization \(x=\Phi(\theta)\) with full-column-rank
+derivative \(A\) at zero, use \(H'=A^\top HA,\ g_i'=A^\top g_i\)
+and
+\[
+ Q_i'[u,u]=Q_i[Au,Au]+g_i^\top D^2\Phi(0)[u,u].
+\]
+These follow by expansion when \(\Phi(0)=0\). To apply the global
+band statement on a compact parameter domain, zero must again be an
+interior and unique preimage of the optimum. Recompute the balanced
+weights after restriction. A weight balancing only \(A^\top g_i\)
+need not cancel the last term.
+
+Here is a one-output network where every coefficient can be read
+off. Take a white three-coordinate input \(h\), external target \(h_1\)
+and one unit linear neuron with weights \((s,x,y)\), \(s\ge0\).
+Use both vector tasks \(C_\pm^{1/2}h\) where
+\[
+ C_\pm=aI\pm\tfrac{b_0}{2}(e_1e_2^\top+e_2e_1^\top)
+             +d_\pm e_3e_3^\top ,
+\]
+with \(b_0>0,\ d_+>0>d_-,\ d_++d_->0\) and
+\(a>\max(b_0/2,-d_-)\). These matrices are positive definite.
+Set each threshold to its risk at \(e_1\) and fit both affine heads.
+Proposition~\ref{prop:trace} gives cost \(x^2+y^2\) and margins
+\(\pm b_0sx+d_\pm y^2\).
+
+Tie \(x=cy^2\) and \(s=\sqrt{1-y^2-c^2y^4}\) on \(|y|\le r\)
+with \(r^2+c^2r^4<1\). Every fixed \(c\) has the same tangent at zero.
+Feasibility is exactly \(y^2+c^2y^4\le e\), whose maximal
+\(y^2\) is \(e+o(e)\). The minimum of the two margins equals
+\(y^2\min(d_++b_0c,d_- -b_0c)+O(y^4)\) uniformly near zero.
+Keeping \(y=0\) available gives
+\[
+ \lim_{e\downarrow0}\frac{M_c(e)}e
+   =\max\{0,\min(d_++b_0c,d_- -b_0c)\}.
+\]
+The gain is positive on the whole interval
+\((-d_+/b_0,d_-/b_0)\) and zero outside. Its peak is
+\((d_++d_-)/2\). A sampling law for \(c\) would assign the interval
+a probability. A law on trained weights needs its own analysis.
+
+\paragraph{Where the smooth model comes from.}
+For a finite family of \(C^2\) columns in \(L^2\) with locally constant
+rank, choose independent columns at the base point. Their Gram matrix
+stays invertible nearby and they continue to span the family.
+The fitted projection \(P=A(A^*A)^{-1}A^*\) using this subfamily
+is \(C^2\). With a \(C^2\) target column, the squared norm of
+\(r=(I-P)Y\) has second derivative
+\(2\|\dot r\|^2+2\langle r,\ddot r\rangle\).
+This also handles a changing target. Rank changes, activation switches
+and redundant directions require separate checks before the local
+theorems apply.

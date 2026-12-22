@@ -1,0 +1,132 @@
+\section{What can a learner certify from its history?}
+\label{sec:learn}
+
+An analyst can specify all population matrices. A learner sees a
+restricted record. Two obstacles follow. The record may omit the
+distinction altogether, or it may permit estimation with uncertainty
+large enough to change the decision.
+
+\subsection{The sign of transfer can be hidden}
+
+In Section~\ref{sec:aux}, take \(B_{ji}\ne0\) across the cutoff in
+the eigenbasis and a centered white dictionary \(h\). Allow either
+hidden task \(Y_\pm=h_i\pm h_j\). Their matrix blocks \(L\) have the
+single entry \(\pm1\) at \(ji\). The utility derivatives along
+the selected optimum are
+\[
+ \left.\frac{d}{dt}U_\pm(P_t)\right|_{0+}
+     =\frac{\pm2B_{ji}}{k_i-k_j}.
+\]
+This follows by substituting the first-order displacement in the
+task trace. Keep the entire observable law, training procedure and
+random seeds fixed between the worlds. Assume no task index, label
+or response dependent on the hidden choice enters the record.
+A finite sequence of adaptive queries cannot resolve the sign.
+Couple the initial records and random seeds, then use the same
+conditional reply at each common query. Induction gives identical
+records. A binary sign guess has success probabilities summing to
+one across the two worlds, so at least one is at most one half.
+
+This argument uses the permission to vary the hidden task. A known
+task family restricted to future observations can exclude such a
+pair. One must then check indistinguishability inside that family.
+
+\subsection{An uncertainty interval for a frozen library}
+
+Condition on the history used to specify a finite library of candidates,
+including all installed heads. Collect \(n\) new independent identically
+distributed sources. Within a source the windows may be dependent.
+Form \(N\) predeclared statistics, each a fixed nonnegative weighted
+average within a source with weights summing to one. Include every
+candidate risk, utility and paired difference used in the decision.
+Suppose statistic \(j\) lies in a known interval of width \(w_j\)
+conditionally on the original history. For \(0<\alpha<1\), with
+conditional probability at least \(1-\alpha\), simultaneously
+\[
+ |\widehat\mu_j-\mu_j|\le
+ w_j\sqrt{\frac{\log(2N/\alpha)}{2n}}\qquad(1\le j\le N).
+\]
+For positive widths apply the bounded-variable exponential inequality
+to the \(n\) independent source averages, with each tail allocated
+\(\alpha/(2N)\), then take a union bound. Zero widths are exact.
+There is no independence requirement between competing models.
+The source count, window weights and widths are part of the claim.
+
+Let \(\delta_D,\delta_U\) bound the simultaneous errors in prediction
+risk and utility. For a minimum of normalized margins use the largest
+individual radius after dividing by its scale, including any threshold
+uncertainty. The minimum prediction risk changes by at most \(\delta_D\),
+so the excess changes by at most \(2\delta_D\). For the upper and
+lower utility endpoints within this library,
+\begin{align*}
+ \widehat U_+(e-2\delta_D)-\delta_U
+ &\le U_+(e)\le\widehat U_+(e+2\delta_D)+\delta_U,\\
+ \widehat U_-(e+2\delta_D)-\delta_U
+ &\le U_-(e)\le\widehat U_-(e-2\delta_D)+\delta_U.
+\end{align*}
+These follow by nesting the empirical and population bands.
+An empty inner band contributes no witness. A library certificate
+only excludes the whole architecture if it covers it with justified
+error bounds. Refitting new heads on the audit sources changes the
+class being checked.
+
+\subsection{Carrying uncertainty through an actual readout}
+
+For raw feature columns \(z\) including a constant, store all fitted
+linear maps for one row in \(B\). Let \(S=\mathbb E zz^\top\),
+\(T=\mathbb E zY^\top,\ v=\mathbb E\|Y\|^2\). Suppose each admissible
+world lies within errors \(\gamma,\xi,\delta\) of the estimated
+moments, in operator norm, Frobenius norm and absolute value.
+The nominal squared risk has estimate and radius
+\[
+ \widehat R=\widehat v-2\tr(B^\top\widehat T)
+       +\tr(B^\top\widehat S B),\qquad
+ E=\delta+2\xi\|B\|_F+\gamma\|B\|_F^2 .
+\]
+Expand the square and bound the cross term by Cauchy--Schwarz and
+each quadratic form by the operator error. If the device changes
+the nominal output by at most \(p\) in \(L^2\), the actual risk lies in
+\[
+ \left[\big(\sqrt{(\widehat R-E)_+}-p\big)_+^2,\
+       \big(\sqrt{(\widehat R+E)_+}+p\big)^2\right].
+\]
+Apply the triangle inequality before squaring. This avoids inverting
+a possibly ill-conditioned true covariance. All rows must use the
+same candidate and the same covering event.
+
+\paragraph{Why unconstrained rounding can defeat a certificate.}
+Suppose a relaxed design \(X\) has trace \(d\) and a deployed
+projector \(P\) dominates its estimated score. A matrix error bounded
+by \(\gamma\) in operator norm costs at most
+\(\gamma\tr P\) in the deployed trace. Dominating the estimated score
+alone gives no right to replace that trace by \(d\).
+
+For a concrete case take \(X=I_3/3,\ P=\operatorname{diag}(0,1,1)\)
+and estimated and true cross moments
+\(\widehat T=\operatorname{diag}(2,1,1)\),
+\(T=\operatorname{diag}(2,0,0)\).
+Both estimated scores against \(\widehat T\widehat T^\top\) equal two.
+One may repeat the row for a primary constraint and two tasks,
+using the same physical output for all three. The Gram error has norm one and the squared cross-moment error is two.
+Take three independent fair signs \(z_i\). The estimated label is
+\((2z_1,z_2,z_3)\), the true label is
+\((2z_1,z_1z_2,z_1z_3)\). Both energies are six.
+With threshold seven, the proposed relaxed margin after charging
+\(d=1\) and the squared moment error is \(7-6+2-1-2=0\).
+The actual frozen output \((0,z_2,z_3)\) has risk eight and margin
+minus one. Indeed the first coordinate loses four, and each remaining coordinate
+loses two. Charging the deployed rank fixes this discrepancy.
+Alternatively one may certify a trace-\(d\) matrix dominated by \(P\)
+that already dominates the required estimated scores.
+
+\subsection{Joint success over random tasks}
+
+Fix a trained model and draw tasks conditionally independently from
+a common law. If its conditional probability of passing one task is
+\(p\), its probability of passing all \(m\) is \(p^m\). Averaging over
+models gives \(\mathbb E p^m\), generally different from
+\((\mathbb E p)^m\). For two tasks the difference is
+\(\operatorname{Var}(p)\). On a fixed list, however, conditional
+independence need not hold. The relevant observation is the vector
+of outcomes on the same realized model. A protocol that samples a
+fresh model for each task estimates a different quantity.

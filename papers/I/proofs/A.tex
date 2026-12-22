@@ -1,0 +1,2275 @@
+\clearpage\section{Information, prediction and admissible readouts}\label{group:A}
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule Key & Statement and proof & Page\\ \midrule
+\phantomsection\label{list:A1.1}\hyperref[full:A1.1]{A1.1} & \hyperref[full:A1.1]{Conditional means and the worst task excess at the prediction floor} & \hyperref[full:A1.1]{\pageref*{full:A1.1}}\\
+\phantomsection\label{list:A1.2}\hyperref[full:A1.2]{A1.2} & \hyperref[full:A1.2]{A prior over tasks and one shared representation} & \hyperref[full:A1.2]{\pageref*{full:A1.2}}\\
+\phantomsection\label{list:A1.3}\hyperref[full:A1.3]{A1.3} & \hyperref[full:A1.3]{Local length and loss across components of a fiber} & \hyperref[full:A1.3]{\pageref*{full:A1.3}}\\
+\phantomsection\label{list:A1.4}\hyperref[full:A1.4]{A1.4} & \hyperref[full:A1.4]{Conditional measures on regular fibers and a branchwise variance bound} & \hyperref[full:A1.4]{\pageref*{full:A1.4}}\\
+\phantomsection\label{list:A1.5}\hyperref[full:A1.5]{A1.5} & \hyperref[full:A1.5]{Risk increments after group deletion and optimal refitting} & \hyperref[full:A1.5]{\pageref*{full:A1.5}}\\
+\phantomsection\label{list:A2.1}\hyperref[full:A2.1]{A2.1} & \hyperref[full:A2.1]{The least transfer constant over all codes} & \hyperref[full:A2.1]{\pageref*{full:A2.1}}\\
+\phantomsection\label{list:A2.2}\hyperref[full:A2.2]{A2.2} & \hyperref[full:A2.2]{Restricted encoders and detection of support violations} & \hyperref[full:A2.2]{\pageref*{full:A2.2}}\\
+\phantomsection\label{list:A3.1}\hyperref[full:A3.1]{A3.1} & \hyperref[full:A3.1]{Observation, information, head-class and fitting errors} & \hyperref[full:A3.1]{\pageref*{full:A3.1}}\\
+\phantomsection\label{list:A3.2}\hyperref[full:A3.2]{A3.2} & \hyperref[full:A3.2]{Sensitivity bounds from arbitrary couplings of histories} & \hyperref[full:A3.2]{\pageref*{full:A3.2}}\\
+\phantomsection\label{list:A3.3}\hyperref[full:A3.3]{A3.3} & \hyperref[full:A3.3]{Projection onto invariant functions and a sharper sensitivity bound} & \hyperref[full:A3.3]{\pageref*{full:A3.3}}\\
+\phantomsection\label{list:A3.4}\hyperref[full:A3.4]{A3.4} & \hyperref[full:A3.4]{Calibrated sensitivity requirements for an entire readout class} & \hyperref[full:A3.4]{\pageref*{full:A3.4}}\\
+\phantomsection\label{list:A3.5}\hyperref[full:A3.5]{A3.5} & \hyperref[full:A3.5]{Task mixtures and detection by a restricted family of projections} & \hyperref[full:A3.5]{\pageref*{full:A3.5}}\\
+\phantomsection\label{list:A4.1}\hyperref[full:A4.1]{A4.1} & \hyperref[full:A4.1]{Uniform task recovery under a changing teacher} & \hyperref[full:A4.1]{\pageref*{full:A4.1}}\\
+\phantomsection\label{list:A4.2}\hyperref[full:A4.2]{A4.2} & \hyperref[full:A4.2]{Restrictions tying the teacher, encoder and readouts} & \hyperref[full:A4.2]{\pageref*{full:A4.2}}\\
+\phantomsection\label{list:Ia.5}\hyperref[full:Ia.5]{Ia.5} & \hyperref[full:Ia.5]{Conditional expectations on higher Gaussian degrees} & \hyperref[full:Ia.5]{\pageref*{full:Ia.5}}\\
+\phantomsection\label{list:Ia.6}\hyperref[full:Ia.6]{Ia.6} & \hyperref[full:Ia.6]{Two energy penalties and the optimal shared Gaussian encoder} & \hyperref[full:Ia.6]{\pageref*{full:Ia.6}}\\
+\phantomsection\label{list:Ia.7}\hyperref[full:Ia.7]{Ia.7} & \hyperref[full:Ia.7]{Time reversal for logarithmic loss and an external task} & \hyperref[full:Ia.7]{\pageref*{full:Ia.7}}\\
+\bottomrule\end{tabularx}\endgroup\par\bigskip
+\entry{A1.1}{Conditional means and the worst task excess at the prediction floor}
+Let $X$ be a standard Borel history on a fixed probability space and $F,Y$
+square-integrable Euclidean vectors. Write $P_V W=\mathbb E[W\mid V]$,
+$a=P_X F$, $b=P_X Y$. We use a Borel version of each function of the history.
+The code $Z=f(X)$ is measurable with values in any standard Borel space. We first allow
+every measurable readout with square-integrable output. Put
+\[
+ R_W(V)=\inf_h\mathbb E\|W-h(V)\|^2,\quad
+ \Delta_W(Z)=R_W(Z)-R_W(X),\quad
+ B(e)=\sup_{\Delta_F(Z)\le e}\Delta_Y(Z).
+\]
+An unsubscripted norm is Euclidean and $\|\cdot\|_2$ is the root mean square
+over the relevant law. The same code enters both excess risks.
+In $B(e)$ we range over all such codes, with $e\ge0$.
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A1.1}
+\stepid{a}
+For every $W\in\{F,Y\}$, write $m_W=P_XW$. For each code and each
+admissible head $h$, the minimum over heads is attained by $P_ZW$, and
+\[
+ \|W-h(Z)\|_2^2=R_W(X)+\Delta_W(Z)+\|P_ZW-h(Z)\|_2^2,
+ \qquad \Delta_W(Z)=\|m_W-P_Zm_W\|_2^2 .
+\]
+The same code satisfies
+\[
+ \sqrt{\Delta_Y(Z)}\le
+ \inf_{g\ \mathrm{Lipschitz}}
+ \Bigl(\|b-g(a)\|_2+\mathrm{Lip}(g)\sqrt{\Delta_F(Z)}\Bigr).
+\]
+For each fixed $L$-Lipschitz $g$ and estimates $\tilde a,\tilde b$ on
+the same space with respective $L^2$ errors bounded by $\epsilon_a,\epsilon_b$,
+\[
+ \big|\,\|\tilde b-g(\tilde a)\|_2-\|b-g(a)\|_2\,\big|
+ \le\epsilon_b+L\epsilon_a .
+\]
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A1.1}
+\emph{Optimal heads.}
+Work in the vector-valued \(L^2\) space for each response, with
+inner product \(\mathbb E\langle u,v\rangle\). Write \(P_VW\) for
+the conditional expectation given \(\sigma(V)\). Each coordinate has
+a version measurable for this sigma field, with
+\(\|P_VW\|_2\le\|W\|_2\) by conditional Jensen. Measurable
+factorization produces a Borel head \(h_V\) with \(P_VW=h_V(V)\)
+almost surely. To see why the projection argument includes unbounded
+heads, first test \(W-P_VW\) against indicators of events in
+\(\sigma(V)\). Each coordinate integrates to zero on every such
+event. Linearity gives orthogonality to simple vector functions.
+Truncation and simple approximation extend this to every square-integrable
+function of \(V\), since the inner product is continuous in \(L^2\).
+Consequently
+\[
+ \|W-h(V)\|_2^2
+ =\|W-P_VW\|_2^2+\|P_VW-h(V)\|_2^2 .
+\]
+The first term equals \(R_W(V)\) because \(h_V\) is admissible.
+In particular two codes generating the same information have identical
+unrestricted risks.
+
+For \(W=F,Y\), put \(m_W=P_XW\). Since \(Z=f(X)\), testing
+\(W-m_W\) against functions of \(Z\) gives \(P_Zm_W=P_ZW\).
+Apply the preceding identity first at \(X\) with output \(h(Z)\)
+and then at \(Z\) with response \(m_W\). This gives
+\[
+ \|W-h(Z)\|_2^2
+ =R_W(X)+\|m_W-P_Zm_W\|_2^2+\|P_Zm_W-h(Z)\|_2^2 .
+\]
+Taking the attained minimum over \(h\) identifies the middle term
+with \(\Delta_W(Z)\). In particular \(0\le\Delta_Y(Z)\le\|b\|_2^2\)
+by comparison with the zero predictor of \(b\).
+
+\paragraph{From proxy error to task error.}
+Let \(a_Z=P_Za\). For an \(L\)-Lipschitz map \(g\),
+\(\|g(a_Z)\|\le\|g(0)\|+L\|a_Z\|\) pointwise. Thus \(g(a_Z)\)
+is a legal task output. Optimality of \(P_Zb\), the triangle
+inequality and the Lipschitz bound give, in this order,
+\begin{align*}
+ \sqrt{\Delta_Y(Z)}
+ &=\|b-P_Zb\|_2\le\|b-g(a_Z)\|_2\\
+ &\le\|b-g(a)\|_2+\|g(a)-g(a_Z)\|_2\\
+ &\le\|b-g(a)\|_2+L\sqrt{\Delta_F(Z)} .
+\end{align*}
+The least Lipschitz constant works for each \(g\), and constant maps
+make the family nonempty. Taking the infimum gives the transfer bound.
+For a frozen \(g\), if estimates of \(a,b\) have \(L^2\) errors at
+most \(\epsilon_a,\epsilon_b\), the reverse triangle inequality applied
+to the two residuals bounds the change in \(\|b-g(a)\|_2\) by
+\(\epsilon_b+L\epsilon_a\). This calculation keeps the comparison map fixed.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:A1.1:2}\label{pf:floor}
+
+
+\stepid{b}
+For every joint law as above,
+\[
+ B(0)=\lim_{e\downarrow0} B(e)=\Delta_Y(a)=\|b-P_ab\|_2^2 .
+\]
+The value vanishes exactly when $b=g(a)$ almost surely for some Borel $g$.
+Every code $Z$ with $\Delta_F(Z)=0$ determines $a$ almost surely.
+For any finite task list the single code $a$ attains the individual
+worst excesses at zero budget and hence every nonnegative weighted
+sum of those worst excesses.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:A1.1:2}
+Choose the Borel history version of \(a\) itself as the code.
+It satisfies \(P_a a=a\), so \(\Delta_F(a)=0\) and
+\[
+ B(e)\ge\Delta_Y(a)=\|b-P_a b\|_2^2=:r^2\qquad(e\ge0).
+\]
+If another code has \(\Delta_F(Z)=0\), \(a=P_Za\) almost surely.
+Hence any square-integrable function of \(a\), in particular \(P_ab\),
+has a version that is a function of \(Z\). The projection identity
+with \(P_ab\) as competitor gives
+\[
+ r^2=\|b-P_Zb\|_2^2+\|P_Zb-P_ab\|_2^2 .
+\]
+This proves \(B(0)=r^2\) directly. The same \(a\) works for every
+member of any fixed finite task list. For nonnegative task weights,
+concatenate responses multiplied by the square roots of their weights.
+The squared norm of the resulting projection error is the weighted sum.
+
+\paragraph{An approximation that works for every code in a band.}
+Write \(P_ab=w(a)\) using a Borel version, and let \(\nu\) be the
+law of \(a\). Then \(w\in L^2(\nu)\). Fix \(\eta>0\). We construct
+a bounded Lipschitz \(g\) with \(\|w-g\|_{L^2(\nu)}\le\eta/2\).
+First set \(w\) to zero where \(\|w\|\) exceeds a cutoff. The squared
+error is the integral of \(\|w\|^2\) on this tail and tends to zero.
+Partition the remaining bounded range into finitely many Borel cells
+of small diameter and choose one representative in each. With a
+large enough cutoff and small enough cells this gives
+\(q=\sum_{i=1}^k v_i1_{D_i}\) with \(\|w-q\|_{L^2(\nu)}\le\eta/4\).
+
+By regularity of the Euclidean probability law take compact
+\(K_i\subseteq D_i\) and open \(O_i\supseteq D_i\) so that
+\[
+ \sum_i\|v_i\|\sqrt{\nu(O_i\setminus K_i)}\le\eta/4.
+\]
+For nonempty \(K_i\), compactness permits \(\rho_i>0\) such that
+its open \(\rho_i\)-neighborhood lies in \(O_i\). Define
+\(\phi_i(x)=(1-\operatorname{dist}(x,K_i)/\rho_i)_+\).
+This function is \(1/\rho_i\)-Lipschitz, equals one on \(K_i\),
+vanishes off \(O_i\) and lies in \([0,1]\). For empty \(K_i\)
+take \(\phi_i=0\). In either case
+\(|1_{D_i}-\phi_i|^2\le 1_{O_i\setminus K_i}\).
+Thus \(g=\sum_i v_i\phi_i\) is bounded and Lipschitz, and the
+triangle inequality bounds \(\|q-g\|_{L^2(\nu)}\) by the displayed
+sum. Pulling back by \(a\) now gives
+\(\|b-g(a)\|_2\le r+\eta/2\).
+
+Fix the resulting \(L=\operatorname{Lip}(g)\) before setting
+\(e_0=[\eta/(2(L+1))]^2>0\). For every \(0\le e\le e_0\) and
+every code of proxy excess at most \(e\), the transfer inequality
+bounds \(\sqrt{\Delta_Y(Z)}\) by \(r+\eta/2+L\sqrt{e_0}\le r+\eta\).
+Consequently \(r^2\le B(e)\le(r+\eta)^2\) throughout this interval.
+Letting \(\eta\downarrow0\) proves the right limit.
+Finally \(r=0\) gives \(b=P_ab=w(a)\) almost surely. Conversely
+a Borel factorization of \(b\) makes \(P_ab=b\).
+\end{proof}
+
+Excluding $a$ from a restricted class preserves the transfer inequality
+but may remove its witness. The perturbation estimate in part (a) concerns
+a fixed comparison map. Reconditioning on a learned code requires separate control.
+
+\par\needspace{5\baselineskip}\begin{corollary}[Installed heads and the feasible baseline]\label{claim:A1.1:3}\label{pf:bundle}
+Fix a single code, one prediction $p(Z)$ and a finite list of square-integrable
+task labels $Y_j$ with simultaneously installed outputs $z_j(Z)$.
+All outputs are square integrable. Write $b_j=P_XY_j$ and
+$R_j(z)=\|Y_j-z_j(Z)\|_2^2$. If $t\ge0$ and
+$\|F-p(Z)\|_2^2\le R_F(X)+t^2$, then for every choice of
+$L_j$-Lipschitz comparison maps $g_j$ the following hold simultaneously,
+\[
+ R_j(z)\le R_{Y_j}(X)+\bigl(\|b_j-g_j(a)\|_2+L_jt\bigr)^2+
+                 \|P_ZY_j-z_j(Z)\|_2^2 .
+\]
+In particular, if all right sides meet specified thresholds then the
+same model passes every task. For a nonempty feasible family with prediction
+infimum $D_*$, any member within $e\ge0$ of it may take
+$t=\sqrt{D_*-R_F(X)+e}$.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:A1.1:3}
+Apply the three-term identity above with the actual prediction
+\(p(Z)\). The budget implies
+\[
+ \Delta_F(Z)+\|P_Za-p(Z)\|_2^2
+ =\|F-p(Z)\|_2^2-R_F(X)\le t^2 .
+\]
+Both terms are nonnegative. For each task use \(b_j=P_XY_j\) and
+the same \(P_Z\), obtaining
+\begin{align*}
+ R_j(z)-R_{Y_j}(X)
+ &=\Delta_{Y_j}(Z)+\|P_Z b_j-z_j(Z)\|_2^2\\
+ &\le\big(\|b_j-g_j(a)\|_2+L_jt\big)^2
+       +\|P_ZY_j-z_j(Z)\|_2^2 .
+\end{align*}
+Squaring is legitimate because both sides of the transfer bound
+are nonnegative. The only comparison outputs introduced here are
+\(g_j(P_Za)\). The left sides still use the original jointly installed
+heads, so all the inequalities and hence the threshold tests hold
+on one model. If the feasible prediction infimum is \(D_*\), then
+\(R_F(X)\le D_*\) by the identity for every feasible model. Membership
+in the \(e\)-band permits \(t^2=D_*-R_F(X)+e\), even if no feasible
+pair attains \(D_*\).
+\end{proof}
+\returnlink{A1.1}{\hyperref[thm:floor]{Main text, p.~\pageref*{thm:floor}}\quad \hyperref[cor:bundle]{Main text, p.~\pageref*{cor:bundle}}}
+
+\entry{A1.2}{A prior over tasks and one shared representation}
+Let the task index have a standard Borel law $\pi$ independent of the source.
+The label $Y(t,\omega)\in\mathbb R^q$ is jointly measurable and square
+integrable under $\pi\otimes\mathbb P$. Keep $X,F,a,Z$ from \hyperref[full:A1.1]{A1.1} on the
+source space. Only the readout may see $t$. Define
+\[
+ \bar R(V)=\inf_h\int \mathbb E\|Y_t-h(t,V)\|^2\,d\pi(t),\qquad
+ \bar\Delta(Z)=\bar R(Z)-\bar R(X)
+\]
+over jointly measurable readouts with square-integrable outputs.
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A1.2}
+\stepid{a}
+For a fixed $Z$, joint Borel minimizers $h_V$ exist for $V=X,Z,a$.
+For almost every $t$ they realize $\mathbb E[Y_t\mid V]$ under the
+source law. With $b_t=h_X(t,X)$ this gives
+\[
+ \bar\Delta(Z)=\int d_t(Z)\,d\pi(t),\qquad
+ d_t(Z)=\mathbb E\|b_t-h_Z(t,Z)\|^2.
+\]
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A1.2}
+Project $Y$ onto the sigma field generated by $(t,V)$ under the product law.
+Borel factorization supplies $h_V$ and the projection minimizes the integrated
+risk. To verify the section claim, take a countable generating intersection
+system for the range of $V$, including the full space. For each member $D$
+and every Borel task set $A$ the projection identity and Fubini give
+\[
+ \int_A\mathbb E[\mathbf1_{\{V\in D\}}(Y_t-h_V(t,V))]\,d\pi(t)=0.
+\]
+Testing all $A$ forces the inner vector to vanish almost everywhere. Intersect
+the full-measure sets for the countably many $D$, finitely many coordinates
+and three choices of $V$. Require square integrability of the sections there
+as well, which Fubini permits. For each surviving $t$ the two finite signed
+measures in each coordinate agree on the generating system and hence on all
+Borel sets by the monotone class theorem. This is the defining property of
+the section's conditional expectation. Apply the orthogonal decomposition
+of \hyperref[full:A1.1]{A1.1} on these sections and integrate.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:A1.2:2}
+
+
+\stepid{b}
+With all codes independent of the task choice in the sense $Z=f(X)$,
+\[
+ \sup_{\Delta_F=0}\bar\Delta(Z)
+ =\lim_{e\downarrow0}\sup_{\Delta_F\le e}\bar\Delta(Z)
+ =\int d_t(a)\,d\pi(t).
+\]
+The value vanishes exactly when some jointly measurable $g$ satisfies
+$b_t=g(t,a)$ almost everywhere under the product law.
+For every sequence of shared codes with $\Delta_F(Z_n)\to0$ one has
+$\limsup_n\bar\Delta(Z_n)\le\int d_t(a)\,d\pi(t)$.
+For a prior $\pi'\ll\pi$ with density at most $D$ and the same source law,
+$\bar\Delta_{\pi'}(Z)\le D\bar\Delta_\pi(Z)$ for every code.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:A1.2:2}
+The common code $a$ attains the right-hand side at zero cost. Fix any
+$e_n\downarrow0$ and codes $Z_n$ with $\Delta_F(Z_n)\le e_n$. The exceptional
+sets in (a) may depend on a code. A countable intersection suffices for this
+sequence. On every good section \hyperref[full:A1.1]{A1.1} bounds
+$\limsup_n d_t(Z_n)\le d_t(a)$. Since the zero head is feasible,
+$0\le d_t(Z_n)\le M(t)=\mathbb E\|b_t\|^2$ and $\int M\,d\pi<\infty$.
+Applying Fatou's lemma to $M-d_t(Z_n)$ gives
+$\limsup_n\bar\Delta(Z_n)\le\int d_t(a)\,d\pi$.
+For each $n$ choose one code within $1/n$ of the finite supremum at $e_n$.
+This proves the upper bound, with monotonicity giving the zero-budget case.
+The argument never exchanges the supremum with the integral. The limit
+vanishes exactly when $b_t=h_a(t,a)$ product almost everywhere, equivalently
+when $b_t=g(t,a)$ for some jointly measurable $g$, by projection.
+For a general sequence use $e_n=\sup_{k\ge n}\Delta_F(Z_k)\downarrow0$.
+For the change of prior the same optimal sections work $\pi'$-almost everywhere.
+Their integrability follows from the density bound, which also gives
+$\int d_t(Z)\,d\pi'(t)\le D\int d_t(Z)\,d\pi(t)$ by nonnegativity.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}[Limits along sequences and uniformity across tasks]\label{claim:A1.2:3}\label{pf:alternating}
+There are codes with $\Delta_F(Z_n)=0$ for every $n$ such that
+$\liminf_n\bar\Delta(Z_n)=0$ and $\limsup_n\bar\Delta(Z_n)=1$, even with one task.
+Moreover, zero mean excess may coexist with unit excess on a null task.
+Even when every task has positive mass there is a sequence with
+$\Delta_F(Z_n)\le4^{-n}$ and $\bar\Delta(Z_n)=2^{-n}/4$
+for which $\sup_t d_t(Z_n)=1/4$ for every $n$, despite $\bar\Delta(a)=0$.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:A1.2:3}
+Give one task mass one. Take \(X\) a fair sign, \(Y=X\), and \(F=0\). Let the code be zero
+on even indices and \(X\) on odd indices. The zero predictor is
+optimal at every index. Full history has zero task risk. At an even
+index the output must be constant and its risk is
+\(\tfrac12(1-c)^2+\tfrac12(-1-c)^2=1+c^2\), with minimum one.
+At an odd index the identity head has zero risk. Meanwhile \(a=0\)
+and \(b=X\), so \(P_ab=0\) and \(B(0)=1\). The two subsequences
+have different limits even though the upper limit agrees with the
+worst-case envelope and prediction loss is identical throughout.
+
+\paragraph{Two failures of uniformity.}
+For a uniform $t\in[0,1]$, a fair sign $X$, $F=0$ and
+$Y_t=X\mathbf1_{\{t=0\}}$, the product norm of the label vanishes. At the
+individual task $0$ the original label is observable from $X$, yet a constant
+code incurs excess one. Even positive weights on every task do not give
+uniform control. Let $X=(X_j)_{j\ge1}$ consist of independent fair bits,
+$F=\sum_{j\ge1}2^{-j}X_j$, $Y_j=X_j$ and $\pi_j=2^{-j}$. The chance of an
+all-one tail beginning at any fixed position is bounded by $2^{-k}$ for
+every $k$, hence the union of these events has probability zero. Off this set
+the digit $\lfloor2^jF\rfloor-2\lfloor2^{j-1}F\rfloor$ recovers $X_j$.
+The limiting mean excess is therefore zero. Retaining only the first $n$
+bits gives proxy error at most $4^{-n}$ by the truncated sum. Each unobserved
+bit remains fair conditionally on this prefix, so its best risk is $1/4$.
+The weighted excess is $2^{-n}/4$ and the supremum over tasks stays $1/4$.
+\end{proof}
+\returnlink{A1.2}{\hyperref[thm:floor]{Main text, p.~\pageref*{thm:floor}}}
+
+\entry{A1.3}{Local length and loss across components of a fiber}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A1.3}
+\stepid{a}
+Let $Y\in L^2$ be Euclidean, $b=P_XY$, and take two standard Borel
+observations $Z=f(X)$ and $J=J(X)$ of the same standard Borel history.
+With $b_J=P_{Z,J}b$,
+\[
+ \Delta_Y(Z)=\mathbb E\|b-b_J\|^2+\mathbb E\|b_J-P_Zb\|^2 .
+\]
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A1.3}
+$b_J-P_Zb$ is measurable given $(Z,J)$ and $b-b_J$ is orthogonal
+to every such square-integrable vector. Apply \hyperref[full:A1.1]{A1.1} to the sum of these
+terms. The first loss persists after revealing $J$ and the second
+is removed by revealing $J$. They describe within- and between-component
+losses when $J$ separates the connected components of each fiber exactly.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:A1.3:2}
+
+
+\stepid{b}
+For every integer $m\ge2$, take $\theta$ uniform on $[0,2\pi)$,
+$X=\theta$, $w(t)=(\cos t,\sin t)$, $F=w(m\theta)$ and $Y=w(\theta)$.
+Consider the two smooth maps
+\[
+ Z_1=(F,w(\theta)),\qquad Z_2=(F,w(2m\theta)/(2m)).
+\]
+Both codes admit a linear readout with zero prediction risk and
+$\|Z_i'(\theta)\|^2=m^2+1$ for $i=1,2$. Yet $R_Y(Z_1)=0$ and
+$R_Y(Z_2)=1$. With $J=\lfloor m\theta/(2\pi)\rfloor$ the respective
+pairs of losses in part (a) are $(0,0)$ and $(0,1)$.
+More generally, for any law of $\theta$ on this half-open interval,
+put $u=m\theta\bmod 2\pi$ and $\rho_j(u)=\mathbb P(J=j\mid u)$. Then
+\[
+ R_Y(Z_2)=1-\mathbb E\Big|\sum_{j=0}^{m-1}\rho_j(u)e^{2\pi ij/m}\Big|^2.
+\]
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:A1.3:2}
+Projection onto the first block gives $F$ exactly. As $\|w'(t)\|=1$,
+the chain rule gives squared derivative norms $m^2$ and $1$ for the two
+blocks of either code. This gives equality of lengths, without requiring
+equality of the two derivative vectors.
+
+Write $u=m\theta\bmod 2\pi$, $J=\lfloor m\theta/(2\pi)\rfloor$.
+Partition at the multiples of $2\pi/m$ and change variables on each interval.
+For every bounded measurable $H$,
+\[
+ \mathbb E H(u,J)=\frac1m\sum_{j=0}^{m-1}
+ \int_0^{2\pi} H(v,j)\,\frac{dv}{2\pi}.
+\]
+Thus $J$ is uniform and independent of $u$. The half-open angle has a Borel
+inverse from $w(u)$, and $w(2u)$ is already a function of $w(u)$ by angle
+doubling. The information in $Z_2$ is exactly that in $u$. Its conditional
+law of $\theta$ puts mass $1/m$ on each $(u+2\pi j)/m$. Identifying the
+plane with $\mathbb C$, the conditional mean of $Y$ is
+\[
+ e^{iu/m}\frac{1}{m}\sum_{j=0}^{m-1}e^{2\pi ij/m}=0
+\]
+by the finite geometric sum. The zero head achieves the minimum
+$\mathbb E\|Y\|^2=1$, whereas the second block of $Z_1$ recovers $Y$.
+Given $J$, both codes recover $\theta$, so the pairs of losses in (a)
+are $(0,0)$ and $(0,1)$. The finite fibers have singleton components.
+Under a general angle law the identity $\theta=(u+2\pi J)/m$ gives
+conditional mean $e^{iu/m}\sum_j\rho_j(u)e^{2\pi ij/m}$. Subtract its second moment from $\mathbb E\|Y\|^2=1$
+using orthogonality to obtain the formula. Thus the cost of a collision depends on the branch probabilities.
+\end{proof}
+\returnlink{A1.3}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A1.4}{Conditional measures on regular fibers and a branchwise variance bound}
+Let $X$ have Borel density $p$ on open $O\subset\mathbb R^n$.
+Let $f:O\to\mathbb R^m$ be $C^1$ with full row rank everywhere,
+$1\le m\le n$. Put $Z=f(X)$, $k=n-m$, and $j_f=\sqrt{\det(Df\,Df^\top)}$.
+We normalize $\mathcal H^k$ to agree with $k$-dimensional Lebesgue measure
+on Euclidean $k$-planes. Let $J=J(X)$ be a countable measurable branch label.
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A1.4}
+\stepid{a}
+The law of $Z$ has a measurable density $r$ and the conditional law
+of $X$ given $Z=z$ has the following version where $0<r(z)<\infty$,
+a set of full output probability. In these coordinates,
+\[
+ r(z)=\int_{O\cap f^{-1}(z)}\frac{p(x)}{j_f(x)}\,d\mathcal H^k(x),
+ \qquad
+ d\mu_z(x)=\frac{p(x)}{r(z)j_f(x)}
+ \,d\mathcal H^k\big|_{O\cap f^{-1}(z)}(x).
+\]
+In particular $\int r(z)\,dz=1$. For each $j$ with
+$\rho_j(z)=\mu_z(J=j)>0$ the conditional kernel given $Z=z,J=j$ is
+$\mu_{z,j}(D)=\mu_z(D\cap\{J=j\})/\rho_j(z)$.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A1.4}
+At each point $x$ the $k$-plane $\ker Df(x)$ admits a linear isomorphism
+onto $\mathbb R^k$. Extend it linearly to $B:\mathbb R^n\to\mathbb R^k$.
+The derivative of $(f,B)$ at $x$ has trivial kernel and is square.
+By the inverse function theorem this gives local inverse coordinates
+$\Psi(z,t)$ on an open parameter domain. Second countability supplies
+countably many such neighborhoods covering $O$. Subtract earlier
+neighborhoods from each to make a disjoint Borel partition and let
+$S_i$ be the corresponding preimage in chart $i$. The derivative is
+always taken on the original open chart.
+
+To identify the Jacobian in one chart put $D=Df(\Psi(z,t))$,
+$L=\binom{D}{B}$, $P=D\Psi=[P_z\ P_t]$, $G=P_t^\top P_t$ and
+$N=DD^\top$. The identity $LP=I$ gives $DP_z=I$, $DP_t=0$,
+$BP_z=0$ and $BP_t=I$. Set $Q=\binom{D}{P_t^\top}$. Then
+\[
+ QP=\begin{pmatrix}I&0\\ P_t^\top P_z&G\end{pmatrix},
+ \qquad
+ LQ^\top=\begin{pmatrix}N&0\\ BD^\top&I\end{pmatrix}.
+\]
+The determinant identities and $L=P^{-1}$ give
+\[
+ \det G=\det Q\det P,\qquad
+ \det N=\det L\det Q,\qquad
+ \det G=\det N(\det P)^2 .
+\]
+For $v\ne0$, full row rank implies $v^\top N v=\|D^\top v\|^2>0$.
+The formula for the Jacobian is therefore
+\[
+ |\det D\Psi|=\sqrt{\det G}/j_f(\Psi).
+\]
+If $k=0$ the empty determinant is one and the parameter space for $t$
+consists of a single point with unit mass.
+
+For a nonnegative Borel test $W(z,x)$ define
+\[
+ I_W(z)=\sum_i\int_{\{t:(z,t)\in S_i\}}
+ W(z,\Psi_i(z,t))\,p(\Psi_i(z,t))\,|\det D\Psi_i(z,t)|\,dt .
+\]
+Extend each integrand by zero outside its piece. Parameter integration
+gives a Borel function, and ordinary change of variables in dimension $n$
+on each piece followed by Tonelli yields
+\[
+ \int I_W(z)\,dz=\int_O W(f(x),x)p(x)\,dx.
+\]
+For fixed $z$ each sheet $t\mapsto\Psi_i(z,t)$ is injective and regular.
+Its Euclidean surface element is $\sqrt{\det G}\,dt$ by the standard
+area theorem for parametrized surfaces~\cite[Theorem~3.2]{negro2021}. Indeed the sheet is $C^1$
+on its open slice. It is Lipschitz on each closed ball contained there
+by boundedness of the derivative. Cover the slice with countably many
+such balls and subtract earlier pieces before applying the area theorem.
+Injectivity gives multiplicity one, even after restriction to the Borel
+piece $S_i$ at $z$. For $k=0$ the surface measure counts points.
+Substituting the Jacobian gives
+$I_W(z)=\int_{O\cap f^{-1}(z)}W(z,x)p(x)/j_f(x)\,d\mathcal H^k(x)$.
+
+
+Take $r=I_1$ and test with functions of $z$ alone. This proves the density
+formula and $\int r=1$. The infinite-value set is Lebesgue null and the
+zero-value set carries no output mass. For all good $z$ the chart construction
+gives countable additivity on Borel sets $D$ of $X$ by monotone convergence,
+with $\mu_z(D)=I_{\mathbf1_D}(z)/r(z)$, where the indicator acts on $x$.
+Choose a fixed point mass on the exceptional outputs. Testing with
+$W(z,x)=\eta(z)\mathbf1_D(x)$ proves the conditional probability identity.
+Lastly let $\rho_j(z)=\mu_z(J=j)$. For $\rho_j(z)>0$ use
+$\mu_{z,j}(D)=\mu_z(D\cap\{J=j\})/\rho_j(z)$ and use a fixed point mass
+otherwise. Testing with $\eta(z)\mathbf1_{\{J=j\}}\mathbf1_D$ and summing over
+the countable labels verifies conditioning on $(Z,J)$.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:A1.4:2}
+
+
+\stepid{b}
+Let $b=P_XY$ for a square-integrable Euclidean task $Y$. On almost
+every positive-mass branch assume the scalar inequality
+\[
+ \operatorname{Var}_{\mu_{z,j}}h
+ \le C(z,j)\int\|\nabla_{\rm fib}h\|^2\,d\mu_{z,j}
+\]
+on an energy space containing each component of $b$. Assume measurable
+choices of $C\ge0$ and the gradients and an integrable weighted energy.
+Then
+\[
+ \mathbb E\|b-P_{Z,J}b\|^2
+ \le\mathbb E\big[C(Z,J)\|\nabla_{\rm fib} b(X)\|_F^2\big].
+\]
+For a $C^1$ scalar component the tangential gradient is
+$(I-D^\top(DD^\top)^{-1}D)\nabla b_i$ with $D=Df$.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:A1.4:2}
+Sum the scalar inequalities over coordinates to obtain the trace variance
+on each branch. Multiply by $\rho_j(z)r(z)$, sum over $j$ and integrate in
+$z$. The disintegration just proved identifies the left side as the mean
+square residual and the right side as the stated expectation. For a $C^1$
+component, $\operatorname{im} P_t=\ker D$ by inclusion and dimension.
+The symmetric map $I-D^\top(DD^\top)^{-1}D$ has range in $\ker D$ and fixes
+that space. Applying it to the ambient gradient gives the unique tangent
+vector with the correct directional derivatives on the fiber.
+\end{proof}
+
+The branch inequalities require a Poincar\'e bound in addition to the rank hypothesis.
+
+\par\needspace{5\baselineskip}\begin{lemma}[Critical or singular mass]\label{claim:A1.4:3}
+For any standard Borel valued measurable code of a standard Borel
+history and any measurable region $R$, let $p_Z=\mathbb P(X\in R\mid Z)$. Write
+$\mu_i$ for the conditional kernels given the code on $R$ ($i=1$) and
+its complement ($i=0$), and $m_i,v_i$ for the corresponding conditional
+means and trace variances of the square-integrable history function $b$. Kernels are arbitrary on regions
+of zero conditional weight, with moments there set to zero.
+The full conditional kernel is $p_Z\mu_1+(1-p_Z)\mu_0$ almost surely.
+Its trace variance of $b$ is
+\[
+ p_Zv_1+(1-p_Z)v_0+p_Z(1-p_Z)\|m_1-m_0\|^2.
+\]
+\end{lemma}
+\begin{proof}\phantomsection\label{deriv:A1.4:3}
+Disintegrate the restrictions of the history law to $R$ and its
+complement separately using the standard Borel hypothesis. On a regular
+region satisfying part (a), its chart formula works without normalizing
+the restricted input measure.
+The two output subprobabilities have Radon--Nikodym derivatives $p_Z$ and
+$1-p_Z$ relative to the full output law, by the definition of $p_Z$.
+Testing each kernel on an output event and adding proves that the full kernel
+is the weighted mixture. The second moment
+is $p_Z(v_1+\|m_1\|^2)+(1-p_Z)(v_0+\|m_0\|^2)$. Subtracting the squared norm
+of $p_Zm_1+(1-p_Z)m_0$ and expanding the inner product gives the stated expression.
+A positive-mass region on
+which $f$ is constant contributes an atom and cannot be dropped.
+\end{proof}
+\returnlink{A1.4}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A1.5}{Risk increments after group deletion and optimal refitting}
+Let $I$ be a finite index set. A standard Borel background $W_0$ is retained
+in every experiment. The standard Borel observations $X_i$ are conditionally
+independent given $W_0$. Write $P_S$ for conditioning on $W_0$ and the groups
+in $S\subseteq I$, and let $m=P_IY$ for a square-integrable Euclidean label.
+Recursively define
+\[
+ u_A=P_A m-\sum_{D\subsetneq A}u_D,\qquad
+ R(S)=\mathbb E\|Y-P_SY\|^2 .
+\]
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A1.5}
+\stepid{a}
+For all $S,D\subseteq I$,
+\[
+ P_SP_Dm=P_{S\cap D}m,\qquad m=\sum_{A\subseteq I}u_A,\qquad
+ P_Su_A=\mathbf1_{\{A\subseteq S\}}u_A.
+\]
+Distinct summands are orthogonal.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A1.5}
+Let $K_i(w,\cdot)$ be the conditional law of $X_i$ given $W_0=w$.
+On a full-measure set of backgrounds the conditional joint kernel is
+$\bigotimes_i K_i(w,\cdot)$. For a nonnegative Borel $h$ put
+\[
+ L_Sh(w,x_S)=\int h(w,x_S,t_{I\setminus S})
+                   \prod_{i\notin S}K_i(w,dt_i).
+\]
+On a rectangular indicator this is measurable, and integrating against an
+indicator of a background event times a rectangle in the retained groups gives
+the same integral as with $h$. These products generate the retained sigma
+field. The monotone class theorem extends the test identity to bounded
+measurable tests and then extends the formula from rectangles to nonnegative
+$h$. Apply it to positive and negative parts of the coordinates of integrable
+$h$. Thus $L_S$ represents $P_S$ on functions of the full observation, which
+include $m$ by measurable factorization.
+
+For $L_SL_D h$, first integrate over $I\setminus D$. In the second operation
+the only remaining variables to integrate are in $D\setminus S$. All
+redundant probability integrals contribute one. The two disjoint sets of
+integrated coordinates have union $I\setminus(S\cap D)$, and Fubini with the
+same background kernels gives $L_{S\cap D}h$. There are finitely many pairs
+of group sets, so these identities may be imposed simultaneously.
+
+By recursion $P_Sm=\sum_{A\subseteq S}u_A$, giving reconstruction at $S=I$.
+The empty component $u_\varnothing$ is the background mean. Assume the
+projection formula for sets smaller than $A$. Applying $P_S$ to the
+recursion and using the composition identity gives
+\[
+ P_Su_A=P_{S\cap A}m-\sum_{\substack{D\subsetneq A\\ D\subseteq S}}u_D .
+\]
+If $A\subseteq S$ this is $u_A$. Otherwise $S\cap A$ is a proper subset
+and all of its components occur in the sum, giving zero. Finally if
+$A\not\subseteq B$, then
+$\langle u_A,u_B\rangle=\langle P_Bu_A,u_B\rangle=0$.
+For distinct sets the other possibility follows by interchanging them.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:A1.5:2}
+
+
+\stepid{b}
+After deletion of any $T\subseteq I$ and refitting the best measurable readout,
+\[
+ R(I\setminus T)-R(I)
+ =\|m-P_{I\setminus T}m\|_2^2
+ =\sum_{A\cap T\ne\varnothing}\|u_A\|_2^2 .
+\]
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:A1.5:2}
+$P_SY=P_Sm$ by the tower property and $Y-m$ is orthogonal to
+$m-P_Sm$. The omitted summands of $m$ are exactly those meeting $T$,
+so part (a) gives the last equality. Empty deletion costs zero. Even full
+deletion retains $u_\varnothing$.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:A1.5:3}
+Without conditional independence the cost $d_T=R(I\setminus T)-R(I)$
+can have $d_{\{1\}}=d_{\{2\}}=0$ and $d_{\{1,2\}}=1$.
+Every nonnegative expansion $d_T=\sum_{A\cap T\ne\varnothing}w_A$
+would imply $d_{\{1,2\}}\le d_{\{1\}}+d_{\{2\}}$.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:A1.5:3}
+With a constant background, take $X_1=X_2=Y$ a fair sign. Either single
+deletion leaves the sign observable, whereas deleting both leaves its mean zero
+as best predictor, with risk one. In any formula of the
+displayed form with nonnegative weights, each zero single-deletion cost forces
+all weights involving that group to vanish. This contradicts the joint cost.
+More generally the joint deletion cost cannot exceed the sum of the two
+single costs under such a formula because each summand on the left occurs
+at least once on the right. A measured violation exceeding the sum
+of the three simultaneous error radii can rule it out, provided the risks
+are those of the refitted optimal readouts.
+\end{proof}
+\returnlink{A1.5}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A2.1}{The least transfer constant over all codes}
+Return to \hyperref[full:A1.1]{A1.1}. Put $W=(a,b)$, $\lambda=\mathcal L(W)$ and let
+$K=\operatorname{supp}\lambda$ be its closed Euclidean support.
+For $x=(u,v)$, $x'=(u',v')$ and a finite $c\ge0$ set
+\[
+ D(x,x')=\|v-v'\|^2-c\|u-u'\|^2 .
+\]
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:A2.1}
+\stepid{a}
+The comparison $\Delta_Y(Z)\le c\Delta_F(Z)$ holds for every measurable
+standard Borel code of $X$ if and only if $D\le0$ on $K\times K$.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:A2.1}
+The complement of $K$ is covered by countably many open balls of zero
+$\lambda$-mass. For an arbitrary code let $\lambda_z$ be the regular
+conditional law of $W$ given $Z=z$. It has mass one on $K$ and finite second
+moment for almost every $z$. For either coordinate block $w$ the conditional
+integral of $\|w-w'\|^2$ against $\lambda_z\otimes\lambda_z$ is
+$2\int\|w\|^2\,d\lambda_z-2\|\int w\,d\lambda_z\|^2$, by independence
+inside the product and Fubini. Thus
+\[
+ \Delta_Y(Z)-c\Delta_F(Z)
+ =\frac12\int\!\!\iint D(x,x')\,d\lambda_z(x)\,d\lambda_z(x')\,
+ d\mathcal L(Z)(z).
+\]
+This proves sufficiency even when $Z$ sees history beyond $W$.
+
+The conditional calculation can also be made directly on the source space.
+For fixed $t$ and a block $w$ the conditional mean of $\|t-w\|^2$ is
+\[
+ H_w(t)=\|t\|^2-2\langle t,P_Zw\rangle+P_Z\|w\|^2 .
+\]
+Under the support inequality $H_b(v)\le cH_a(u)$ for each fixed $(u,v)\in K$.
+Take a common full-measure set for a countable dense subset of $K$ and
+extend by continuity before substituting $(a,b)$. Orthogonality gives
+$\mathbb E H_w(w)=2\|w-P_Zw\|_2^2$. This explains how the argument avoids
+choosing a different conditional null set for each random test point.
+
+Conversely, suppose $D$ is strictly positive on some pair in $K$. The two
+points are distinct. By continuity and $D(x,x)=0$ there are disjoint open
+neighborhoods $U,V$ and $\eta>0$ such that $D\ge\eta$ across them and
+$D\ge-\eta/2$ within either one. Both neighborhoods have positive mass.
+We must keep the two positive contributions from cross pairs larger than
+the possible costs inside each side. Relabel so that $p=\lambda(U)\le\lambda(V)$
+and take $A=U$.
+
+If $V$ contains a point of mass at least $p$, take it alone as $B$.
+Otherwise every point of $V$ has an open neighborhood in $V$ of mass less
+than $p$, by continuity from above on shrinking balls. By inner regularity
+choose a compact subset of $V$ of mass greater than $p/2$. Take a finite
+subcover of these small neighborhoods and form their union up to the first
+index at which its mass exceeds $p/2$. This Borel set $B$ has mass
+$q\in(p/2,2p]$. The two cases cover atomless, mixed and purely atomic laws.
+
+Merge $A\cup B$ into one new symbol and keep $W$ with a distinct tag outside.
+Denote this measurable code by $Z_{A,B}$. Its conditional variance is zero
+outside the merged cell. Inside, the conditional law is the restriction of
+$\lambda$ divided by $p+q$. Writing
+$D_{AB}=\int_{A\times B}D\,d(\lambda\otimes\lambda)$, the excess difference is
+\[
+ \frac{D_{AA}+D_{BB}+2D_{AB}}{2(p+q)}.
+\]
+In the singleton case $D_{BB}=0$, and the numerator is at least
+$\eta(2pq-p^2/2)>0$ since $q\ge p$. In the other case it is at least
+$\eta[2pq-(p^2+q^2)/2]>0$, because $p/q+q/p\le 5/2$ on the indicated range.
+This code violates the comparison.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:A2.1:2}
+
+
+\stepid{b}
+The least nonnegative constant in the extended sense is
+\[
+ \sup_{(u,v),(u',v')\in K}\frac{\|v-v'\|^2}{\|u-u'\|^2}.
+\]
+Here $0/0=0$ and a positive number divided by zero is $+\infty$.
+The supremum is finite if and only if a finite admissible constant exists.
+It can be infinite even when $B(0)=0$.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:A2.1:2}
+A positive denominator permits multiplication back into (a). A zero
+denominator imposes no constraint when both differences vanish, so set
+$0/0=0$. A nonzero numerator over zero excludes every finite constant,
+so its ratio is $+\infty$. The supremum, if finite, is an admissible upper
+bound even if no pair attains it. For $X$ uniform on $[0,1]$, $F=X$ and
+$Y=\sqrt X$, the task is a Borel function of $F$ and the limit in \hyperref[full:A1.1]{A1.1} is
+zero. The support contains $(0,0)$ and $(t,\sqrt t)$ for each $0<t\le1$,
+producing ratio $1/t$. The transfer constant is infinite.
+\end{proof}
+
+A rare region can determine a support comparison. A finite sample that
+misses it cannot certify the all-code statement.
+\returnlink{A2.1}{\hyperref[cor:bundle]{Main text, p.~\pageref*{cor:bundle}}}
+
+\entry{A2.2}{Restricted encoders and detection of support violations}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A2.2}
+\stepid{a}
+Keep the population model of \hyperref[full:A2.1]{A2.1} and a nonempty code family $\mathcal C$.
+Here $Z_{A,B}$ replaces $W$ in $A\cup B$ by a new symbol and preserves
+$W$ elsewhere. For every two disjoint Borel sets $A,B$ of positive $\lambda$-mass suppose
+there exists a single sequence $Z_n\in\mathcal C$ satisfying
+\[
+ \|P_{Z_n}w-P_{Z_{A,B}}w\|_2\longrightarrow0
+ \qquad\text{for both } w=a,b .
+\]
+For each finite $c\ge0$, domination on $\mathcal C$ then holds precisely
+when $D\le0$ on the full support product.
+For a given merge and candidate code, if the two projection errors
+are at most $\epsilon_a,\epsilon_b$, the change in
+$\Delta_Y-c\Delta_F$ has absolute value at most
+$2\|b\|_2\epsilon_b+2c\|a\|_2\epsilon_a$.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A2.2}
+The reverse triangle inequality bounds the change in
+$\|w-P_Zw\|_2$ by the change in projections. Both residual norms are at
+most $\|w\|_2$ by orthogonality. If the two projection errors are
+$\epsilon_a,\epsilon_b$, the error in the excess difference of \hyperref[full:A2.1]{A2.1} is at
+most $2\|b\|_2\epsilon_b+2c\|a\|_2\epsilon_a$. Passing to the common limit
+therefore transfers domination to every merged cell. The construction in
+\hyperref[full:A2.1]{A2.1} rules out any violating pair. The converse follows by restriction of
+the all-code comparison without an approximation assumption.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:A2.2:2}
+
+
+\stepid{b}
+For $X$ uniform on $\{-1,0,1\}$, $F=X$, $Y=X^2$ and the family of all
+scalar affine codes, $\Delta_Y\le\Delta_F/3$ throughout the family
+although the support test requires $c\ge1$.
+Even uniform convergence of codes need not imply convergence of conditional projections.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:A2.2:2}
+A nonzero slope makes the code injective and both excesses
+zero. A constant code has proxy variance $2/3$ and task variance
+$2/3-(2/3)^2=2/9$. Thus $c=1/3$ works for the whole family. The support
+points at zero and one require $c\ge1$. The hypothesis in (a) cannot simply
+be dropped.
+For the second assertion take a fair sign $X$. The codes $X/n$ tend
+uniformly to zero but $P_{X/n}X=X$ while $P_0X=0$. Their projection
+distance is one at every $n$.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{lemma}[Finite support]\label{claim:A2.2:3}
+For any law of a history supported on $N\ge1$ distinct real points,
+each merged partition in part (a) admits an exact implementation by a
+single hidden layer of at most $N$ rectifiers with biases and affine output,
+with no norm or precision restrictions. This implementation gives the
+same projections of both $a$ and $b$.
+\end{lemma}
+\begin{proof}\phantomsection\label{deriv:A2.2:3}
+For $N$ distinct real inputs $x_1<\cdots<x_N$, assign real values $y_i$
+constant on each cell of the desired merged partition and distinct between
+cells. If $N=1$ a constant suffices. Otherwise set
+$s_i=(y_{i+1}-y_i)/(x_{i+1}-x_i)$ and use the single hidden layer
+\[
+ h(x)=y_1+s_1(x-x_1)+
+       \sum_{i=2}^{N-1}(s_i-s_{i-1})(x-x_i)_+ .
+\]
+Its slope on interval $i$ telescopes to $s_i$. Starting at $h(x_1)=y_1$,
+induction proves interpolation. If direct linear output terms are unavailable,
+write $x-x_1=(x-x_1)_+-(x_1-x)_+$, giving at most $N$ rectifiers with
+biases and an affine output layer. Each code is measurably recoverable from
+the other on the finite support, so the projections agree exactly.
+\end{proof}
+
+Part (a) is a sufficient criterion. It leaves open the full classification of
+families that detect violations.
+\returnlink{A2.2}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A3.1}{Observation, information, head-class and fitting errors}
+Take a standard Borel history $X$, a Euclidean $Y\in L^2$ and a fixed
+Euclidean code $Z=f(X)\in L^2$. Put $b=P_XY$, $\widehat b=P_Zb$,
+$R_0=\|Y-b\|_2^2$ and $R(h)=\|Y-h(Z)\|_2^2$. Let $R_{\mathcal H}$ be
+the infimum over a nonempty class of measurable heads with square-integrable
+outputs, and $R_{\rm all}$ the unrestricted measurable infimum.
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A3.1}
+\stepid{a}
+For every $h\in\mathcal H$ we have the four-term decomposition
+\[
+ R(h)=R_0+\|b-\widehat b\|_2^2+
+      (R_{\mathcal H}-R_{\rm all})+(R(h)-R_{\mathcal H}).
+\]
+Each term is nonnegative and
+\[
+ R_{\mathcal H}-R_{\rm all}=\inf_{h'\in\mathcal H}\|\widehat b-h'(Z)\|_2^2,\qquad
+ (R_{\mathcal H}-R_{\rm all})+(R(h)-R_{\mathcal H})
+ =\|\widehat b-h(Z)\|_2^2.
+\]
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A3.1}
+\hyperref[full:A1.1]{A1.1} gives $\widehat b=P_ZY$ and for every admissible head
+\[
+ R(h)=R_0+\|b-\widehat b\|_2^2+\|\widehat b-h(Z)\|_2^2 .
+\]
+The sum of the first two terms equals $R_{\rm all}$, attained by
+$\widehat b$. The class is nonempty and each risk is finite, so
+$R_{\rm all}\le R_{\mathcal H}\le R(h)<\infty$. Taking the infimum
+of this identity over the class proves the first residual formula.
+Subtracting that infimum from the installed head's residual gives
+$R(h)-R_{\mathcal H}$. Adding the two differences proves the claim
+without assuming a minimizer in $\mathcal H$.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:A3.1:2}
+Let $X$ be real with symmetric law, finite fourth moment and
+nonconstant $|X|$. Put $Z=F=X$, $Y=X^2$. The task and proxy have zero
+unrestricted risk, yet for all real $u,v$,
+\[
+ R(v+u\,\cdot)=\operatorname{Var}(X^2)+(\mathbb E X^2-v)^2+u^2\mathbb E X^2 .
+\]
+The minimum affine risk is $\operatorname{Var}(X^2)>0$.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:A3.1:2}
+The identity and square functions recover $F$ and $Y$ respectively
+and are square integrable by the fourth moment hypothesis.
+Put $m=\mathbb E X^2$ and write $Y-v-uZ=(X^2-m)+(m-v)-uX$.
+Centering the first term and the identities $\mathbb E X=\mathbb E X^3=0$
+from symmetry give pairwise orthogonality. Adding squared norms yields
+the formula. Choosing $u=0,v=m$ gives the minimum, positive because
+$X^2$ is nonconstant.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A3.1:3}
+
+
+\stepid{b}
+For a separate comparison on a finite list of tasks, fix two fitting
+rules common to all columns and linear in the labels. Let their residual
+operators in common risk units be $E,R_b:\mathbb R^p\to\mathcal L$, where
+$\mathcal L$ is a real Hilbert space. Define $G=E^*E$ and $B=R_b^*R_b$.
+For $c\ge0$,
+\[
+ \bigl(\forall v,\ \|Ev\|^2\le c\|R_bv\|^2\bigr)
+ \quad\Longleftrightarrow\quad G\preceq cB .
+\]
+A finite bound exists exactly when $\ker R_b\subseteq\ker E$.
+When this holds and $B\ne0$, the smallest bound is
+$\lambda_{\max}(B_D^{-1/2}G_DB_D^{-1/2})$, where the subscript
+denotes restriction to $D=(\ker B)^\perp$.
+This constant is attained as a ratio on a direction with positive denominator.
+If inclusion fails and $B\ne0$, ratios on those directions are unbounded.
+For $B=0$ no ratio exists and domination holds precisely when $E=0$,
+with least nonnegative constant zero.
+If Gram estimates have operator errors at most $\epsilon_B,\epsilon_G$,
+the induced error in $cB-G$ is at most $c\epsilon_B+\epsilon_G$.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A3.1:3}
+If a fixed matrix \(A\) maps fitting labels to predictions
+on \(m\) evaluation examples, then
+\(E=(Y_{\rm eval}-AY_{\rm fit})/\sqrt m\) maps each vector \(v\)
+to the normalized residual for the corresponding label combination.
+With the given Gram operators, every \(v\) satisfies
+\[
+ v^\top(cB-G)v=c\|R_bv\|^2-\|Ev\|^2 .
+\]
+Thus positivity of this matrix is precisely simultaneous domination.
+Since \(v^\top Bv=\|R_bv\|^2\), its null space \(N=\ker B\)
+equals \(\ker R_b\). Domination forces \(E\) to vanish on \(N\).
+If this fails and \(B\ne0\), choose \(n\in N\) with \(En\ne0\)
+and \(w\) with \(R_bw\ne0\). At \(v=n+tw\) the denominator is
+\(t^2\|R_bw\|^2\) while the numerator tends to \(\|En\|^2>0\).
+Even ratios with positive denominators are then unbounded.
+
+Assume now \(N\subseteq\ker E\) and \(B\ne0\). Both Gram matrices
+annihilate \(N\) and, by symmetry, map into \(D=N^\perp\).
+The restriction \(B_D\) is positive definite. Every nonzero
+\(x\in D\) is \(B_D^{1/2}\Pi_Dv\) for some \(v\), and
+\[
+ \frac{\|Ev\|^2}{\|R_bv\|^2}
+ =\frac{\langle x,B_D^{-1/2}G_DB_D^{-1/2}x\rangle}{\|x\|^2}.
+\]
+In an orthonormal eigenbasis this is an average of the eigenvalues
+with weights equal to the squared coordinates divided by \(\|x\|^2\).
+A leading unit eigenvector lifted by \(B_D^{-1/2}\) attains the
+largest eigenvalue, which is therefore the least admissible constant.
+If \(B=0\), no ratio is defined, and domination is possible precisely
+for \(E=0\), with least nonnegative constant zero.
+
+Finally the error in the test matrix is the difference of the Gram errors,
+the first scaled by $c$. Its bound follows from the operator triangle inequality.
+\end{proof}
+
+Reselecting the fitting rule for each combination may destroy linearity.
+A comparison near the singular boundary needs the estimation uncertainty
+accounted for.
+\returnlink{A3.1}{\hyperref[cor:bundle]{Main text, p.~\pageref*{cor:bundle}}}
+
+\entry{A3.2}{Sensitivity bounds from arbitrary couplings of histories}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A3.2}
+\stepid{a}
+Keep $X,Y,b,Z,R_0,R$ from \hyperref[full:A3.1]{A3.1}. Couple $X_1,X_2$ in any manner with
+both marginals equal to the history law. Put
+$d_w=\|w(X_1)-w(X_2)\|_2$ under the coupling. For any finite $\ell\ge0$
+and $\mathrm{Lip}(h)\le\ell$,
+\[
+ d_b\le 2\sqrt{R(h)-R_0}+\ell d_f .
+\]
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A3.2}
+Let $z=h\circ f$, square integrable by linear growth. On the original
+law $Y-b$ is orthogonal to $b-z(X)$, hence
+$\|b-z(X)\|_2^2=R(h)-R_0$. Choose a Borel version of $b$ on the history
+space. On the coupled law insert $z(X_1)$ and $z(X_2)$ between
+$b(X_1)$ and $b(X_2)$ in the triangle inequality. The two outside
+differences each have norm $\sqrt{R(h)-R_0}$ by equality of the marginals.
+The middle norm is at most $\ell d_f$. No independence is needed.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:A3.2:2}
+
+
+\stepid{b}
+For every finite $\ell\ge0$ and every nonempty class $\mathcal H$ of
+heads with Lipschitz constant at most $\ell$, including the full capped class,
+\[
+ \inf_{h\in\mathcal H}R(h)-R_0\ \ge\ \tfrac14(d_b-\ell d_f)_+^2 .
+\]
+For a fair sign $X$, $Y=X$, $X_2=-X_1$ and $f(x)=\epsilon x$
+with $0<\epsilon<1/(\ell+1)$, the bound is $(1-\ell\epsilon)^2>0$
+although the unrestricted optimum is zero.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:A3.2:2}
+Subtract $\ell d_f$ in (a). The remaining right side is nonnegative,
+so take the positive part on the left and square both sides. Division by
+four and the infimum over the class give the asserted inequality. The full
+class contains constants. For the sign coupling, $R_0=0$, $d_b=2$ and
+$d_f=2\epsilon$, yielding the stated value. The measurable head
+$z\mapsto z/\epsilon$ recovers $Y$ exactly.
+\end{proof}
+
+Empirical use requires a valid lower bound on $d_b$, an upper bound
+on $d_f$ and a justified uniform sensitivity cap.
+\returnlink{A3.2}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A3.3}{Projection onto invariant functions and a sharper sensitivity bound}
+Let a compact group $G$ act jointly measurably on the history space,
+preserving its law $\nu$ for each fixed element. Draw $g$ independently
+with normalized Haar measure $m$. For finite-dimensional $w\in L^2(\nu)$
+write
+\[
+ U_gw(x)=w(gx),\quad \Pi w(x)=\int_G w(gx)\,dm(g),\qquad
+ \delta_w^2=\tfrac12\mathbb E\|w(gX)-w(X)\|^2.
+\]
+
+\par\needspace{5\baselineskip}\begin{lemma}\label{claim:A3.3}
+\stepid{a}
+The operator $\Pi$ is the orthogonal projection onto the closed space
+of functions satisfying $U_gw=w$ in $L^2$ for each fixed $g$, and
+$\delta_w=\|(I-\Pi)w\|_2$.
+\end{lemma}
+\begin{proof}\phantomsection\label{deriv:A3.3}
+For a finite group each $U_g$ is an isometry with inverse $U_{g^{-1}}$.
+Inversion permutes the terms of the uniform average, so the average is
+self-adjoint. Right multiplication also permutes them, so the image is
+invariant. The average fixes invariant functions, proving idempotence.
+
+For the compact case start with a measurable representative. Joint
+measurability and preservation of the law give
+\[
+ \int_G\int\|w(gx)\|^2\,d\nu(x)\,dm(g)=\|w\|_2^2.
+\]
+The vector integral defining $\Pi w$ exists almost everywhere by Fubini
+and Cauchy--Schwarz. Set it to zero on the exceptional set. The same
+display applied to differences proves independence of representatives,
+and Jensen yields $\|\Pi w\|_2\le\|w\|_2$. A right translate of normalized
+Haar measure is again a left-invariant probability and hence is the same
+measure by uniqueness. Inversion consequently preserves it too.
+For fixed $h$ the substitution $g\mapsto gh$ shows $U_h\Pi w=\Pi w$ in
+$L^2$. Conversely if each $U_hw=w$ in $L^2$, integrate
+$\|w(hx)-w(x)\|^2$ over the product to obtain zero. Fubini then gives
+$\Pi w=w$ without an uncountable intersection of full-measure sets.
+
+The invariant space is the intersection of the closed kernels of $U_g-I$.
+The integral of $\langle v,U_gw\rangle$ is absolutely convergent by
+Cauchy--Schwarz. Changing variables $x\mapsto gx$ and then inverting $g$
+gives $\langle v,\Pi w\rangle=\langle\Pi v,w\rangle$. The self-adjoint
+idempotent just constructed is therefore the orthogonal projection.
+In both the finite and compact cases expanding the squared difference gives
+\[
+ \delta_w^2=\|w\|_2^2-\langle w,\Pi w\rangle
+           =\|w\|_2^2-\|\Pi w\|_2^2=\|(I-\Pi)w\|_2^2 .
+\]
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A3.3:2}
+
+
+\stepid{b}
+With the risk notation of \hyperref[full:A3.1]{A3.1} and $Q=I-\Pi$, for every finite $\ell\ge0$
+\[
+ \inf_{\mathrm{Lip}(h)\le\ell}R(h)-R_0\ \ge\
+                  (\delta_b-\ell\delta_f)_+^2 .
+\]
+If $\delta_f=0$, then for every measurable head with $h(Z)\in L^2$,
+\[
+ Q(h\circ f)=0,\qquad R(h)-R_0\ge\delta_b^2 .
+\]
+The first lower bound is twice that of \hyperref[full:A3.2]{A3.2} for the coupling $(X,gX)$.
+It is sharp for a fair sign, $Y=X$, $f=0$ and the two-element sign-flip group.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A3.3:2}
+For $z=h\circ f$ the pointwise Lipschitz bound gives
+$\delta_z\le\ell\delta_f$. Thus
+$\delta_b\le\|Q(b-z)\|_2+\delta_z\le\sqrt{R(h)-R_0}+\ell\delta_f$.
+Rearrange as in \hyperref[full:A3.2]{A3.2}. When $\delta_f=0$ the code satisfies
+$f(gX)=f(X)$ almost surely for every fixed $g$. Every measurable $h$
+preserves this equality. If $h(Z)\in L^2$, then $Qz=0$ and
+$R(h)-R_0\ge\delta_b^2$, without a sensitivity bound.
+
+For the coupling $(X,gX)$ of \hyperref[full:A3.2]{A3.2} the two distances are
+$\sqrt2\delta_b$ and $\sqrt2\delta_f$, giving only half the new bound.
+For a fair sign with the two-element sign-flip group, $b=X$ and $f=0$,
+the group average of $b$ is zero, so $\delta_b=1$, $\delta_f=0$.
+The zero readout attains excess one.
+\end{proof}
+
+A transformation without a verified law-preserving action need not yield this projection.
+\returnlink{A3.3}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A3.4}{Calibrated sensitivity requirements for an entire readout class}
+Condition on the fitting data and fix the code and a deployment-time
+function $t(X)\in L^2$ with the label dimension. Use the group assumptions
+of \hyperref[full:A3.3]{A3.3} and put $q=(I-\Pi)t$, $0<\|q\|_2<\infty$.
+Given finite estimates $L,H,D$ from calibration data independent of
+the fitting data, let $\mathcal E$ denote the event
+\[
+ 0\le L\le|\mathbb E\langle Y,q\rangle|,\qquad
+ 0<\|q\|_2\le H,\qquad \delta_f\le D .
+\]
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A3.4}
+\stepid{a}
+The observable moment lower-bounds $\delta_b$ through
+\[
+ \delta_b\ \ge\ \frac{|\mathbb E\langle Y,q\rangle|}{\|q\|_2}.
+\]
+On $\mathcal E$ the following implications hold simultaneously for
+every finite $r\ge0$. If $\delta_f>0$, every Lipschitz head with
+$R(h)-R_0\le r$ necessarily has
+\[
+ \mathrm{Lip}(h)\ \ge\ \frac{(L/H-\sqrt r)_+}{D}.
+\]
+On that event, if $\delta_f=0$ and $L/H>\sqrt r$,
+every measurable head with square-integrable output fails the requirement
+$R(h)-R_0\le r$.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A3.4}
+Since $q$ is history measurable and $Q=I-\Pi$ is a self-adjoint projection
+fixing $q$,
+\[
+ |\mathbb E\langle Y,q\rangle|
+ =|\langle b,q\rangle_{L^2}|
+ =|\langle Qb,q\rangle_{L^2}|
+ \le \delta_b\|q\|_2 .
+\]
+On the stated event $L/H\le\delta_b$. By \hyperref[full:A3.3]{A3.3},
+$L/H\le\sqrt r+\mathrm{Lip}(h)\delta_f\le\sqrt r+\mathrm{Lip}(h)D$.
+When $\delta_f>0$ the denominator is strictly positive. When $\delta_f=0$
+and $L/H>\sqrt r$, the invariant case of \hyperref[full:A3.3]{A3.3} excludes every measurable
+head with square-integrable output.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A3.4:2}
+
+
+\stepid{b}
+Fix $0<\alpha<1$. Let each of $n\ge1$
+independent, identically distributed sources supply three unbiased statistics
+for the expectations
+\[
+ \mu_1=\mathbb E\langle Y,q\rangle,\qquad
+ \mu_2=\|q\|_2^2,\qquad \mu_3=\delta_f^2.
+\]
+For known range widths $w_i$ and sample means $m_i$ put
+\[
+ t_i=w_i\sqrt{\frac{\log(6/\alpha)}{2n}},\quad
+ L=(|m_1|-t_1)_+,\quad H=\sqrt{(m_2+t_2)_+},\quad
+ D=\sqrt{(m_3+t_3)_+}.
+\]
+These choices give $\mathbb P(\mathcal E)\ge1-\alpha$, even for
+dependent statistics within each source.
+In particular let $g_1,g_2$ be independent Haar elements independent of
+each labeled source, $T_i=t(X)-t(g_iX)$, using fresh draws on each source.
+The triple
+\[
+ \langle Y,T_1\rangle,\qquad \langle T_1,T_2\rangle,\qquad
+ \tfrac12\|f(g_1X)-f(X)\|^2
+\]
+is unbiased. If $\|Y\|\le M_Y,\ \|t(X)\|\le M_t,\ \|f(X)\|\le M_f$
+almost surely, its range widths can be taken as $4M_YM_t,8M_t^2,2M_f^2$.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A3.4:2}
+For $w_i>0$, the two-sided Hoeffding inequality~\cite{hoeffding} gives
+\[
+ \mathbb P(|m_i-\mu_i|>t_i)\le 2\exp(-2nt_i^2/w_i^2)=\alpha/3 .
+\]
+A zero width is deterministic. A union bound gives simultaneous coverage,
+even for dependent statistics within each source. The reverse triangle
+inequality gives the first bound, and nonnegativity of $\mu_2,\mu_3$ allows
+the positive parts and square roots. The joint event simultaneously supports the bound for every readout.
+
+If $\Pi t$ is available, use $\langle Y,q\rangle$, $\|q\|^2$ and
+$\|f(gX)-f(X)\|^2/2$. For the two-draw construction $\mathbb E[T_i\mid X,Y]=q$.
+Conditional independence then yields
+$\mathbb E[\langle T_1,T_2\rangle\mid X,Y]=\|q\|^2$,
+while $\mathbb E[\langle Y,T_1\rangle\mid X,Y]=\langle Y,q\rangle$.
+Finally $\mathbb E[\|f(g_1X)-f(X)\|^2/2]=\mu_3$ by definition of $\delta_f$.
+Law preservation implies $\|T_i\|\le2M_t$ almost surely. The absolute
+values of the first two statistics are therefore at most $2M_YM_t$ and
+$4M_t^2$. The third lies between zero and $2M_f^2$, giving all widths.
+Square integrability alone gives no such ranges.
+\end{proof}
+
+\paragraph{When to abstain.}
+The cap must be strictly below the necessary sensitivity to exclude the
+whole class. A bound for one head applies to that head alone. For a total
+risk threshold $c$ and a valid noise lower bound $L_0\le R_0$, use
+$r=c-L_0$, with $r<0$ already impossible. Use the invariant branch if
+invariance is established or $D=0$ on the joint event. With $H=0$,
+an inconclusive interval or uncontrolled group-integration bias, this test
+does not certify exclusion.
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:A3.4:3}
+The law of $(X,f(X),t(X),g)$ alone does not identify
+$\mathbb E\langle Y,q\rangle$. With the same law this moment can be
+zero or $\|q\|_2^2>0$.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:A3.4:3}
+Use the same history, code, witness and group draws in both cases.
+Set $Y=0$ in the first population and $Y=q(X)$ in the second. Both
+labels are square integrable and the inner products are respectively
+zero and $\|q(X)\|^2$. Their expectations differ while the listed
+observations agree.
+\end{proof}
+\returnlink{A3.4}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A3.5}{Task mixtures and detection by a restricted family of projections}
+Fix a real Hilbert space $\mathcal L$. Let $M:\mathbb R^p\to\mathcal L$
+consist of finitely many task mean columns. Let $f_j$ be finitely many proxy
+mean columns with prices $b_j\ge0$. For $\varepsilon\ge0$ put
+\[
+ H=MM^*-\sum_j b_j f_j f_j^*,\qquad
+ f_j f_j^*v=f_j\langle f_j,v\rangle .
+\]
+An omission operator $S$ is an orthogonal projection. If $W$ is the
+retained subspace then $S=P_{W^\perp}$.
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A3.5}
+\stepid{a}
+The tests
+\[
+ \|SMc\|^2\le\Big(\varepsilon+\sum_j b_j\|Sf_j\|^2\Big)\|c\|^2
+ \quad\text{for all } S,\ c\in\mathbb R^p
+\]
+are equivalent to $H\preceq\varepsilon I$. The least nonnegative intercept
+is $\|H_+\|_{\rm op}$.
+For $V$ the span of all task and proxy columns this value equals
+$\max(0,\lambda_{\max}(H|_V))$ if $V\ne\{0\}$ and zero otherwise.
+For a self-adjoint estimate with operator error at most $\xi$ on the
+same space, the least nonnegative upper bound changes by at most $\xi$.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A3.5}
+For a unit vector $u$ set $S_ux=u\langle u,x\rangle$. Testing $S_u$ and
+maximizing over unit $c$ yields
+\[
+ \|M^*u\|^2\le\varepsilon+\sum_j b_j|\langle f_j,u\rangle|^2.
+\]
+Indeed equality in the maximization is attained in the direction of
+$M^*u$ when it is nonzero, and a zero column list gives zero directly.
+This is precisely the operator order by homogeneity. Conversely if $SMc\ne0$
+take $u=SMc/\|SMc\|$. The identity $Su=u$ gives
+\[
+ \|SMc\|^2=|\langle M^*u,c\rangle|^2
+ \le\|c\|^2\|M^*u\|^2
+ \le\|c\|^2\Big(\varepsilon+\sum_j b_j\|Sf_j\|^2\Big),
+\]
+using $\langle f_j,u\rangle=\langle Sf_j,u\rangle$. For $SMc=0$ use
+nonnegativity. Let $V$ be the span of all the task and proxy columns.
+The range of $H$ lies in $V$ and $H$ vanishes on $V^\perp$. Expand its
+quadratic form in an orthonormal eigenbasis of $V$. For $V\ne\{0\}$ the
+least nonnegative intercept is $\max(0,\lambda_{\max}(H|_V))=\|H_+\|_{\rm op}$.
+It is zero for the empty span or a nonpositive spectrum.
+Indeed $\widehat H\preceq H+\xi I$ and $H\preceq\widehat H+\xi I$,
+so adding $\xi$ to a valid nonnegative bound for either operator
+gives such a bound for the other.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:A3.5:2}
+
+
+\stepid{b}
+Fix any family $\mathcal S$ of orthogonal projections. The following
+properties are equivalent.
+\begin{enumerate}
+\item For every finite task and proxy list, every nonnegative price vector
+and every $\varepsilon\ge0$, if the tests in part (a) hold for every
+$S\in\mathcal S$ and $c\in\mathbb R^p$, then $H\preceq\varepsilon I$.
+\item For each unit $u$ and every finite list $x_i\in\mathcal L$ there
+exists a single sequence $S_n\in\mathcal S$ with
+$S_nx_i\to S_ux_i=u\langle u,x_i\rangle$ for every $i$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:A3.5:2}
+Given such approximation, apply it to the combined list of task and proxy
+columns. Finite linear combination and continuity of norms pass the tests
+to $S_u$ for every $c$. The first argument of (a) gives the order.
+
+For necessity, fix $u$ and the list. Set $v_i=x_i-u\langle u,x_i\rangle$.
+Use one task column $u$, proxy columns $v_i$, unit prices and intercept
+$1-\eta$ with $0<\eta\le1$. The operator order fails on $u$ because
+$\langle v_i,u\rangle=0$. Detection for every list implies failure of a
+test for some $S\in\mathcal S$. Its scalar coefficient is nonzero. Cancel
+its square and use $\|(I-S)u\|^2=1-\|Su\|^2$ to obtain
+\[
+ \|(I-S)u\|^2+\sum_i\|Sv_i\|^2<\eta .
+\]
+Choose $\eta=1/(n+1)$ and use the resulting $S_n$ for every $i$. Then
+$\|S_nx_i-S_ux_i\|\le(1+|\langle u,x_i\rangle|)\sqrt\eta$.
+The construction permits an empty list. In a zero-dimensional space both
+assertions are automatic.
+\end{proof}
+
+Detection for a single fixed library does not justify the universal converse.
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:A3.5:3}
+For square-integrable task labels $Y_i$ with history means $m_i$ and
+$M c=\sum_i c_i m_i$, take a closed subspace $W$ of the history $L^2$
+space with $S=P_{W^\perp}$. For every coefficient vector $c$,
+\[
+ \inf_{z\in W}\Big\|\sum_i c_iY_i-z\Big\|_2^2
+ =\|SMc\|_2^2+
+   \sum_{i,j} c_i c_j\mathbb E\langle Y_i-m_i,Y_j-m_j\rangle .
+\]
+Individual risks alone need not determine the second term.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:A3.5:3}
+The residual $\sum_i c_i(Y_i-m_i)$ is orthogonal to all functions
+of the history in $L^2$. Expanding the square separates its second
+moment, the stated double sum. Projecting $Mc$ onto $W$ minimizes the
+remaining term. For constant history and a fair sign $A$, the task pairs
+$(A,A)$ and $(A,-A)$ have identical individual noise risks but respective
+noise risks four and zero for $c=(1,1)$.
+\end{proof}
+\returnlink{A3.5}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A4.1}{Uniform task recovery under a changing teacher}
+Let $X$ be a standard Borel history, $Y\in L^2$ a Euclidean task, and
+$b=P_XY$ with $\|b\|\le B<\infty$ almost surely. Choose a Borel version
+bounded everywhere by setting it to zero on the exceptional set. Let a
+nonempty family of teachers $F_\phi\in L^2(\mathbb P;\mathbb R^d)$, $d\ge1$, be
+defined on the same law. The penalty $\Omega$ depends only on the teacher.
+Define
+\[
+ a_\phi=P_XF_\phi,\qquad b_\phi=\|F_\phi-a_\phi\|_2^2+\Omega(\phi),
+ \qquad b_*=\inf_\phi b_\phi\in\mathbb R .
+\]
+Here $b_\phi$ is a scalar prediction baseline. An unrestricted student
+chooses a standard Borel code $Z=f(X)$ and a measurable square-integrable
+prediction $p(Z)$. For $e,r>0$ and finite $L\ge0$, put
+\[
+ \begin{aligned}
+ J&=\|F_\phi-p(Z)\|_2^2+\Omega(\phi),
+ &G(e)&=\sup_{(\phi,Z,p):\,J\le b_*+e}\Delta_Y(Z),\\
+ A(r,L)&=\sup_{\phi:\,b_\phi\le b_*+r}
+          \inf_{\mathrm{Lip}(g)\le L}\|b-g(a_\phi)\|_2 .
+ \end{aligned}
+\]
+The teacher band is nonempty for $r>0$, and the zero function gives
+$0\le A(r,L)\le B$.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:A4.1}
+\stepid{a}
+The infimum is $\inf J=b_*$ and for every such $e,L$,
+\[
+ A(e/2,Bd\sqrt{2/e})\le\sqrt{G(e)}
+                  \le A(e,L)+L\sqrt e.
+\]
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:A4.1}
+Orthogonality to all history functions gives
+$J=b_\phi+\|a_\phi-p(Z)\|_2^2$. For each teacher, choosing $Z=a_\phi$
+and the identity predictor attains its baseline. Taking the infimum proves
+the first claim. A triple in the budget band has $b_\phi\le b_*+e$ and
+$\|a_\phi-p(Z)\|_2\le\sqrt e$. For any $L$-Lipschitz $g$ the composite
+$g(p(Z))$ has square-integrable output on the same code. Hence
+\[
+ \sqrt{\Delta_Y(Z)}\le\|b-g(p(Z))\|_2
+          \le \|b-g(a_\phi)\|_2+L\sqrt e .
+\]
+Take the head infimum for that teacher and then the supremum over triples.
+
+For the lower bound fix any teacher with $b_\phi\le b_*+e/2$.
+The remaining budget $e/2$ sets the grid width $h=\sqrt{2e/d}$. At each
+phase $u\in[0,h)^d$ define the integer code and its center predictor by
+\[
+ Q_u(x)=\lfloor(x-u)/h\rfloor,\qquad
+ p_u(k)=u+h(k+\tfrac12\mathbf1).
+\]
+The floor acts coordinatewise. The code has countable range. For every
+$x$ the center lies at distance at most $h\sqrt d/2$, hence its output
+on $a_\phi$ is square integrable and the prediction cost above the
+baseline is at most $h^2d/4=e/2$. Every deterministic phase gives an
+admissible triple in the band.
+
+To average the best task readouts without a measurable selection
+assumption, let
+\[
+ \begin{aligned}
+ m_k(u)&=\mathbb P(Q_u(a_\phi)=k),&
+ n_k(u)&=\mathbb E[b\,\mathbf1_{\{Q_u(a_\phi)=k\}}],\\
+ g_u(x)&=\sum_{k\in\mathbb Z^d}\mathbf1_{\{Q_u(x)=k\}}\frac{n_k(u)}{m_k(u)} .
+ \end{aligned}
+\]
+Use zero on cells of zero mass. The floor is Borel in phase and position.
+Parameter integration of the indicators and of the positive and negative
+parts of each coordinate gives measurable $m_k,n_k$. Only one summand is
+active at any $(u,x)$, so $g_u(x)$ is jointly measurable and bounded by
+$B$. For fixed phase, integration on each cell gives
+$g_u(a_\phi)=P_{Q_u(a_\phi)}b$ almost surely. Thus
+$\|b-g_u(a_\phi)\|_2^2=\Delta_Y(Q_u(a_\phi))$. This identity of risks
+allows the exceptional set to vary with the phase.
+
+Let $u$ now be uniform and $g(x)=\mathbb E_u g_u(x)$. A coordinate with
+separation $s<h$ is split precisely when a grid boundary falls between
+its two values, a set of phases of length $s$ modulo $h$ up to endpoints.
+For $s\ge h$ the probability is bounded by one. Equivalently the difference
+indicator is at most the absolute difference of cell numbers, whose
+expectation is $s/h$ by monotonicity and the integral of the floor over
+one period. Summing the coordinate bounds gives
+\[
+ \begin{aligned}
+ \|g(x)-g(y)\|
+ &\le 2B\,\mathbb P_u(Q_u(x)\ne Q_u(y))\\
+ &\le (2B/h)\sum_i|x_i-y_i|
+ \le Bd\sqrt{2/e}\,\|x-y\|.
+ \end{aligned}
+\]
+By Jensen and Fubini,
+$\|b-g(a_\phi)\|_2^2\le\mathbb E_u\Delta_Y(Q_u(a_\phi))\le G(e)$.
+We have exhibited a readout for each teacher with one common Lipschitz
+constant. Taking the supremum over the smaller teacher band proves the
+lower bound. Averaging over phases constructs a deterministic function
+$g$, while the student at each phase still uses a single grid code.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:A4.1:2}
+
+
+\stepid{b}
+The endpoint is
+\[
+ \lim_{e\downarrow0}\sqrt{G(e)}
+   =a_*:=\inf_{\substack{r>0\\0\le L<\infty}} A(r,L).
+\]
+In particular $G(e)\to0$ as $e\downarrow0$ if and only if for
+every $\eta>0$ there exist $r>0$ and a finite $L\ge0$ such that
+for every $\phi$ with $b_\phi\le b_*+r$ there is a map $g_\phi$
+with $\mathrm{Lip}(g_\phi)\le L$ and $\|b-g_\phi(a_\phi)\|_2<\eta$.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:A4.1:2}
+For fixed $r,L$ and $0<e\le r$ the lower bound in (a) is at least
+$a_*$, and the upper bound is at most $A(r,L)+L\sqrt e$. Let $e$ tend
+to zero first and then take the infimum over $r,L$. If $a_*=0$, for any
+$\eta>0$ choose $r,L$ first with $A(r,L)<\eta/2$. For each teacher in
+that band choose a readout with Lipschitz constant at most $L$ and error
+less than $\eta$. Conversely this uniform choice for every $\eta$ forces
+$a_*=0$. No teacher or readout infimum needs to be attained. For $B=0$
+the zero readout suffices. The common output dimension enters through
+the grid diameter and the conversion of coordinatewise bounds to Euclidean
+length. Testing finitely many teachers cannot by itself establish coverage
+of a continuous family.
+\end{proof}
+\returnlink{A4.1}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{A4.2}{Restrictions tying the teacher, encoder and readouts}
+Retain the notation of \hyperref[full:A4.1]{A4.1} and fix a nonempty family $\mathcal B$ of
+feasible triples $(\phi,Z,p)$. The baseline displacement
+$\gamma=\inf_{\mathcal B}J-b_*$ is finite and nonnegative by the
+orthogonality identity. For each triple the allowed task heads form a
+nonempty class $\mathcal H_{\phi,Z,p}$ with square-integrable outputs.
+Define the extended nonnegative value
+\[
+ G_{\mathcal H}(e)=
+ \sup_{\substack{(\phi,Z,p)\in\mathcal B\\ J\le b_*+\gamma+e}}
+ \inf_{h\in\mathcal H_{\phi,Z,p}}\|b-h(Z)\|_2^2 .
+\]
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A4.2}
+\stepid{a}
+Fix a finite $L\ge0$. Suppose for every feasible triple and every
+$L$-Lipschitz $g$, the composite $g\circ p$ belongs to the closure of
+its task heads in $L^2(\mathcal L(Z))$. Then for $e>0$,
+\[
+ \sqrt{G_{\mathcal H}(e)}
+ \le A(\gamma+e,L)+L\sqrt{\gamma+e}.
+\]
+When $\gamma=0$ and the closure hypothesis holds at every finite $L$,
+$\inf_{r>0,\,0\le L<\infty}A(r,L)=0$ implies
+$\lim_{e\downarrow0}G_{\mathcal H}(e)=0$.
+More generally, if at the specified $L$ each composite is within
+distance $\xi\ge0$ of the allowed head class, then for
+$\gamma\le\bar\gamma<\infty$,
+\[
+ \sqrt{G_{\mathcal H}(e)}
+ \le A(\bar\gamma+e,L)+L\sqrt{\bar\gamma+e}+\xi.
+\]
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A4.2}
+For a triple in the band,
+$b_\phi\le b_*+\gamma+e$ and $\|a_\phi-p(Z)\|_2\le\sqrt{\gamma+e}$.
+Pullback by $Z$ is an isometry, so a sequence of allowed head outputs
+approaches $g(p(Z))$ in the source norm. The reverse triangle inequality
+passes their residual norms to the limit. Therefore
+\[
+ \inf_{h\in\mathcal H_{\phi,Z,p}}\|b-h(Z)\|_2
+ \le \|b-g(a_\phi)\|_2+L\sqrt{\gamma+e}.
+\]
+Infimizing over $g$ and taking the supremum over triples proves the bound,
+since squaring is continuous and increasing on the nonnegative reals. The
+zero composite also belongs to the closure, giving finiteness. If
+$\gamma=0$ and the hypothesis holds for every finite $L$, the order of
+limits in \hyperref[full:A4.1]{A4.1}(b) shows that $\inf_{r,L} A(r,L)=0$ suffices for vanishing
+worst-case loss.
+In the approximate case, for every $\eta>0$ choose a head at distance
+at most $\xi+\eta$ from the composite. The same triangle inequality
+adds $\xi+\eta$ to the bound. Take the head infimum before letting
+$\eta$ decrease to zero. Monotonicity of $A$ in the teacher tolerance
+and of the square root permits the replacement of $\gamma$ by $\bar\gamma$.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:A4.2:2}
+
+
+\stepid{b}
+Fix $e>0$. Suppose that for each teacher with $b_\phi\le b_*+e/2$ and every phase of
+the width-$\sqrt{2e/d}$ grid from \hyperref[full:A4.1]{A4.1}, the triple with that grid code
+and center predictor belongs to $\mathcal B$. Then
+\[
+ A(e/2,Bd\sqrt{2/e})\le\sqrt{G_{\mathcal H}(e)}.
+\]
+The right-hand side may be infinite even if all grids are feasible
+and every allowed task head has square-integrable output.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:A4.2:2}
+Those triples satisfy $J\le b_*+e\le b_*+\gamma+e$. On each one
+the optimal measurable task risk above the full-history noise is no larger
+than its allowed-head infimum. Thus the same phasewise errors entering
+Jensen's inequality in \hyperref[full:A4.1]{A4.1} are bounded by $G_{\mathcal H}(e)$. Average,
+then take the teacher supremum. Feasibility of the cell-mean task readout
+in the restricted class is unnecessary. The right side can be infinite.
+For example, let $X=Y=F=0$, $d=1$, zero penalty and all students feasible.
+For the distinct constant codes $Z=n$ with predictor zero allow only the
+constant task output $n$ and allow zero elsewhere. Every grid is feasible,
+yet the band contains losses $n^2$ for arbitrarily large integers $n$.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}[Three distinct effects of tying]\label{claim:A4.2:3}
+For single-teacher families with zero penalty each of the following
+is possible, with the displayed statements valid for all $r,e>0$.
+\begin{enumerate}
+\item $A(r,1)=0$ and all task heads are allowed, yet
+$\gamma=1$ and $G_{\mathcal H}(e)=1$.
+\item With free task heads, $\gamma=G_{\mathcal H}(e)=0$ while
+$A(r,L)=1$ for every finite $L\ge0$.
+\item $\gamma=0$ and $A(r,1)=0$ while $G_{\mathcal H}(e)=1$
+under a restriction on the task heads.
+\end{enumerate}
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:A4.2:3}
+Take a single teacher, zero penalty and $Y=X$ a fair sign in each example.
+\begin{enumerate}
+\item With $F=X$, allow only a constant code and zero predictor, and free
+task heads. The baseline is zero, $J=1$, $\gamma=1$, and the identity
+function gives $A(r,1)=0$. Every task prediction is constant and its least
+error is one. The shifted baseline matters.
+\item With $F=0$, allow only $Z=X$ and $p=0$, with free task heads.
+Here $b_*=J=0$ and the identity task head has zero error. The teacher mean is constant so $A(r,L)=1$ for
+every $r,L$. Excluding the grid codes defeats necessity.
+\item With $F=X$, $Z=X$ and $p(z)=z$, allow only constant task heads.
+Here $\gamma=0$, $A(r,1)=0$ by identity recovery, but the error is one. The identity composite has
+distance one from the constant class, violating the closure condition.
+\end{enumerate}
+\end{proof}
+
+A general classification of tied families remains open. A finite
+collection of trained models cannot establish either structural assumption
+for an entire architecture.
+\returnlink{A4.2}{\hyperref[sec:target]{Main text, p.~\pageref*{sec:target}}}
+
+\entry{Ia.5}{Conditional expectations on higher Gaussian degrees}
+Let $d\ge1$ be an integer, $n=2d$, and let $(X,Y)$ be jointly Gaussian
+with common law $\nu=N(0,I_n)$ on each margin and
+\[
+ T=\mathbb E[XY^\top]=
+ \begin{pmatrix}a&b\\-c&0\end{pmatrix}\otimes I_d,
+ \qquad a>0,\quad b>c>0,\qquad s=\|T\|_{\rm op}<1 .
+\]
+In the real space $L^2(\nu)$ define
+$\mathcal H_{\ge2}=\{f:\mathbb E_\nu f=0,\ \mathbb E_\nu[xf(x)]=0\}$.
+Let $Kg(X)=\mathbb E[g(Y)\mid X]$.
+Fix any orthogonal singular value decomposition $T=L\operatorname{diag}(\sigma_i)R^\top$.
+Define the normalized probabilists' Hermite tensors by
+\[
+ \mathrm{He}_0=1,\qquad \mathrm{He}_1=x,\qquad
+ \mathrm{He}_{k+2}=x\mathrm{He}_{k+1}-(k+1)\mathrm{He}_k,\qquad
+ H_\alpha(x)=\prod_i\frac{\mathrm{He}_{\alpha_i}(x_i)}{\sqrt{\alpha_i!}} .
+\]
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:Ia.5}\label{pf:gaussian}
+\stepid{a}
+Both $K$ and the reverse conditional expectation $K^*$ preserve
+$\mathcal H_{\ge2}$ and have norm at most $s^2$ on it. Consequently for
+arbitrary finite orthonormal families in this subspace, even after adding
+zero rows or columns,
+\[
+ \left\|\big(\mathbb E[u_i(X)v_j(Y)]\big)_{ij}\right\|_{\rm op}\le s^2 .
+\]
+For this matrix inequality the row family may even be orthonormal
+in the entire $L^2(\nu)$. The two restricted operator norms equal
+$s^2$ for $s=\|T\|_{\rm op}$.
+
+\stepid{b}
+For each such decomposition and every multi-index pair $\alpha,\beta\in\mathbb N^n$,
+\[
+ \mathbb E[H_\alpha(L^\top X)H_\beta(R^\top Y)]
+ =\mathbf1_{\{\alpha=\beta\}}\prod_i\sigma_i^{\alpha_i},
+ \qquad 0^0=1 .
+\]
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:Ia.5}
+We use the standard Gaussian Hilbert space framework
+of~\cite{janson}. The power of the maximal correlation is a classical
+feature of Gebelein's inequality~\cite[Theorem~6]{gebelein}.
+We give the construction because the two bases, the reverse operator
+and the rectangular compression are all used below.
+
+Write \(Y=X'\), \(n=2d\), and let \(\nu=N(0,I_n)\) be the common
+marginal. Work in real \(L^2(\nu)\), identifying functions that
+agree almost everywhere. Define
+\[
+ \mathcal H_{\ge2}=\{f:\mathbb E_\nu f=0,\ 
+                \mathbb E_\nu[x_i f(x)]=0\ (1\le i\le n)\}.
+\]
+Each constraint is a continuous linear functional by
+Cauchy--Schwarz, so the space is closed. Write \(K g(X)=
+\mathbb E[g(Y)\mid X]\). With the block matrix of Section~\ref{sec:changing}
+and \(s=\|T\|_{\rm op}<1\), we will prove
+\begin{equation}\label{eq:two-way}
+ K\mathcal H_{\ge2},\ K^*\mathcal H_{\ge2}\ \subseteq\mathcal H_{\ge2},
+ \qquad
+ \|K|_{\mathcal H_{\ge2}}\|_{\rm op}
+ =\|K^*|_{\mathcal H_{\ge2}}\|_{\rm op}=s^2 .
+\end{equation}
+The inequalities hold for any certified upper bound \(s<1\) on the
+matrix norm. Equality uses its actual value. Neither gap of
+Theorem~\ref{thm:global} is required for this calculation.
+
+An equality of functions in \(L^2\) always
+allows a change of representative on a null set.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:1}{\bfseries\color{teal}Step 1. Determining the joint law from the given moments\par}\nobreak
+The assumption of joint Gaussianity says that, for every pair of
+real vectors \(u,v\), \(Z=u^\top X+v^\top Y\) is a centered
+one-dimensional Gaussian. Its variance is initially unspecified.
+For a centered normal of variance \(q\), the second moment is \(q\)
+by \(\mathbb E Z^2=\operatorname{Var}(Z)+(\mathbb E Z)^2\), including \(q=0\). Applying this to the marginal projections gives
+\(\mathbb E(u^\top X)^2=\|u\|^2\) and
+\(\mathbb E(v^\top Y)^2=\|v\|^2\).
+Each \(X_iY_j\) is integrable by Cauchy--Schwarz. Expanding the two
+finite sums and using the supplied cross moments gives
+\[
+ \mathbb E[(u^\top X)(v^\top Y)]
+ =\sum_{i,j}u_i v_j\mathbb E[X_iY_j]=u^\top T v.
+\]
+Expanding \(Z^2\) identifies its variance as
+\begin{equation}\label{eq:projvariance}
+ q(u,v)=\|u\|^2+2u^\top T v+\|v\|^2 .
+\end{equation}
+In particular its characteristic function at one is
+\(\exp(-q(u,v)/2)\). This computation converts the distributional
+hypothesis into the specific projection law needed by the proof.
+Gaussian marginals alone would leave the law of \(Z\) undetermined.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:2}{\bfseries\color{teal}Step 2. Constructing the two frames and rotating the law\par}\nobreak
+If \(T(x_1,x_2)^\top=0\), its second block gives \(-cx_1=0\).
+The first then gives \(bx_2=0\). Since \(b>c>0\), the kernel is
+trivial. Choose an orthonormal eigenbasis \(R_i\) of \(T^\top T\)
+and put \(\sigma_i=\|TR_i\|>0,\ L_i=TR_i/\sigma_i\).
+Indeed, \((TR_i)^\top TR_j=\sigma_j^2\delta_{ij}\), so the
+\(L_i\)'s are also orthonormal. The bound
+\(\|Tx\|^2\le s^2\|x\|^2\) gives \(\sigma_i\le s\).
+The resulting matrices satisfy
+\(T=L\operatorname{diag}(\sigma)R^\top\). Repeated singular
+values allow any such choice of eigenbasis.
+
+Set \(\xi=L^\top X,\ \eta=R^\top Y\).
+These maps are measurable and
+\(u^\top\xi+v^\top\eta=(Lu)^\top X+(Rv)^\top Y\).
+Replacing \(u,v\) by \(Lu,Rv\) in \eqref{eq:projvariance}
+gives the variance
+\[
+ \sum_i q_i(u_i,v_i),\qquad
+ q_i(x,y)=x^2+2\sigma_i xy+y^2.
+\]
+Setting \(u\) or \(v\) to zero verifies the standard marginal
+laws. The distribution calculation applies to any given orthogonal
+factorization, including zero diagonal entries. Injectivity was used
+only to construct the factors without dividing by zero.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:3}{\bfseries\color{teal}Step 3. Proving independence of all coordinate pairs\par}\nobreak
+Let \(Z_i=(\xi_i,\eta_i)\). Setting all other coefficients to zero
+gives \(\varphi_{Z_i}(x,y)=\exp[-q_i(x,y)/2]\). For arbitrary test
+vectors \(t_i=(u_i,v_i)\) the joint characteristic function is
+\[
+ \mathbb E\exp\!\left(\mathrm i\sum_i t_i^\top Z_i\right)
+   =\exp\!\left(-\tfrac12\sum_i q_i(u_i,v_i)\right)
+   =\prod_i\varphi_{Z_i}(t_i).
+\]
+The last expression is the characteristic function of the product
+of the pair laws. Uniqueness gives that product as the joint law.
+This proves mutual independence of the pairs. Within a pair
+\(\xi_i,\eta_i\) can be correlated. We will factor products of
+functions of pairs, keeping both variables together.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:4}{\bfseries\color{teal}Step 4. Hermite recurrence and differentiation under the integral\par}\nobreak
+Define \(\mathrm{He}_0(x)=1,\ \mathrm{He}_1(x)=x\) and
+\[
+ \mathrm{He}_{m+2}(x)=x\,\mathrm{He}_{m+1}(x)
+                            -(m+1)\mathrm{He}_m(x).
+\]
+These polynomials are continuous by induction. Set
+\(h_m=\mathrm{He}_m/\sqrt{m!}\). We need a weighted moment
+identity with an explicit integrability argument.
+
+Suppose \(U\) is measurable, \(W e^{tU}\) is absolutely integrable
+for all real \(t\), \(g_k'=g_{k+1}\), and
+\[
+ \mathbb E[W e^{tU}]=g_0(t)e^{t^2/2}.
+\]
+For \(|z-t|<1\), the positive and negative half-lines and
+\(|x|\le e^{|x|}\) give
+\[
+ |UW e^{zU}|\le |W e^{(t+2)U}|+|W e^{(t-2)U}|.
+\]
+The right side is integrable. The mean value theorem gives the
+same bound for the absolute difference quotients near \(t\).
+Dominated convergence thus permits differentiation and supplies
+integrability of the differentiated expression. We claim
+\begin{equation}\label{eq:weightedHermite}
+ \mathbb E[W\,\mathrm{He}_m(U)]=g_m(0)
+\end{equation}
+with absolute integrability for every \(m\).
+The case \(m=0\) is evaluation at zero. For the induction step,
+replace \(W\) by \(UW\). Its transform is
+\((g_1(t)+t g_0(t))e^{t^2/2}\). The derivatives of the bracket are
+\[
+ G_k(t)=g_{k+1}(t)+t g_k(t)+k g_{k-1}(t),
+\]
+where the last term vanishes for \(k=0\). Direct differentiation
+gives \(G_k'=G_{k+1}\). For \(m=1\) this gives
+\(\mathbb E[UW]=G_0(0)=g_1(0)\).
+For \(m\ge1\), apply the induction hypothesis with weight \(UW\)
+at degree \(m\) and with \(W\) at degree \(m-1\). The recurrence
+yields
+\[
+ \mathbb E[W\,\mathrm{He}_{m+1}(U)]
+   =G_m(0)-m g_{m-1}(0)=g_{m+1}(0).
+\]
+Both terms on the right of the recurrence are integrable by
+induction. The product-rule term \(m g_{m-1}(0)\) is essential.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:5}{\bfseries\color{teal}Step 5. From one pair to two orthonormal tensor systems\par}\nobreak
+For a standard Gaussian pair \(U,V\) of correlation \(\rho\),
+\[
+ \mathbb E e^{tU+uV}=\exp((t^2+2\rho tu+u^2)/2).
+\]
+Apply \eqref{eq:weightedHermite} with \(W=e^{uV}\).
+The required transform is finite at every \(t\) and its factor
+\(g_0(t)=e^{\rho tu+u^2/2}\) has \(m\)-th derivative
+\((\rho u)^m g_0(t)\). Therefore
+\(\mathbb E[\mathrm{He}_m(U)e^{uV}]=(\rho u)^m e^{u^2/2}\),
+with absolute integrability for every \(u\).
+This is exactly the hypothesis for another application, now to
+\(V\) with weight \(\mathrm{He}_m(U)\). We get
+\[
+ \mathbb E[\mathrm{He}_m(U)\mathrm{He}_k(V)]
+  =\left.\frac{d^k}{du^k}(\rho u)^m\right|_{u=0}
+  =\mathbf 1_{\{m=k\}}m!\rho^m.
+\]
+For \(k>m\) the derivative vanishes identically. For \(k<m\) a
+positive power of \(u\) remains. At \(k=m\) the descending product
+is \(m!\), including \(0!=1\). Dividing by the two normalization
+factors gives \(\mathbf1_{\{m=k\}}\rho^m\).
+
+For \(\alpha\in\mathbb N^n\) set
+\(H_\alpha(z)=\prod_i h_{\alpha_i}(z_i)\) and
+\(e_\alpha^L(x)=H_\alpha(L^\top x)\), with \(e_\beta^R\)
+defined likewise. Independence from Step 3 first factors the
+absolute moments and then the signed moments of these finite
+products. If one index differs the corresponding factor is zero.
+Consequently
+\begin{equation}\label{eq:hermite-cross}
+ \mathbb E[e_\alpha^L(X)e_\beta^R(Y)]
+  =\mathbf1_{\{\alpha=\beta\}}\,\lambda_\alpha,\qquad
+ \lambda_\alpha=\prod_i\sigma_i^{\alpha_i}.
+\end{equation}
+A zero exponent contributes one. To see orthonormality for any
+orthogonal matrix \(P\), take the same standard input at both ends,
+so \(T=I=PIP^\top\). The pair is jointly Gaussian even though
+its joint law is singular. The preceding argument never required a
+joint density. Taking both diagonalization matrices equal to \(P\)
+in \eqref{eq:hermite-cross} gives the identity Gram matrix and
+square integrability of every tensor.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:6}{\bfseries\color{teal}Step 6. Completeness by annihilating all linear moments\par}\nobreak
+Fix \(P\), write \(z=P^\top x\) and
+\(p_\alpha(z)=\prod_i\mathrm{He}_{\alpha_i}(z_i)\).
+Suppose \(f\in L^2(\nu)\) is orthogonal to every \(e_\alpha^P\).
+Since \(p_\alpha\) is a finite nonzero scalar multiple of the
+normalized tensor, \(f p_\alpha\) is integrable with integral zero.
+Call this property cancellation. For an arbitrary cancelling weight
+\(w\), the recurrence gives
+\[
+ z_i w p_\alpha=w p_{\alpha+\mathbf e_i}
+                  +\alpha_i w p_{\alpha-\mathbf e_i}.
+\]
+The second term is omitted for \(\alpha_i=0\).
+Both terms are integrable and have zero integral. Thus \(z_iw\)
+cancels. Since \(x=Pz\), every linear functional \(u(x)\) is a
+finite linear combination of the \(z_i\). Induction shows that
+\(f(x)u(x)^k\) cancels for every \(k\ge0\). At multi-index zero
+this says \(\int f(x)u(x)^k\,d\nu(x)=0\).
+
+The remaining issue is passage from moments to the function. The
+Gaussian transform gives
+\[
+ \int e^{2|u(x)|}\,d\nu
+ \le\int (e^{2u(x)}+e^{-2u(x)})\,d\nu<\infty.
+\]
+Cauchy--Schwarz makes \(|f|e^{|u|}\) integrable. It is the sum
+of the absolute values of the terms in the exponential series
+multiplied by \(f\). Termwise integration is therefore justified. We obtain
+\[
+ \int f(x)e^{\mathrm i u(x)}\,d\nu
+   =\sum_{k\ge0}\frac{\mathrm i^k}{k!}
+                   \int f(x)u(x)^k\,d\nu=0.
+\]
+The positive and negative parts \(f_+\nu,f_-\nu\) are finite
+positive measures. They have identical characteristic functions,
+including identical total mass at \(u=0\). Uniqueness of Fourier
+transforms of finite measures gives equality of the measures.
+Uniqueness of densities gives \(f_+=f_-\) almost everywhere.
+The orthogonal complement of the span is thus zero. Together with
+Step 5 this constructs a Hilbert basis for each of \(P=L,R\).
+The basis elements are \(L^2\) classes with the displayed tensor
+representatives almost everywhere.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:7}{\bfseries\color{teal}Step 7. Identifying conditional expectation and its coefficients\par}\nobreak
+Let \(U_X f=f\circ X\) and \(U_Y g=g\circ Y\) in \(L^2\) of the
+underlying probability space. The two pushforward laws are \(\nu\).
+Thus these maps send null modifications to null modifications and
+are linear isometries. Their adjoints give a bounded operator
+\(K=U_X^*U_Y\) with
+\[
+ \langle f,Kg\rangle_{L^2(\nu)}
+   =\mathbb E[f(X)g(Y)].
+\]
+Take \(f=\mathbf1_D\) for any Borel set \(D\). The identity gives
+equal integrals of \((Kg)(X)\) and \(g(Y)\) on \(X^{-1}D\).
+These sets constitute \(\sigma(X)\), the first function has a
+\(\sigma(X)\)-measurable version and both functions are integrable.
+This is the defining property of conditional expectation. Applying
+the test to the basis functions in \eqref{eq:hermite-cross} gives
+\[
+ \langle e_\alpha^L,K e_\beta^R\rangle
+ =\mathbf1_{\{\alpha=\beta\}}\lambda_\alpha,\qquad
+ K e_\beta^R=\lambda_\beta e_\beta^L .
+\]
+The second equality uses completeness on the left. In particular
+the input and output basis vectors can differ for the same index.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:8}{\bfseries\color{teal}Step 8. Identifying the high subspace and bounding each multiplier\par}\nobreak
+The multi-indices with \(|\alpha|=\sum_i\alpha_i<2\) are precisely
+zero and the unit indices. In the \(P\) basis the corresponding
+functions are \(1\) and the coordinates of \(P^\top x\).
+The vector of first coefficients of \(f\) is
+\(P^\top\int x f(x)\,d\nu(x)\). Each entry is integrable by
+Cauchy--Schwarz. Since \(P^\top\) is invertible, vanishing of all
+coefficients of degree less than two is equivalent to membership in
+\(\mathcal H_{\ge2}\), in either basis. For \(|\alpha|\ge2\),
+\[
+ 0\le\lambda_\alpha\le\prod_i s^{\alpha_i}
+          =s^{|\alpha|}\le s^2 .
+\]
+The last inequality needs \(s\le1\). This bound on a single
+coefficient still has to be converted into a bound for arbitrary
+square-integrable functions.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:9}{\bfseries\color{teal}Step 9. Passing to the infinite expansion in the Hilbert norm\par}\nobreak
+Write \(g_\beta=\langle e_\beta^R,g\rangle\).
+For finite sets \(F\subset\mathbb N^n\),
+\(g_F=\sum_{\beta\in F} g_\beta e_\beta^R\)
+converges to \(g\) in \(L^2\) directed by inclusion. Indeed
+orthogonal projection onto the finite span minimizes the residual
+norm there. Completeness gives a finite approximant to any tolerance,
+and the residual cannot increase when \(F\) grows.
+The continuous maps \(K\) and \(v\mapsto\langle e_\alpha^L,v\rangle\)
+therefore commute with this limit. Once \(\alpha\in F\),
+\(\langle e_\alpha^L,K g_F\rangle=\lambda_\alpha g_\alpha\).
+Thus
+\[
+ \langle e_\alpha^L,Kg\rangle=\lambda_\alpha g_\alpha
+ \qquad\text{for every }\alpha .
+\]
+For \(g\in\mathcal H_{\ge2}\), low coefficients remain zero.
+Parseval follows by taking norms of finite orthogonal sums and
+passing to the limit. The comparison of nonnegative sums is
+\begin{equation}\label{eq:tail}
+ \|Kg\|_2^2
+   =\sum_{|\alpha|\ge2}\lambda_\alpha^2|g_\alpha|^2
+   \le s^4\sum_{|\alpha|\ge2}|g_\alpha|^2
+   =s^4\|g\|_2^2 .
+\end{equation}
+There is no pointwise convergence requirement and no factor counting
+the number of active coefficients.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:10}{\bfseries\color{teal}Step 10. The reverse direction and an equality witness\par}\nobreak
+For all \(f,g\), the same joint integral gives
+\[
+ \langle f,Kg\rangle
+   =\langle U_X f,U_Y g\rangle
+   =\langle U_Y^*U_X f,g\rangle.
+\]
+Hence \(K^*=U_Y^*U_X\). Testing now against indicators of
+\(Y^{-1}D\) shows \((K^*f)(Y)=\mathbb E[f(X)\mid Y]\)
+almost surely. Taking inner products with \(e_\beta^R\) and using
+Step 7 gives
+\[
+ \langle e_\beta^R,K^*f\rangle
+   =\lambda_\beta\langle e_\beta^L,f\rangle .
+\]
+For \(f\in\mathcal H_{\ge2}\) this is zero at each low index.
+Summing the squares at high indices bounds \(\|K^*f\|_2^2\) by
+\(s^4\|f\|_2^2\). In particular a linear coordinate at either time
+is orthogonal to any higher-degree coordinate at the opposite time.
+
+For every singular index \(j\), take \(\alpha=2\mathbf e_j\).
+The two unit vectors \(u=e_\alpha^L,\ v=e_\alpha^R\) have no low
+coefficients and satisfy
+\[
+ \langle u,Kv\rangle=\sigma_j^2=\langle v,K^*u\rangle .
+\]
+
+For the actual matrix norm choose a maximizing \(j\). Such an
+index exists because \(n\ge1\) is finite and
+\(\|Tx\|^2=\sum_i\sigma_i^2(R_i^\top x)^2\), with the maximum
+on the unit sphere attained at the corresponding \(R_j\).
+The lower bounds from the two unit vectors equal the upper bounds,
+which proves \eqref{eq:two-way}. This last maximum argument is
+spelled out here to distinguish the per-index statement from the
+norm equality. When \(L\ne R\), the two witnesses may differ.
+They need not define a shared optimal encoder.
+
+\par\needspace{6\baselineskip}\phantomsection\label{gs:11}{\bfseries\color{teal}Step 11. A bound for an arbitrary finite matrix with omitted rows\par}\nobreak
+Let \(I,J\) be finite sets, \(P\subseteq I,\ Q'\subseteq J\).
+Take orthonormal families \((u_i)_{i\in P},(v_j)_{j\in Q'}\)
+in \(L^2(\nu)\), requiring only the second family to belong to
+\(\mathcal H_{\ge2}\). Define \(N_{ij}=\mathbb E[u_i(X)v_j(Y)]\)
+on \(P\times Q'\) and zero elsewhere. For an arbitrary vector of
+coefficients \(z\in\mathbb R^J\), put \(w=\sum_{j\in Q'}z_jv_j\).
+Linearity gives \(w\in\mathcal H_{\ge2}\) and orthonormality gives
+\(\|w\|_2^2=\sum_{j\in Q'}z_j^2\).
+For \(i\in P\), expanding the finite sum gives
+\((Nz)_i=\langle u_i,Kw\rangle\). For \(i\notin P\) the row is
+zero. Subtracting the orthogonal projection onto the row span leaves
+a nonnegative residual squared norm, giving
+\begin{align}
+ \|Nz\|^2&=\sum_{i\in P}|\langle u_i,Kw\rangle|^2
+ \le\|Kw\|_2^2\le s^4\|w\|_2^2
+ =s^4\sum_{j\in Q'}z_j^2\le s^4\|z\|^2 .
+ \label{eq:padded}
+\end{align}
+No division by a norm or a set size occurs, so the empty sets and
+the zero input are included. In the mixed encoder both families
+belong to the high subspace. Unit coordinate inputs give the column
+bounds. For a direct row bound, take \(z_j=N_{ij}\) and let
+\(r_i=\sum_jN_{ij}^2\). Keeping the \(i\)-th output in
+\eqref{eq:padded} gives \(r_i^2\le s^4r_i\). If \(r_i=0\)
+the conclusion is immediate, and otherwise division gives
+\(r_i\le s^4\). In particular, adding many individually weak
+features cannot remove the factor \(s^2\) from the matrix norm.
+
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:Ia.5:2}
+For the same $T$, standard Gaussian margins and cross moments alone
+allow a coupling with $\|K\|_{\mathcal H_{\ge2}\to L^2}=1>s^2$.
+Independent observations of the separate margins cannot distinguish
+this coupling from the jointly Gaussian one.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:Ia.5:2}
+As a separate distributional check, draw $A\sim N(0,I_n)$ and independent
+diagonal signs $D_{ii}$, independent of $A$, with
+$\mathbb P(D_{ii}=1)=(1+\sigma_i)/2$. Set $X=LA$, $Y=RDA$.
+Conditioning on $D$ gives standard Gaussian margins, and
+$\mathbb E[XY^\top]=L\mathbb E[D]R^\top=T$. Yet
+$((L^\top X)_i^2-1)/\sqrt2$ and $((R^\top Y)_i^2-1)/\sqrt2$ agree
+identically and have unit variance. By orthonormality they are orthogonal to the constants and linear functions.
+Taking conditional expectation maps the second to the first, so the norm is
+at least one. Conditional Jensen gives the opposite inequality.
+The two marginal laws agree in the two couplings, hence so do all product
+laws of independent unpaired samples.
+\end{proof}
+\returnlink{Ia.5}{\hyperref[thm:global]{Main text, p.~\pageref*{thm:global}}}
+
+\entry{Ia.6}{Two energy penalties and the optimal shared Gaussian encoder}
+Keep the jointly Gaussian law of \hyperref[full:Ia.5]{Ia.5}. For $x=(x_1,x_2)$ set
+$f_\theta(x)=\cos\theta\,x_1+\sin\theta\,x_2$. Define
+\[
+ k=(b+c)/2,\quad
+ \Delta=\sqrt{a^2+(b-c)^2},\quad
+ \lambda_+=(a+\Delta)/2,\quad
+ \theta_*=\tfrac12\arctan((b-c)/a).
+\]
+Assume $A=\lambda_+^2-2s^4>0$ and $B=a\Delta-2k^2>0$.
+Every measurable $f:\mathbb R^{2d}\to\mathbb R^d$ under consideration
+is shared across time, with $\mathbb E_\nu f=0$ and
+$\mathbb E_\nu[ff^\top]=I_d$. Put
+$C_f=\mathbb E[f(X)f(Y)^\top]$. Write $\Pi_1$ for projection onto linear
+functions and $\Pi_\pm$ for the two complementary subspaces within it
+spanned by the coordinates of $f_{\theta_*}$ and $f_{\theta_*+\pi/2}$.
+Let $q_i=\|f_i-\Pi_1f_i\|_2^2$, $Q=\sum_iq_i$, $V_-=\sum_i\|\Pi_- f_i\|_2^2$.
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:Ia.6}\label{pf:global}
+\stepid{a}
+For every such measurable encoder,
+\[
+ d\lambda_+^2-\|C_f\|_F^2\ \ge\ A Q+B V_-\ \ge\ A Q .
+\]
+Thus in particular the deficit is at least
+$(\lambda_+^2-2s^4)\sum_i q_i$.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:Ia.6}
+Write the Gram matrix of the linear parts as $P$. Orthogonality and
+whitening make the Gram matrix of the remainders $I-P$.
+Rotate all output coordinates at both times by one orthogonal diagonalizer
+of $P$. This conjugates $C_f$ and both Grams. The Frobenius norm of $C_f$ and the traces of the projected
+energy matrices are unchanged.
+In these coordinates write the two squared norms as $p_i$ and
+$q'_i=1-p_i$. The individual $q'_i$ need not be their original values,
+but $\sum_i q'_i=Q$. Normalize each nonzero part, using zero on missing
+coordinates. This gives orthonormal linear coefficient vectors $w_i$ and
+orthonormal high functions $v_i$ on their respective active sets. By \hyperref[full:Ia.5]{Ia.5}
+$K$ and $K^*$ preserve the high-order space. Pairing a
+linear function against either image therefore gives zero. Thus the two
+cross terms vanish, and in the rotated frame
+\[
+ C_{ij}=\sqrt{p_ip_j}M_{ij}+\sqrt{q'_i q'_j}N_{ij},\qquad
+ M_{ij}=w_i^\top T w_j,\quad N_{ij}=\mathbb E[v_i(X)v_j(Y)].
+\]
+When $p_i\le p_j$ take the scalar product of
+$(\sqrt{p_i}M_{ij},\sqrt{q'_i}N_{ij})$ with the unit vector
+$(\sqrt{p_j},\sqrt{q'_j})$. In the other order interchange the weights.
+Cauchy--Schwarz gives
+$C_{ij}^2\le\min(p_i,p_j)M_{ij}^2+\max(q'_i,q'_j)N_{ij}^2$.
+
+For $S_t=\{i:p_i>t\}$, $0\le t\le1$, use exactly the same set of rows
+and columns. Let $z_i$ be the squared length of the negative-block
+component of $w_i$. Then $\sum_i p_i z_i=V_-$. In rotated input
+coordinates the active linear frame is $\binom{U}{V}$ with
+$U^\top U+V^\top V=I_m$, $m=|S_t|$. The
+\hyperref[gl:2]{linear compression proof}, with the same angle and positive eigenvalue, gives
+\[
+ \begin{aligned}
+ M_{S_tS_t}&=\lambda_+I_m-\Delta V^\top V+k(U^\top V-V^\top U),\\
+ m\lambda_+^2-\|M_{S_tS_t}\|_F^2
+ &\ge(2\lambda_+\Delta-4k^2)(v-w)+Bw\ge Bv ,
+ \end{aligned}
+\]
+where $v=\tr(V^\top V)=\sum_{i\in S_t}z_i$ and $w=\tr((V^\top V)^2)$.
+Indeed the trace calculation in \eqref{eq:compression} and its proof
+bounds the skew squared norm by $4v-2w$, $v-w=\|VU^\top\|_F^2\ge0$,
+and the first coefficient exceeds or equals $2B$ since
+$\Delta(\Delta-a)\ge0$. This also covers the empty layer.
+Since $\min(p_i,p_j)$ is the length of the set of thresholds containing
+both indices, integration gives
+\[
+ \sum_{ij}\min(p_i,p_j)M_{ij}^2
+ \le \sum_i p_i(\lambda_+^2-Bz_i)=\lambda_+^2(d-Q)-B V_- .
+\]
+\hyperref[full:Ia.5]{Ia.5} gives $\|N\|_{\rm op}\le s^2$. Each row and each column therefore
+has squared norm at most $s^4$ by applying the operator and its adjoint to
+coordinate vectors. Using $\max(q'_i,q'_j)\le q'_i+q'_j$ gives the
+remaining sum at most $2s^4 Q$. Add the two bounds and rearrange.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:Ia.6:2}
+
+
+\stepid{b}
+With unrestricted unpenalized affine prediction the fitted total
+squared risk is $d-\|C_f\|_F^2$, with global minimum $d(1-\lambda_+^2)$. The minimizers are exactly
+$f=Of_{\theta_*}$ almost everywhere for fixed $O\in O(d)$.
+Every subclass of these centered, whitened codes containing at least
+one such orbit member has the same minimum. Its minimizers are exactly
+its intersection with the orbit.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:Ia.6:2}
+Centering and whitening give the completed square
+\[
+ \mathbb E\|f(Y)-H f(X)-b_0\|^2
+ =d-\|C_f\|_F^2+\|H-C_f^\top\|_F^2+\|b_0\|^2 .
+\]
+The head is attainable at $H=C_f^\top$, $b_0=0$. The code
+$f_{\theta_*}$ is centered and white and has $C_f=\lambda_+ I_d$ by the
+angle identities of \hyperref[gl:2]{the block rotation}. Thus (a) gives
+the claimed exact minimum. Strict positivity of both coefficients forces
+$Q=V_-=0$ at equality. Each coordinate lies in the positive linear space.
+Taking the common full-measure event for the finitely many coordinates
+gives one real matrix $O$ with $f=Of_{\theta_*}$. Whitening yields
+$OO^\top=I_d$, so $O$ is orthogonal. Conversely every such code has the
+same cross moment $\lambda_+ I_d$. Any subclass containing an orbit member
+therefore attains the same minimum and its minimizers are exactly its
+intersection with the orbit.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{proposition}[Scaling and the linear threshold]\label{claim:Ia.6:3}
+Retain the law of \hyperref[full:Ia.5]{Ia.5} and the parameter definitions, allowing $A,B$
+of either sign. Scaling $T$ to $\rho T$ with $\rho>0$ and $\rho s<1$
+keeps $\theta_*$ fixed and changes the coefficients to
+$\rho^2(\lambda_+^2-2\rho^2s^4)$ and $\rho^2B$.
+For $d\ge2$ a distinct shared linear subspace has fitted risk exactly
+$B$ above that of $f_{\theta_*}$. It ties at $B=0$ and improves on
+$f_{\theta_*}$ at $B<0$.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:Ia.6:3}
+The angle depends only on $(b-c)/a$, while $\lambda_+,\Delta,k,s$
+each scale by $\rho$. Substitution gives both coefficients. The scaled
+joint covariance is positive definite since its quadratic form at $(u,v)$
+is at least $(1-\rho s)(\|u\|^2+\|v\|^2)$.
+Use the rotated coordinates of part (a) and distinct $i,j$. Take
+$U=I-e_i e_i^\top$, $V=e_j e_i^\top$. Then $U^\top U+V^\top V=I$
+and $V\ne0$. Inverting the input rotation gives a linear whitened
+encoder distinct in subspace from $f_{\theta_*}$.
+Here $v=w=1$, and $U^\top V-V^\top U=e_j e_i^\top-e_i e_j^\top$
+has squared norm two. In the exact deficit before the skew estimate
+in \hyperref[gl:2]{the linear compression argument} this yields
+$2\lambda_+\Delta-\Delta^2-2k^2=a\Delta-2k^2=B$.
+The fitted risks differ by this same deficit.
+\end{proof}
+
+Failure of $A>0$ alone leaves the high-order comparison undecided.
+\returnlink{Ia.6}{\hyperref[thm:global]{Main text, p.~\pageref*{thm:global}}}
+
+\entry{Ia.7}{Time reversal for logarithmic loss and an external task}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:Ia.7}
+\stepid{a}
+Let $U,V$ have the same marginal law. Suppose they are finite valued
+or have a joint Euclidean density, and all joint and marginal entropies
+are finite. Use natural logarithms and heads able to express the true
+conditional laws under the same fixed reference measures as the labels.
+Take the unconditional optimizers over heads that can express the true
+margins. The two optimal conditional log risks are
+\[
+ H(V\mid U)=H(U,V)-H(U)=H(U\mid V).
+\]
+With densities these are differential entropies. The improvements over
+the corresponding unconditional optima both equal $I(U;V)$ even without
+equal marginals.
+A conditional head attains the optimum precisely when its law equals
+the true conditional law for almost every input.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:Ia.7}
+Let $p$ be the joint density with respect to counting or Lebesgue
+measure. For $0<p_U(u)<\infty$ use $q(v\mid u)=p(u,v)/p_U(u)$ and
+choose an arbitrary probability density on exceptional inputs.
+Fubini verifies the conditional integral identity. Finiteness of the
+entropies makes $\log p(U,V)$ and $\log p_U(U)$ integrable. Subtracting
+them gives $-\mathbb E\log q(V\mid U)=H(U,V)-H(U)$.
+
+At a fixed good input take any alternative prediction density $s_0$ and
+write $t=s_0/q$ on the support $\{q>0\}$. A zero prediction on positive
+true mass gives infinite excess. Otherwise
+$\mathbb E_q(\log t)_+\le\mathbb E_q t\le1$, so extended expectations
+have no cancellation ambiguity. Using unit total masses gives
+\[
+ \mathbb E_q[-\log t]
+   =\int_{q>0}q(t-1-\log t)+\int_{q=0}s_0\ \ge0.
+\]
+The scalar inequality is strict except at $t=1$. Integrating over inputs
+therefore proves optimality, with equality precisely when the two
+conditional laws coincide for almost every input. The reverse optimum
+is $H(U,V)-H(V)$ by exchanging roles. The marginal entropies coincide
+under the stated equal-law assumption. Dropping the input gives the
+unconditional optima $H(V)$ and $H(U)$ by the same density calculation.
+Both differences equal $H(U)+H(V)-H(U,V)$ for arbitrary margins.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:Ia.7:2}
+
+
+\stepid{b}
+With the same log-loss protocol, independently take the model of \hyperref[full:Ia.5]{Ia.5} with $a>0$, $b>c>0$, $s<1$.
+The two additional gap inequalities of \hyperref[full:Ia.6]{Ia.6} are unnecessary here.
+Write $u=\cos\theta$, $v=\sin\theta$, $A_\theta=[uI_d,\ vI_d]$,
+$P_\theta=A_\theta^\top A_\theta$ and
+$\theta_*=\tfrac12\arctan((b-c)/a)$. For each $\theta\in[0,\theta_*]$
+the shared code at both times is $f_\theta(x)=A_\theta x$.
+Draw a direction $w$ independently and uniformly from $S^{2d-1}$ and
+reveal it to the external readout. It predicts $w^\top Y$ from $A_\theta X$
+in the forward direction and $w^\top X$ from $A_\theta Y$ in reverse.
+Set $\ell(z)=-\frac12\log(1-z)$. The per-coordinate shared log gain is
+$\ell(r^2)$ in both directions, with $r=au^2+(b-c)uv$. It increases
+strictly along the path. The two scalar gains are $\ell(x_+),\ell(x_-)$,
+where
+\[
+ x_+=w^\top T^\top P_\theta T w,\qquad
+ x_-=w^\top T P_\theta T^\top w .
+\]
+Averaged over the sphere, the forward gain decreases strictly while the
+reverse gain increases strictly.
+For each fixed angle, separately in distribution,
+\[
+ x_\pm\ \overset{\rm law}{=}\ D_\pm(\theta) Z,\quad
+ Z\sim\operatorname{Beta}(d/2,d/2),\qquad
+ D_+=(au-cv)^2+b^2u^2,\quad D_-=(au+bv)^2+c^2u^2.
+\]
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:Ia.7:2}
+The row matrix satisfies $A_\theta A_\theta^\top=I_d$ and
+$A_\theta T A_\theta^\top=rI_d$. The same cross moment is obtained with
+$T^\top$. For a jointly Gaussian response $D$ and whitened input $C$, the
+residual $D-\mathbb E[DC^\top]C$ has zero cross moment with $C$.
+Their joint characteristic function factors by the block-diagonal
+covariance, so the residual is independent of $C$. The shared conditional
+covariance is $(1-r^2)I_d$, with $|r|\le s$. For fixed $w$ the two
+regression vectors are $A_\theta T w$ and $A_\theta T^\top w$.
+Their squared norms are $x_\pm\in[0,s^2]$ and the conditional variances
+are $1-x_\pm$. Integrating the negative log of a centered Gaussian
+density of variance $\sigma^2$ gives
+$\tfrac12\log(2\pi\sigma^2)+\mathbb E[D^2]/(2\sigma^2)
+=\tfrac12(1+\log(2\pi\sigma^2))$. Translation leaves this entropy
+unchanged. Independent components add, so subtracting conditional from
+unit-variance entropy gives the asserted gains after dividing the shared
+total by $d$.
+
+The two row matrices are $[(au-cv)I_d,\ buI_d]$ and
+$[(au+bv)I_d,\ -cuI_d]$. Within each, the rows are mutually orthogonal
+with common squared length
+\[
+ D_+(\theta)=(au-cv)^2+b^2u^2,\qquad
+ D_-(\theta)=(au+bv)^2+c^2u^2,
+\]
+respectively. Both are at most $s^2$. Rotate the normalized rows onto the
+first $d$ coordinate directions. Rotational invariance of $w$ gives,
+separately in distribution,
+\[
+ x_\pm\ \overset{\rm law}{=}\ D_\pm(\theta) Z,\qquad
+ Z\sim\operatorname{Beta}(d/2,d/2).
+\]
+To verify the sphere law, divide a vector of $2d$ independent standard
+normals by its Euclidean norm. Rotational invariance yields the uniform
+direction. The two block squared lengths $S_1,S_2$ are independent. Polar
+integration gives radial density proportional to $r_0^{d-1}e^{-r_0^2/2}$,
+so each squared length has density proportional to
+$x^{d/2-1}e^{-x/2}$. Substitute $(S_1,S_2)=(qz,q(1-z))$ with Jacobian
+$q$ to obtain joint density proportional to
+\[
+ q^{d-1}e^{-q/2}\,z^{d/2-1}(1-z)^{d/2-1},
+ \qquad q>0,\quad 0<z<1 .
+\]
+Thus $S_1/(S_1+S_2)$ has the displayed beta law.
+
+Take $0\le x<y\le\theta_*$ and put $t=x+y$, $h=\sin(y-x)>0$. Then
+$0<t<\arctan((b-c)/a)$, so $a\sin t<(b-c)\cos t$. Using
+$\cos^2x-\cos^2y=h\sin t$ and
+$\sin y\cos y-\sin x\cos x=h\cos t$ gives
+\[
+ \begin{aligned}
+ r(y)-r(x)&=h((b-c)\cos t-a\sin t)>0,\\
+ D_+(x)-D_+(y)&=h(2ac\cos t+(a^2+b^2-c^2)\sin t)>0,\\
+ D_-(y)-D_-(x)&=h(2ab\cos t+(b^2-c^2-a^2)\sin t)>0.
+ \end{aligned}
+\]
+For the last line use $-a^2\sin t>-a(b-c)\cos t$, leaving a strict
+lower bound $h[a(b+c)\cos t+(b^2-c^2)\sin t]>0$.
+Since $r\ge a>0$ and $\ell$ is strictly increasing, the shared gain
+increases strictly. For the external gains integrate $\ell(D_\pm Z)$
+under the common one-dimensional law. The strict signs persist since
+$Z>0$ almost surely and the integrands are bounded by $\ell(s^2)$.
+\end{proof}
+
+\par\needspace{5\baselineskip}\begin{counterexample}\label{claim:Ia.7:3}
+In part (b) there is a fixed direction for which the forward gain
+is zero at $\theta=0$ and positive at every $0<\theta\le\theta_*$.
+\end{counterexample}
+\begin{proof}\phantomsection\label{deriv:Ia.7:3}
+Take a unit $e\in\mathbb R^d$ and $w=(be,-ae)/\sqrt{a^2+b^2}$.
+Then
+\[
+ A_\theta T w=\frac{-bc\sin\theta}{\sqrt{a^2+b^2}}\,e .
+\]
+Thus $x_+$ vanishes at zero and is strictly positive elsewhere on the
+path. Apply $\ell(0)=0$ and strict monotonicity of $\ell$.
+\end{proof}
+
+At $b=c$ the path degenerates to a point. With restricted density heads
+each direction must also account for its own excess conditional divergence.
+This one-parameter comparison determines neither a preferred angle for all
+measurable codes nor its training frequency.
+\returnlink{Ia.7}{\hyperref[sec:changing]{Main text, p.~\pageref*{sec:changing}}}
+

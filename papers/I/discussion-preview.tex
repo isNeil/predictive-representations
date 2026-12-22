@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=22mm,left=26mm,right=26mm,headheight=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,microtype,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{193345}
+\definecolor{teal}{HTML}{11695E}
+\usepackage[colorlinks,citecolor=teal,urlcolor=teal,linkcolor=teal,pdftitle={What Does a Predictive Objective Select? Why JEPA Alone May Not Be Enough for General-Purpose World Models / Robotics discussion}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{ink}\shortstack[l]{\small\bfseries What Does a Predictive Objective Select?\\[-1pt]\footnotesize\color{teal}Why JEPA Alone May Not Be Enough for General-Purpose World Models}}
+\fancyhead[R]{\small\sffamily\color{teal}PAPER I \enspace / \enspace \S10.2}
+\fancyfoot[L]{\small\sffamily\color{teal}Working draft \enspace $\cdot$ \enspace Theory and related work}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\subsection}{\Large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.2ex}{.55em}
+\setlength{\parskip}{.25em}
+\setlength{\parindent}{0pt}
+\setcounter{section}{10}
+\setcounter{subsection}{1}
+\begin{document}
+\input{sections/robotics}
+\clearpage
+\renewcommand{\refname}{References for the discussion}
+\bibliographystyle{unsrt}
+\bibliography{robotics}
+\end{document}

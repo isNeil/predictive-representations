@@ -1,0 +1,906 @@
+\clearpage\section{Nonisolated optima and realizable network layers}\label{group:G}
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule Key & Statement and proof & Page\\ \midrule
+\phantomsection\label{list:C6.1}\hyperref[full:C6.1]{C6.1} & \hyperref[full:C6.1]{The price of moving from an isolated primary optimum} & \hyperref[full:C6.1]{\pageref*{full:C6.1}}\\
+\phantomsection\label{list:G4.1}\hyperref[full:G4.1]{G4.1} & \hyperref[full:G4.1]{Selection on a manifold of primary minima} & \hyperref[full:G4.1]{\pageref*{full:G4.1}}\\
+\phantomsection\label{list:G4.2}\hyperref[full:G4.2]{G4.2} & \hyperref[full:G4.2]{Budget endpoints on a set of tied optima} & \hyperref[full:G4.2]{\pageref*{full:G4.2}}\\
+\phantomsection\label{list:G4.3}\hyperref[full:G4.3]{G4.3} & \hyperref[full:G4.3]{Alignment and the choice of location} & \hyperref[full:G4.3]{\pageref*{full:G4.3}}\\
+\phantomsection\label{list:G4.4}\hyperref[full:G4.4]{G4.4} & \hyperref[full:G4.4]{Tangential drift and higher orders} & \hyperref[full:G4.4]{\pageref*{full:G4.4}}\\
+\phantomsection\label{list:G5.1}\hyperref[full:G5.1]{G5.1} & \hyperref[full:G5.1]{A single law realizes all three regressions} & \hyperref[full:G5.1]{\pageref*{full:G5.1}}\\
+\phantomsection\label{list:G5.2}\hyperref[full:G5.2]{G5.2} & \hyperref[full:G5.2]{Exact utility endpoints with a finite number of pairs} & \hyperref[full:G5.2]{\pageref*{full:G5.2}}\\
+\phantomsection\label{list:G5.3}\hyperref[full:G5.3]{G5.3} & \hyperref[full:G5.3]{Branch selection and the critical window} & \hyperref[full:G5.3]{\pageref*{full:G5.3}}\\
+\phantomsection\label{list:G5.4}\hyperref[full:G5.4]{G5.4} & \hyperref[full:G5.4]{Writing a subspace and refitting the backbone} & \hyperref[full:G5.4]{\pageref*{full:G5.4}}\\
+\phantomsection\label{list:G5.5}\hyperref[full:G5.5]{G5.5} & \hyperref[full:G5.5]{Exact capacity of the smaller block} & \hyperref[full:G5.5]{\pageref*{full:G5.5}}\\
+\bottomrule\end{tabularx}\endgroup\par\bigskip
+\entry{C6.1}{The price of moving from an isolated primary optimum}
+Let \(K\) be compact in a finite-dimensional Euclidean space.
+Suppose \(D,S,U\) are continuous on \(K\), respectively \(C^2,C^1,C^1\)
+near the unique minimizer \(x\in\operatorname{int}K\) of \(D\).
+Write \(H=D''(x)\succ0,\ u=\nabla U(x)\ne0,\ v=-\nabla S(x)\ne0\).
+Let \(x_\tau\) minimize \(J_\tau=D+\tau S\) up to \(o(\tau^2)\)
+on \(K\), as \(\tau\downarrow0\), including exact choices.
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:C6.1}
+\stepid{a} Every such choice satisfies \(x_\tau-x=\tau H^{-1}v+o(\tau)\) and \(e_\tau=D(x_\tau)-D(x)=\tau^2\|v\|_{H^{-1}}^2/2+o(\tau^2)\).
+
+
+\stepid{b} For \(V(e)=\max_{K,\,D\le D(x)+e}U\),
+\[
+ V(e)=U(x)+\sqrt{2e}\|u\|_{H^{-1}}+o(\sqrt e),\qquad
+ \frac{U(x_\tau)-U(x)}{V(e_\tau)-U(x)}\to
+ \frac{u^\top H^{-1}v}{\|u\|_{H^{-1}}\|v\|_{H^{-1}}}.
+\]
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:C6.1}
+\noindent\textit{(a)}\quad The compact complement of any open neighborhood of \(x\) in \(K\),
+if nonempty, has a strictly positive primary gap. Boundedness of \(S\)
+excludes it for small \(\tau\). Write \(z=x_\tau-x\).
+Local positive curvature and comparison with \(x\) give
+\(c\|z\|^2\le C\tau\|z\|+o(\tau^2)\), hence \(z=O(\tau)\).
+The difference in objective from the base is therefore
+\[
+ \tfrac12\|z-\tau H^{-1}v\|_H^2
+       -\tfrac12\tau^2 v^\top H^{-1}v+o(\tau^2).
+\]
+The test point \(x+\tau H^{-1}v\) is interior for small \(\tau\).
+Comparison makes the square \(o(\tau^2)\). Thus
+\(z=\tau H^{-1}v+o(\tau)\) and the paid excess is
+\(e_\tau=D(x_\tau)-D(x)=\tau^2 v^\top H^{-1}v/2+o(\tau^2)\).
+
+\noindent\textit{(b)}\quad Write \(V(e)=\max_{K,\ D\le D(x)+e}U\). Uniformly on this band,
+\(\|z\|_H\le\sqrt{2e}(1+o(1))\), by the same localization and
+Taylor expansion. The linear term \(u^\top z\) is bounded by
+\(\|u\|_{H^{-1}}\|z\|_H\).
+In the unit direction \(H^{-1}u/\|u\|_{H^{-1}}\) use length
+\(r/\sqrt{1+\epsilon(r)}\) with \(r=\sqrt{2e}\), where
+\(\epsilon(r)\) bounds the absolute relative error in the primary
+quadratic approximation on the punctured \(H\)-ball of radius \(r\).
+It tends to zero, and the cost is at most \(e\).
+Thus \(V(e_\tau)-U(x)=\tau\|u\|_{H^{-1}}\|v\|_{H^{-1}}+o(\tau)>0\)
+eventually. The numerator is \(\tau u^\top H^{-1}v+o(\tau)\).
+Their quotient tends to the cosine in the inverse curvature metric.
+A writable subset must support the two test directions or the bounds
+must be recalculated there.
+\end{proof}
+\returnlink{C6.1}{\hyperref[thm:tube]{Main text, p.~\pageref*{thm:tube}}}
+
+\entry{G4.1}{Selection on a manifold of primary minima}
+Let \(K\) be a nonempty compact domain in a finite-dimensional smooth
+Riemannian manifold. Assume the whole minimum set of the continuous
+\(D\) is a compact embedded smooth submanifold \(M\) without boundary
+in \(\operatorname{int}K\). Near \(M\), \(D\) is \(C^2\) with normal
+Hessian \(H_y\succeq mI,\ m>0\). Let \(S\) be continuous and \(C^1\)
+near \(M\). Set \(s_y=d_NS(y)\), \(v_y=H_y^{-1}s_y\),
+\(c_y=\|v_y\|_{H_y}\), \(T=\arg\min_M S\), \(S_*=\min_M S\),
+\(c_*=\max_T c\), and \(D_*=\min_K D\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:G4.1}\label{pf:tube}
+\stepid{a} A common normal tube exists. On each sufficiently small fixed closed fiber ball, the minimum of \(J_\tau=D+\tau S\), as \(\tau\downarrow0\), is
+\(D_*+\tau S(y)-\tau^2c_y^2/2+o(\tau^2)\) uniformly in \(y\in M\).
+
+
+\stepid{b} The global minimum is \(D_*+\tau S_*-\tau^2c_*^2/2+o(\tau^2)\).
+Every choice with regret \(o(\tau^2)\) is eventually \(\theta_\tau=\exp_{y_\tau}n_\tau\) in this tube and satisfies
+\[
+ \begin{aligned}
+ {\rm dist}(y_\tau,\arg\max_T c)&\to0,& S(y_\tau)-S_*&=o(\tau),\\
+ n_\tau&=-\tau v_{y_\tau}+o(\tau),&
+ D(\theta_\tau)-D_*&=\tau^2c_*^2/2+o(\tau^2).
+ \end{aligned}
+\]
+Regret of order \(\tau^2\) alone need not select these bases.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:G4.1}
+\noindent\textit{(a)}\quad In a smooth chart the geodesic equations are
+\(\dot x=v,\ \dot v^k=-\Gamma^k_{ij}v^iv^j\), summed over \(i,j\).
+The zero-velocity solution stays at its initial point up to time one.
+Smooth dependence of solutions, applied over finitely many time
+intervals, defines a smooth exponential near each zero vector.
+The map \((y,n)\mapsto\exp_y n\) restricted to the normal bundle
+has derivative \((a,b)\mapsto a+b\) there. The base derivative
+comes from the zero section and the fiber derivative from the
+initial velocity. The orthogonal splitting makes this invertible.
+The inverse function theorem supplies local charts. If arbitrarily
+small radii failed injectivity, two distinct preimages with lengths
+tending to zero and the same image would have a convergent subsequence
+of base pairs by compactness. Their limits coincide by continuity,
+contradicting local injectivity at that zero vector. A finite cover
+and a radius reduction thus give a common tube in the interior.
+
+On each compact patch choose a smooth local normal frame, then
+orthonormalize it for \(H_y\). The resulting frame is continuous.
+Taylor expansion differentiates along fibers only. Compactness of
+the unit sphere bundles on finitely many closed patches and continuity
+of the radial derivatives give uniform remainders. Since \(dD=0\)
+on \(M\), no acceleration term survives in its second derivative.
+With \(r=\|n\|_{H_y}\), we obtain uniformly
+\[
+ D(\exp_y n)=D_*+r^2/2+o(r^2),\qquad
+ S(\exp_y n)=S(y)+s_y n+o(r).
+\]
+The zero-dimensional fiber requires only the base value.
+The passage from a metric to these local normal coordinates uses
+standard differential geometry. The formal argument starts with
+local coordinate and derivative data.
+
+For any fixed sufficiently small positive closed fiber radius,
+comparison to its center gives \(r^2/4\le C\tau r\) at every fiber
+minimum. The test vector \(-\tau v_y\) is uniformly admissible and
+the expansion at all such points is
+\[
+ J_\tau=D_*+\tau S(y)-\tfrac12\tau^2c_y^2
+          +\tfrac12\|n+\tau v_y\|_{H_y}^2+o(\tau^2).
+\]
+This proves the uniform fiber minimum formula by dropping the
+square for one bound and setting it to zero for the other.
+
+\noindent\textit{(b)}\quad Every \(o(\tau^2)\)-optimal point enters this tube by the positive
+gap on its compact exterior. The comparison to its own center again
+gives \(r=O(\tau)\). Test a fiber at a point maximizing \(c\) on \(T\).
+The resulting inequality is
+\[
+ \frac{S(y_\tau)-S_*}{\tau}
+ +\frac{\|n_\tau+\tau v_{y_\tau}\|_{H_{y_\tau}}^2}{2\tau^2}
+ \le \frac{c_{y_\tau}^2-c_*^2}{2}+o(1).
+\]
+Boundedness first puts every base cluster point in \(T\), so the
+right side has nonpositive upper limit. Both left terms vanish and
+\(c_{y_\tau}\to c_*\). Compactness gives distance to
+\(\arg\max_T c\) tending to zero. We have proved
+\(S(y_\tau)-S_*=o(\tau)\), \(n_\tau=-\tau v_{y_\tau}+o(\tau)\),
+and primary excess \(\tau^2c_*^2/2+o(\tau^2)\). Substitution for
+an exact minimizer gives
+\(\min_K J_\tau=D_*+\tau S_*-\tau^2c_*^2/2+o(\tau^2)\).
+
+On \(S^1\times[-r_0,r_0]\) take \(D=z^2/2,\ S=C-q(y)z\)
+with \(q\) smooth, positive and nonconstant, \(C\ge r_0\max q\).
+Completing the square gives \(z=\tau q(y)\) for small weights,
+and exactly \(\tau^2((\max q)^2-q(y)^2)/2\) regret at a fixed
+nonmaximal base. Errors of this order need not select a winning base.
+\end{proof}
+\returnlink{G4.1}{\hyperref[thm:tube]{Main text, p.~\pageref*{thm:tube}}}
+
+\entry{G4.2}{Budget endpoints on a set of tied optima}
+Keep \(K,D,M,H\) from \hyperref[full:G4.1]{G4.1}. Let \(U\) be continuous on \(K\)
+and \(C^1\) near \(M\). For either sign \(\sigma\) write
+\(B_\sigma=\max_M\sigma U,\ A_\sigma=\arg\max_M\sigma U\),
+\(u_y=d_NU(y),\ a_y=\|u_y\|_{H_y^{-1}},\
+a_\sigma=\max_{A_\sigma}a_y\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:G4.2}
+\stepid{a} Uniformly on \(D-D_*\le e\), \(\sigma U\le B_\sigma+\sqrt{2e}\,a_\sigma+o(\sqrt e)\). Every projected cluster point of signed maximizers belongs to \(A_\sigma\).
+
+
+\stepid{b} For each sign the bound is sharp to that order, including when \(a_\sigma=0\). In particular \(\max_{D-D_*\le e}\sigma U=B_\sigma+\sqrt{2e}\,a_\sigma+o(\sqrt e)\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:G4.2}
+\noindent\textit{(a)}\quad All points of excess at most \(e\) enter the tube, and the uniform
+quadratic expansion gives \(r\le\sqrt{2e}(1+o(1))\). Their signed
+utility is at most
+\(\sigma U(y)+\sqrt{2e}\,a_y+o(\sqrt e)\).
+For each \(e\) a maximizer exists by compactness. Its value is at
+least \(B_\sigma\), forcing every projected cluster point into
+\(A_\sigma\). Along these maximizers \(\limsup a_y\le a_\sigma\).
+Taking the positive part of the maximum minus
+\(B_\sigma+\sqrt{2e}\,a_\sigma\) therefore supplies a single
+\(o(\sqrt e)\) remainder valid for the entire band.
+
+\noindent\textit{(b)}\quad At a base in \(A_\sigma\) attaining \(a_\sigma>0\), take unit vector
+\(w=H_y^{-1}\sigma u_y/a_\sigma\) and the shortened length of
+\hyperref[full:C6.1]{C6.1}(b) in the normal fiber. The relative error bound is uniform by
+\hyperref[full:G4.1]{G4.1}(a), so the point is feasible for every small \(e\) and attains
+\(B_\sigma+\sqrt{2e}\,a_\sigma+o(\sqrt e)\).
+When \(a_\sigma=0\) the center itself suffices. The negative sign
+gives the negative of the minimum utility, with its own base set.
+\end{proof}
+\returnlink{G4.2}{\hyperref[thm:tube]{Main text, p.~\pageref*{thm:tube}}}
+
+\entry{G4.3}{Alignment and the choice of location}
+Suppose in addition that \(U|_M=U_*\), \(a_*=\max_M a_y>0\).
+Use any sequence of \hyperref[full:G4.1]{G4.1}(b) with \(y_\tau\to x\), \(c_x>0\).
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:G4.3}
+\stepid{a} Put \(e_\tau=D(\theta_\tau)-D_*\), \(V(e)=\max_{D-D_*\le e}U\). Then \(V(e_\tau)-U_*\sim\tau c_xa_*\).
+
+
+\stepid{b} The ratio of \(U(\theta_\tau)-U_*\) to this gain tends to \(-u_x^\top H_x^{-1}s_x/(c_xa_*)\). If \(a_x>0\) this is the local inverse-Hessian cosine times \(a_x/a_*\), which can be less than one even at perfect local alignment.
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:G4.3}
+\noindent\textit{(a)}\quad By the normal displacement, \(e_\tau\sim\tau^2c_x^2/2\).
+\hyperref[full:G4.2]{G4.2} at this very cost yields \(V(e_\tau)-U_*\sim\tau c_xa_*\),
+where \(V\) denotes the largest feasible utility.
+
+\noindent\textit{(b)}\quad The uniform first variation gives
+\(U(\theta_\tau)-U_*=-\tau u_x^\top H_x^{-1}s_x+o(\tau)\).
+Divide by the preceding equivalent. The limit is zero if \(a_x=0\).
+Otherwise it is the inverse-Hessian cosine between \(u_x,-s_x\)
+times \(a_x/a_*\). On the preceding cylinder take \(U=a(y)z\),
+where positive smooth \(a,q\) have distinct unique maxima.
+At the maximum \(y_q\) of \(q\), the exact branch has cosine one
+but efficiency \(a(y_q)/\max a<1\), since the best budget witness
+uses the maximum of \(a\). The formula applies separately to each
+cluster point.
+\end{proof}
+\returnlink{G4.3}{\hyperref[thm:tube]{Main text, p.~\pageref*{thm:tube}}}
+
+\entry{G4.4}{Tangential drift and higher orders}
+Retain \hyperref[full:G4.1]{G4.1} and \hyperref[full:G4.2]{G4.2}. Put \(B=\max_M U,\ a_*=a_+\).
+The following regimes are separate.
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:G4.4}
+Write \(V,e_\tau\) as in \hyperref[full:G4.3]{G4.3} without assuming \(U\) constant on \(M\).
+\stepid{a} For \hyperref[full:G4.1]{G4.1}(b) with \(a_*c_*>0,\ y_\tau\to x\), if \((B-U(y_\tau))/\tau\to\ell\in[0,\infty]\), then
+\[
+ \frac{U(\theta_\tau)-B}{V(e_\tau)-B}\to
+ \frac{-u_x^\top H_x^{-1}s_x-\ell}{a_*c_*}.
+\]
+The pure normal limit holds iff \(B-U(y_\tau)=o(\tau)\).
+
+
+\stepid{b} If \(U-B=P_y(n)+o(\|n\|^p)\) uniformly in normal coordinates with continuous positively homogeneous \(P\) of degree \(p>1\), \(A=\max_{\|n\|_{H_y}\le1,y\in M}P_y(n)>0\), then
+\(V(e)-B\sim A(2e)^{p/2}\). If \(c_*>0\), along the same base convergence the ratio tends to \(P_x(-v_x)/(Ac_*^p)\).
+
+
+\stepid{c} If \(S=C-Q_y(n)+o(\|n\|^q)\) uniformly with continuous positively homogeneous \(Q\) of degree \(1<q<2\), \(L=\max_{y\in M,\|n\|_{H_y}=1}Q_y(n)>0\), put \(h=(qL\tau)^{1/(2-q)}\). Then regret \(o(h^2)\) implies \(e_\tau\sim h^2/2\). Under the original smoothness assumptions alone, both budget gains and paid costs may decay faster than every power.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:G4.4}
+\noindent\textit{(a)}\quad When \(a_*c_*>0\), along any \hyperref[full:G4.1]{G4.1}(b) subsequence with
+\(y_\tau\to x\), the denominator \(V(e_\tau)-B\) is equivalent to
+\(\tau a_*c_*\). In the numerator keep the change of base:
+\[
+ U(\theta_\tau)-B
+ =-[B-U(y_\tau)]-\tau u_x^\top H_x^{-1}s_x+o(\tau).
+\]
+If the bracket divided by \(\tau\) tends to \(\ell\in[0,\infty]\),
+the ratio tends to
+\((-u_x^\top H_x^{-1}s_x-\ell)/(a_*c_*)\), including negative
+infinity. Conversely, subtraction of the normal term proves that
+the pure normal limit requires \(B-U(y_\tau)=o(\tau)\).
+On the cylinder take \(S=C-z,\ U=\cos y+z\). All \(z=\tau\)
+minimize \(J_\tau\), so \(y=\sqrt\tau\) is allowed and gives
+\((1-\cos\sqrt\tau)/\tau\to1/2\).
+
+\noindent\textit{(b)}\quad Suppose \(U|_M=B\) and
+\(U(\exp_y n)-B=P_y(n)+o(\|n\|^p)\) uniformly, with \(p>1\)
+and \(P\) continuous and positively homogeneous of degree \(p\).
+Then \(a_*=0\). Let \(A=\max_{r\le1}P_y(n)>0\) over the bundle,
+where \(r=\|n\|_{H_y}\). Compactness gives an optimizer and homogeneity
+puts it on the unit sphere. Since \(\|n\|\le r/\sqrt m\), the error
+is uniformly \(o(r^p)\). \hyperref[full:G4.2]{G4.2}'s radius estimate now gives
+\(V(e)-B\le A(2e)^{p/2}+o(e^{p/2})\).
+Taking the shortened radius on the winning ray gives equality to
+this order. If \(c_*>0\), continuity and
+\(n_\tau/\tau=-H_{y_\tau}^{-1}s_{y_\tau}+o(1)\) give the ratio
+limit \(P_x(-H_x^{-1}s_x)/(Ac_*^p)\) along each such subsequence.
+For \(U=|z|^p\) the gain is exactly \((2e)^{p/2}\) for small \(e\),
+while \(U=0\) has identical first derivative and zero gain.
+
+\noindent\textit{(c)}\quad Independently assume \(S|_M=C\),
+\(S(\exp_y n)=C-Q_y(n)+o(\|n\|^q)\) uniformly, with \(Q\)
+continuous and positively homogeneous of degree \(1<q<2\),
+\(L=\max_{r=1}Q_y(n)>0\). Here \(c_*=0\).
+Set \(h=(qL\tau)^{1/(2-q)}\). At error \(o(h^2)\), comparison
+to a base and localization give \(r^2/4\le C_1\tau r^q+o(h^2)\).
+Division by \(h^2\) forces \(w=r/h\) bounded as \(q<2\).
+The objective above \(D_*+\tau C\), divided by \(h^2\), is at least
+\(w^2/2-w^q/q+o(1)\). A maximizing unit vector scaled by \(h\)
+gives the value at \(w=1\) to vanishing error. Differentiation
+gives \(w-w^{q-1}\), negative before one and positive after it.
+Thus \(w\to1\) and \(e_\tau\sim(qL\tau)^{2/(2-q)}/2\).
+On the cylinder constant \(S\) gives zero displacement, whereas
+\(S=C-|z|^q\) gives precisely the two signs of
+\((q\tau)^{1/(2-q)}\) for small weights.
+
+\paragraph{Two different failures of a fixed exponent.}
+The smooth utility \(U=e^{-1/z^2}\) extended by zero has gain
+\(e^{-1/(2e)}\) at small budget \(e\), by monotonicity in \(|z|\).
+For the auxiliary example use \(S=C+z^2\log|z|\), also extended
+continuously at zero. Its derivative \(2z\log|z|+z\) tends to zero.
+For \(r=|z|>0\), the objective derivative in \(r\) is
+\(r(1+\tau+2\tau\log r)\). It changes from negative to positive
+at \(\exp(-(1+\tau)/(2\tau))\). This point fits inside any fixed
+positive radius eventually and beats zero. Its paid cost is
+\(\exp(-1-1/\tau)/2\). Exponential decay dominates every power
+in both examples.
+
+For tangential competition write \(u=\sin y\). With
+\(S=C+u^4-uz\) the varying objective is
+\[
+ \tfrac12(z-\tau u)^2+\tau(u^2-\tau/4)^2-\tau^3/16 .
+\]
+Both squares vanish at admissible points for small \(\tau\), so
+every optimum pays \(\tau^3/8\). Replacing \(u^4\) by \(u^2\)
+leaves \((\tau-\tau^2/2)u^2\) after minimizing in \(z\), forcing
+zero cost. Finally \(U=-u^4+uz\) with \(|z|\le R=\sqrt{2e}\)
+is bounded by \(-|u|^4+R|u|\). With \(b=(R/4)^{1/3}\), the
+difference from \(3b^4\) is
+\((|u|-b)^2(|u|^2+2b|u|+3b^2)\). Taking \(u=b,z=R\) realizes
+the bound for small \(e\). The gain \(3(R/4)^{4/3}\) depends on
+movement along and away from the minimum set together.
+\end{proof}
+\returnlink{G4.4}{\hyperref[thm:tube]{Main text, p.~\pageref*{thm:tube}}}
+
+\entry{G5.1}{A single law realizes all three regressions}
+The following construction fixes the targets before choosing the encoder.
+For a finite list of pairs let \(O_v\) interchange the two copies of
+each coordinate, multiplying pair \(i\) by \(v_i\). Choose
+\(0<a_i<\min(t,1-t),\ k\ge g>0,\ b_i\ge0,\ \gamma\ge\max_i|w_i|\).
+Set
+\[
+ T=tI+O_a,\qquad K=\operatorname{diag}((k+b_i)_i,(k-g)I),
+ \qquad C=\gamma I+O_w.
+\]
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:G5.1}
+\stepid{a} There are centered white vectors \(h,h'\) with \(\mathbb E hh'^\top=T\) and fixed future-measurable targets \(F,L\) with \(\mathbb E hF^\top=K^{1/2}\), \(\mathbb E hL^\top=C^{1/2}\). The pair may be chosen exchangeable Gaussian.
+
+
+\stepid{b} For every orthonormal \(d\)-frame \(Q\) used at both times, coexisting optimal affine heads give
+\[
+ D=D_0-\tr(Q^\top KQ),\quad S=d-\|Q^\top TQ\|_F^2,\quad
+ U=\tr(Q^\top CQ),\qquad D_0=\mathbb E\|F\|^2.
+\]
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:G5.1}
+\noindent\textit{(a)}\quad On the normalized sum and difference vectors of pair \(i\), the
+eigenvalues of \(T\) are \(t\pm a_i\), both strictly between zero
+and one. Those of \(C\) are \(\gamma\pm w_i\), both nonnegative.
+The diagonal of \(K\) is nonnegative. Thus the following positive
+semidefinite roots exist, even for singular target matrices.
+Take independent centered vectors \(h,\xi\) with identity covariance
+and put
+\[
+ B=(I-T^2)^{1/2},\quad h'=Th+B\xi,\quad
+ F=K^{1/2}T^{-1}h',\quad L=C^{1/2}T^{-1}h'.
+\]
+All coordinates are finite linear combinations of centered \(L^2\)
+variables. Cauchy--Schwarz makes all the products integrable.
+Independence gives \(\mathbb E h\xi^\top=0\). Expanding the two
+products gives \(\mathbb E h'h'^\top=T^2+BB^\top=I\) and
+\(\mathbb E hh'^\top=T\). In particular
+\[
+ \mathbb E h[F^\top,L^\top]=
+ [TT^{-1}K^{1/2},TT^{-1}C^{1/2}]=[K^{1/2},C^{1/2}].
+\]
+The order matters because \(K\) need not commute with \(T\).
+For independent standard Gaussian inputs the pair is jointly Gaussian.
+Its covariance has identity diagonal blocks and the same symmetric
+off-diagonal block \(T\). Swapping the times preserves the full law.
+For general innovations, this calculation controls only moments.
+
+\noindent\textit{(b)}\quad For every width \(1\le d\le\dim h\), use the same \(Q^\top Q=I_d\)
+on both dates. Write \(Z=Q^\top h\). For each centered vector target
+\(G\), the coefficient \(H_G=Q^\top\mathbb E hG^\top\) gives
+\[
+ \mathbb E\|G-H^\top Z-c\|^2
+ =\mathbb E\|G\|^2-\|H_G\|_F^2+\|H-H_G\|_F^2+\|c\|^2 .
+\]
+Indeed the cross term is \(-2\tr(H^\top H_G)\), the quadratic term
+is \(\tr(H^\top I H)\), and both means vanish. Concatenating the
+three coefficients gives \(Q^\top[K^{1/2},C^{1/2},TQ]\). At zero
+intercepts the primary risk, self-prediction risk and task reduction
+relative to the best constant are respectively
+\[
+ D=D_0-\tr(Q^\top KQ),\quad S=d-\|Q^\top TQ\|_F^2,\quad
+ U=\tr(Q^\top CQ),\qquad D_0=\mathbb E\|F\|^2.
+\]
+Thus population feasibility uses one frame and three coexisting affine
+heads. Estimating the last target moment involving \(L\) requires
+permission to observe that task or a justified substitute.
+\end{proof}
+\returnlink{G5.1}{\hyperref[sec:aux]{Main text, p.~\pageref*{sec:aux}}}
+
+\entry{G5.2}{Exact utility endpoints with a finite number of pairs}
+Let \(E=E_1\oplus E_2\), \(\dim E_i=m_i\), and identify the lower
+space with a copy of \(E\). Use the preceding \(K,C\) with constant
+parameters per block, \(b_1=0,\ b_2=\delta\ge0\),
+\(\gamma\ge\omega_2>\omega_1>0\) in place of \(w_i\).
+Put \(n_2=\min(d,m_2)\), \(n_1=d-n_2\le m_1\), \(d\ge1\).
+Write \(Q=[X;Y]\) for vertical concatenation, and let \(P_i\)
+select block \(i\) in either copy. No column is assigned a block in
+the optimization.
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:G5.2}
+Put \(G_i=g+b_i,\ r_i(z)=(1-zG_i/\sqrt{z^2G_i^2+4\omega_i^2})/2\), \(E(z)=\sum_i n_iG_i r_i(z)\).
+\stepid{a} The minimum \(D_*=D_0-kd-\delta n_2\) gives cost \(e(Q)=g\|Y\|_F^2+\delta(n_2-\|P_2X\|_F^2)\).
+There is a unique \(z>0\) with \(E(z)=e\) for \(0<e<E(0)\).
+
+
+\stepid{b} Use that price, \(z=0\) for \(e\ge E(0)\), and \(r_i=0\) at \(e=0\). Over all frames with \(e(Q)\le e\), the endpoints are
+\[
+ U_\pm(e)=\gamma d\pm 2\sum_i n_i\omega_i\sqrt{r_i(1-r_i)} .
+\]
+Each is attained by one frame. For \(m_2<d\) the saturated gain is \(d\omega_2-(d-m_2)(\omega_2-\omega_1)\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:G5.2}
+\noindent\textit{(a)}\quad Every row has squared length at most one, since \(QQ^\top\) is a
+projection. Also \(\|X\|_F^2+\|Y\|_F^2=d\), so
+\(\|P_2X\|_F^2\le n_2\). Expanding the trace and using \(n_i\)
+distinct upper axes per block to attain equality gives
+\[
+ D_*=D_0-kd-\delta n_2,\qquad
+ e(Q)=D-D_*=g\|Y\|_F^2+\delta(n_2-\|P_2X\|_F^2).
+\]
+Put \(G_i=g+b_i\). For a price \(z\ge0\), define
+\[
+ \Gamma_i=(z^2G_i^2+4\omega_i^2)^{1/2},\quad
+ r_i=\tfrac12(1-zG_i/\Gamma_i),\quad E(z)=\sum_i n_i G_i r_i .
+\]
+Each \(r_i'=-2G_i\omega_i^2/\Gamma_i^3<0\), and at least one
+\(n_i\) is positive. Thus \(E\) decreases continuously from
+\(e_s=\sum_i n_iG_i/2\) to zero in the limit. For \(0<e<e_s\)
+there is exactly one positive price with \(E(z)=e\). Use price zero
+above saturation, and take the limit \(r_i=0\) at zero budget.
+
+\noindent\textit{(b)}\quad Fix \(\sigma=\pm1\). To bound \(\sigma(U-\gamma d)-ze(Q)\),
+first add \(z\delta n_2\). The resulting quadratic form has one
+matrix per physical pair,
+\[
+ \begin{pmatrix}zb_i&\sigma\omega_i\\ \sigma\omega_i&-zg\end{pmatrix},
+ \qquad \lambda_i^\pm=\tfrac12(z(b_i-g)\pm\Gamma_i).
+\]
+The upper eigenvector is \((c_i,\sigma s_i)\), where
+\(c_i=\sqrt{1-r_i}\), \(s_i=\sqrt{r_i}\). Indeed
+\(\Gamma_i c_i s_i=\omega_i\) and
+\(\Gamma_i(c_i^2-s_i^2)=zG_i\). Both lower eigenvalues are negative,
+both upper ones positive, and \(\lambda_2^+>\lambda_1^+\).
+In this rotated basis the diagonal of \(QQ^\top\) belongs to
+\([0,1]\) and sums to \(d\). Moving mass from a lower coefficient to
+a higher one until the latter is full can only raise the trace.
+Consequently every mixed frame satisfies
+\[
+ \sigma(U-\gamma d)-ze(Q)\le\sum_i n_i\lambda_i^+-z\delta n_2 .
+\]
+Select orthonormal \(v\)'s in each block, using \(n_i\) in block
+\(i\), and make each column \((c_iv,\sigma s_iv)\). This frame
+simultaneously saturates the trace bound and has cost \(E(z)\).
+For every \(e>0\) our choice gives \(E(z)\le e\) and \(zE(z)=ze\),
+so the priced bound is tight on the constrained set. At zero budget
+\(g>0\) forces \(Y=0\). Altogether
+\[
+ U_\pm(e)=\gamma d\ \pm 2\sum_i n_i\omega_i\sqrt{r_i(1-r_i)} .
+\]
+Each endpoint uses one frame. If \(m_2<d\), the saturated gain is
+\(d\omega_1+m_2(\omega_2-\omega_1)\), strictly below \(d\omega_2\)
+by \((d-m_2)(\omega_2-\omega_1)\). Empty blocks cause no exception.
+\end{proof}
+\returnlink{G5.2}{\hyperref[sec:aux]{Main text, p.~\pageref*{sec:aux}}}
+
+\entry{G5.3}{Branch selection and the critical window}
+Keep the last model, now with \(1\le d=m_1\le m_2\),
+\(\gamma>\omega_2\), \(T=tI+O_\alpha\),
+\(0<\alpha_2<\alpha_1<\min(t,1-t)\), and \(\tau>0\).
+Minimizing \(J=D+\tau S\) is equivalent to maximizing
+\[
+ \begin{split}
+ Z&=Q^\top O_\alpha Q,\qquad
+ \Phi=D_0-kd+\tau d(1-t^2)-J\\
+ &=\delta\|P_2X\|_F^2-g\|Y\|_F^2+
+       2\tau t\tr Z+\tau\tr Z^2 .
+ \end{split}
+\]
+In particular \(D_*=D_0-d(k+\delta)\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:G5.3}
+Let \(M_i=\max_{0\le r\le1}\{b_i-(g+b_i)r+4\tau t\alpha_i\sqrt{r(1-r)}+4\tau\alpha_i^2r(1-r)\}\).
+Set \(w_i=2t\alpha_i/g,\ h_i=gw_i^2,\ \lambda_*=h_1-h_2,\ \mu_*=4(\alpha_1^2 w_1^2-\alpha_2^2 w_2^2)\).
+\stepid{a} The maximum of \(\Phi\) is \(d\max_i M_i\). Up to a right rotation, each optimal column uses one maximizing block and its unique optimal tilt. Block two wins precisely above a unique crossing
+\(\delta_c(\tau)=\lambda_*\tau^2+\mu_*\tau^3+O(\tau^4)\) as \(\tau\downarrow0\). At the crossing every integer split is optimal.
+
+
+\stepid{b} Hold other parameters fixed as \(\delta/\tau^2\to\lambda<\infty\), \(\tau\downarrow0\). At regret \(o(\tau^2)\), \(q_\tau=\|P_2X\|_F^2/d\) tends to zero below \(\lambda_*\) and one above it. At equality every \(q\in[0,1]\) is a possible limit. Along \(q_\tau\to q\),
+\[
+ \begin{aligned}
+ e(Q)/(d\tau^2)&\to H=h_1(1-q)+h_2q+\lambda(1-q),\\
+ \frac{U-\gamma d}{U_+(e(Q))-\gamma d}&\to
+ \frac{\omega_1\sqrt{h_1}(1-q)+\omega_2\sqrt{h_2}q}{\omega_2\sqrt H}.
+ \end{aligned}
+\]
+
+
+\stepid{c} For \(\delta=\lambda_*\tau^2+\mu\tau^3+o(\tau^3)\), regret \(o(\tau^3)\) forces \(q_\tau\to0\) if \(\mu<\mu_*\) and \(q_\tau\to1\) if \(\mu>\mu_*\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:G5.3}
+\noindent\textit{(a)}\quad Right rotate the columns to diagonalize the symmetric \(Z\).
+In any column write a nonzero pair as \(\sqrt{u}(x,y)\),
+\(x^2+y^2=1\), so the masses \(u\) sum to one. Its contribution
+to the diagonal entry of \(Z\) is \(2u\alpha_i xy\).
+Convexity of the square bounds the column score by the mass average of
+\[
+ F_i(x,y)=b_i x^2-gy^2+4\tau t\alpha_i xy+4\tau\alpha_i^2x^2y^2 .
+\]
+Equality requires the numbers \(2\alpha_i xy\) to coincide wherever
+the mass is positive. At \(r=y^2\), the best signs agree and the score is
+\[
+ f_i(r)=b_i-(g+b_i)r+
+   4\tau t\alpha_i\sqrt{r(1-r)}+4\tau\alpha_i^2r(1-r).
+\]
+It is strictly concave since both nonlinear summands are strictly
+concave. Its derivative decreases from positive infinity to
+\(-(g+b_i)\) at \(1/2\). Let \(r_i\in(0,1/2)\) be its unique
+maximizer and \(M_i=f_i(r_i)\). Throughout the open half interval
+\(f_1'>f_2'\), hence \(r_1>r_2\). The optimal values of
+\(2\alpha_i xy\) differ strictly. Even in a tie the equality
+condition forbids a single rotated column from using both blocks.
+The full maximum is \(d\max_i M_i\), attained by orthonormal
+directions \(v\) in a winning block paired as
+\((\sqrt{1-r_i}\,v,\sqrt{r_i}\,v)\). All maximizers have this form
+up to a right rotation, with arbitrary integer splits in a tie.
+Orthogonality within a block follows by taking the inner product of
+two such columns.
+
+At zero bias the larger \(\alpha_1\) wins by evaluation at the
+second optimum. Increasing \(\delta\) by \(h>0\) increases \(M_2\)
+by between \(h/2\) and \(h\), by testing the old and new optimizers.
+Thus there is exactly one positive crossing \(\delta_c(\tau)\).
+To locate it, put \(s=\sqrt r\). For \(b_i=O(\tau^2)\), uniform
+convergence to \(-gs^2\) forces \(s\to0\). The stationary equation
+\[
+ -2(g+b_i)s+4\tau t\alpha_i(1-2s^2)/\sqrt{1-s^2}
+      +8\tau\alpha_i^2s(1-2s^2)=0
+\]
+has derivative \(-2g\) in \(s\) at the origin. Implicit
+differentiation gives \(s=w_i\tau+O(\tau^2)\),
+\(w_i=2t\alpha_i/g\). Completing the square in
+\(-gs^2+4\tau t\alpha_i s\) costs only \(O(\tau^4)\) on replacing
+\(s\) by \(w_i\tau\). The terms \(b_i s^2,\tau s^3,\tau s^4\)
+are all \(O(\tau^4)\). Thus
+\[
+ M_i=b_i+h_i\tau^2+j_i\tau^3+O(\tau^4),\quad
+ h_i=gw_i^2,\qquad j_i=4\alpha_i^2w_i^2 .
+\]
+First apply this at zero bias. The increment bound then gives
+\(\delta_c=O(\tau^2)\), so the expansion applies at the crossing:
+\[
+ \delta_c=\lambda_*\tau^2+\mu_*\tau^3+O(\tau^4),\quad
+ \lambda_*=h_1-h_2,\quad \mu_*=16t^2(\alpha_1^4-\alpha_2^4)/g^2 .
+\]
+
+\noindent\textit{(b)}\quad Assume \(\delta/\tau^2\to\lambda<\infty\), \(\tau\downarrow0\),
+with all other parameters fixed. The following argument also covers
+\hyperref[full:G5.5]{G5.5} with \(m=n_2<d=m_1\). Write \(m=n_2,\ b=m/d\),
+\(X_i=\|P_iX\|_F^2,\ Y_i=\|P_iY\|_F^2,\ Y_0=Y_1+Y_2\), and
+\(A_i=\langle P_iX,P_iY\rangle_F\). We must allow every frame
+within \(o(\tau^2)\) of the optimum. Define
+\(R=\sum_i\|P_iY-\tau w_iP_iX\|_F^2\).
+Using \(\tr Z=2\sum_i\alpha_i A_i\) and \(X_1+X_2=d-Y_0\),
+completion of squares gives the identity
+\[
+ \Phi=dh_1\tau^2+(\delta-\lambda_*\tau^2)X_2
+             -gR-h_1\tau^2Y_0+\tau\tr Z^2 .
+\]
+Because \(\|X\|_{\rm op}\le1\), the two transposed terms in \(Z\)
+give \(\tr Z^2\le4\alpha_1^2 Y_0\).
+Also \(Y_0\le2R+2\tau^2d(w_1^2+w_2^2)\). For
+\(16\tau\alpha_1^2\le g\) we therefore have uniformly
+\[
+ \Phi/\tau^2+gR/(2\tau^2)
+ \le dh_1+(\delta/\tau^2-\lambda_*)X_2+
+   8\tau\alpha_1^2d(w_1^2+w_2^2).
+\]
+To test every limiting mass, let \(W_0\) select \(m\) coordinates
+of \(\mathbb R^d\), and \(0\le v\le1\). Set
+\(C_1=I+(\sqrt{1-v}-1)W_0^\top W_0,\ C_2=\sqrt v\,W_0\),
+padding the second block with zeros if needed. The sum of their
+column Grams is \(I\), since \(W_0^\top W_0\) is a projection.
+Install block \(i\) as
+\([C_i;\tau w_i C_i]/\sqrt{1+\tau^2 w_i^2}\). Then \(R=0\),
+\(Y_0=O(\tau^2)\), \(X_2=vm/(1+\tau^2w_2^2)\), and the scaled
+score tends to \(dh_1+(\lambda-\lambda_*)vm\).
+Taking a maximizing \(v\) in the lower bound and comparing the
+uniform upper bound proves that both nonnegative losses
+\[
+ \frac{gR}{2\tau^2},\qquad
+ (\lambda-\lambda_*)(vm-X_2)
+\]
+tend to zero for every allowed near optimizer. In particular
+\(q_\tau=X_2/d\) tends to zero below the crossing and to \(b\)
+above it. At equality every \(q\in[0,b]\) is realized by the
+displayed construction with \(v=q/b\) when \(b>0\).
+
+Now \(Y_0=O(\tau^2)\) and
+\(|A_i-\tau w_i X_i|^2\le X_iR\). Hence
+\(A_i/\tau=w_iX_i+o(1)\), and expansion of the individual squares
+in \(R\) gives \(Y_i/\tau^2=w_i^2 X_i+o(1)\).
+Along \(q_\tau\to q\) this yields
+\[
+ \begin{aligned}
+ e(Q)/(d\tau^2)&\longrightarrow H=h_1(1-q)+h_2q+\lambda(b-q)>0,\\
+ (U-\gamma d)/(2d\tau)&\longrightarrow
+ \omega_1w_1(1-q)+\omega_2w_2q .
+ \end{aligned}
+\]
+For clarity, compute the best attainable gain on the same budget.
+Let \(T_0=(d-m)\omega_1^2+m\omega_2^2=dW^2\) and
+\(r_-=\sqrt{e/((g+\delta)T_0)}\). Cauchy--Schwarz and
+\(\sum\omega_i^2X_i\le T_0\) give the upper bound below. For the
+lower one take \(n_i\) distinct axes per block with lower amplitudes
+\(r_-\omega_i\). Their cost is at most \(e\), and
+\(\sqrt{1-x}\ge1-x\) for \(0\le x\le1\), so for small \(e>0\)
+\[
+ 2T_0r_-(1-r_-^2\omega_2^2)\le U_+(e)-\gamma d
+ \le 2\sqrt{eT_0/g}.
+\]
+At the paid cost the bounds are asymptotically equal and positive.
+Dividing the response by this gain gives the limit
+\[
+ \frac{\omega_1\sqrt{h_1}(1-q)+\omega_2\sqrt{h_2}q}{W\sqrt H}.
+\]
+For the present full capacity \(b=1\), \(p_\tau=X_1/d\to p=1-q\)
+on that subsequence. Below the crossing the efficiency is
+\((\omega_1/\omega_2)\sqrt{h_1/(h_1+\lambda)}\), above it the
+efficiency is one. At equality use the displayed formula for each
+subsequence.
+
+\noindent\textit{(c)}\quad If \(\delta=\lambda_*\tau^2+\mu\tau^3+o(\tau^3)\), the score gap
+\(M_2-M_1=(\mu-\mu_*)\tau^3+o(\tau^3)\).
+The mass average in part (a) charges each unit of losing block mass
+at least \(|M_2-M_1|\). Thus objective error \(o(\tau^3)\)
+forces the losing mass to vanish when \(\mu\ne\mu_*\).
+Since \(Y_0\to0\), \(p_\tau\to1\) below this threshold and zero
+above it. At exact bias \(\lambda_*\tau^2\), positivity of
+\(\mu_*\) makes block one the eventual exact winner. A further tie
+requires the actual crossing for exact selection. Part (b)'s mixed
+witnesses assert only second-order accuracy.
+\end{proof}
+\returnlink{G5.3}{\hyperref[sec:aux]{Main text, p.~\pageref*{sec:aux}}}
+
+\entry{G5.4}{Writing a subspace and refitting the backbone}
+Fix centered square-integrable targets \(F,L\) and two outputs
+\(h,h'\in\mathbb R^p\) of one frozen nonlinear backbone, centered
+with identity covariances. Set \(M=\mathbb E hF^\top\),
+\(N=\mathbb E hL^\top,\ T=\mathbb E hh'^\top\).
+Write \(W=R+AZ\) with \(A\) of size \(p\times l\),
+\(Z\) of size \(l\times d\), \(1\le d<p\), and normalize full rank
+weights by \(Q=W(W^\top W)^{-1/2}\).
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:G5.4}
+\stepid{a} With \(A\) of full row rank, every rank-\(d\) projector within operator distance one (strictly) of a realized \(P_0\) admits a smooth local choice of \(Z\) realizing it. The three risks agree locally with the projector formulas for \(K=MM^\top,C=NN^\top,T\), hence so do their first and second variations. A frozen leaky ReLU can realize the law of \hyperref[full:G5.1]{G5.1}. Rank restrictions can prevent this conclusion.
+
+
+\stepid{b} In local coordinates \((x,z)\), assume \(D\in C^2,\ S,U\in C^1,\ D_z=0,\ D_{zz}\succ0\). Along the local primary minimizing branch \(z(x)\), for \(B=S,U\),
+\[
+ \bar D_{xx}=D_{xx}-D_{xz}D_{zz}^{-1}D_{zx},\qquad
+ \bar B_x=B_x-B_zD_{zz}^{-1}D_{zx}.
+\]
+At fixed \(x\), local joint minimization instead moves \(z\) by \(-\tau D_{zz}^{-1}\nabla_z S+o(\tau)\) and lowers the joint value by \(\tau^2\nabla_z S^\top D_{zz}^{-1}\nabla_z S/2+o(\tau^2)\).
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:G5.4}
+\noindent\textit{(a)}\quad Suppose \(A\) has full row rank. Fix any \(Z_0\) with full rank
+\(W_0\), let \(P_0\) project onto its range and choose a right inverse
+\(B\) of \(A\). For every rank \(d\) orthogonal projector \(P\) with
+\(\|P-P_0\|_{\rm op}<1\), put
+\[
+ Z(P)=Z_0+B(PW_0-W_0).
+\]
+Then \(Z(P_0)=Z_0\) and \(W(P)=PW_0\). For \(v\ne0\),
+\(\|PW_0v-W_0v\|\le\|P-P_0\|_{\rm op}\|W_0v\|<\|W_0v\|\).
+Hence \(PW_0\) has rank \(d\) and spans the prescribed range.
+The positive root of a positive definite Gram matrix depends smoothly
+on its entries. Indeed the derivative of \(Y\mapsto Y^2\) on
+symmetric matrices multiplies entry \(ij\) in the eigenbasis by
+\(\lambda_i(Y)+\lambda_j(Y)>0\), so the inverse function theorem
+applies. Thus \(QQ^\top=P\) smoothly. Fitting
+\(Q^\top[M,N,TQ]\) by \hyperref[full:G5.1]{G5.1}(b) yields
+\[
+ \begin{aligned}
+ D&=\mathbb E\|F\|^2-\tr(PMM^\top),\quad U=\tr(PNN^\top),\\
+ S&=d-\|Q^\top TQ\|_F^2=d-\tr(PT^\top PT).
+ \end{aligned}
+\]
+These identities hold on a neighborhood. Differentiating along any
+smooth projector path preserves the first and second variations,
+using one shared layer throughout.
+
+For a nonlinear realization take a coordinatewise leaky ReLU with
+slope \(0<\kappa<1\) on \(x<0\) and one elsewhere. Pull both feature
+vectors back to inputs by dividing their negative coordinates by
+\(\kappa\). With \(A=I,R=0\), the forward law is exactly \hyperref[full:G5.1]{G5.1}.
+For \(\delta=0\), the base frames \([X;0]\) move within \(E\)
+at zero primary cost. Along a normal perturbation
+\([X;sN_0](I+s^2N_0^\top N_0)^{-1/2}\), the lower energy is
+\(s^2\|N_0\|_F^2+O(s^4)\). Differentiating the cross terms
+gives the normal Hessian \(2gI\), task gradient \(2\operatorname{diag}
+(\omega_i I)X\), and negative auxiliary gradient
+\(4t\operatorname{diag}(\alpha_i I)X\).
+With \(d=1,\ R=e_1,\ \operatorname{ran}A=\mathbb Re_1\)
+every nonzero weight spans the same line. No small nonzero tilt
+toward \(e_2\) can be written. Subtracting the mean across channels
+also causes a structural obstruction. Multiplication by
+\(I-\mathbf 1\mathbf 1^\top/d\) confines the output to a hyperplane
+of dimension \(d-1\), precluding full whitening there.
+
+\noindent\textit{(b)}\quad After unfreezing, let \(x\) be a local projector coordinate and
+\(z\) the other free coordinates. Suppose the refitted \(D\) is \(C^2\)
+and \(S,U\) are \(C^1\). At \(D_z=0\), \(D_{zz}\succ0\), the
+implicit function theorem gives a \(C^1\) local minimizing branch
+\(z(x)\). Differentiating stationarity gives
+\(z'=-D_{zz}^{-1}D_{zx}\). Since \(\bar D_x=D_x\) on this branch,
+a single further derivative and the chain rule for \(B=S,U\) give
+\[
+ \bar D_{xx}=D_{xx}-D_{xz}D_{zz}^{-1}D_{zx},\quad
+ \bar B_x=B_x-B_zD_{zz}^{-1}D_{zx}.
+\]
+No second derivative of \(z(x)\) is needed. At fixed \(x\), minimize
+\(D+\tau S\) on a sufficiently small closed ball about \(z(x)\).
+Quadratic growth of \(D\) and local Lipschitz continuity of \(S\)
+bound the displacement \(v\) by \(c\|v\|^2\le \tau C\|v\|\).
+Thus \(v=O(\tau)\) and the minimizer is interior. Stationarity then
+gives \(v=-\tau D_{zz}^{-1}\nabla_z S+o(\tau)\).
+Taylor expansion lowers the value relative to the branch by
+\(\tau^2\nabla_z S^\top D_{zz}^{-1}\nabla_z S/2+o(\tau^2)\).
+For instance \(D=(x^2+z^2)/2,\ S=C-z,\ U=z\) on a small box
+gives \(z=0\) on the primary branch but \(z=\tau\) at the joint
+minimum. This reduction alone cannot certify a global optimum.
+\end{proof}
+\returnlink{G5.4}{\hyperref[sec:aux]{Main text, p.~\pageref*{sec:aux}}}
+
+\entry{G5.5}{Exact capacity of the smaller block}
+Use the scores and signs of \hyperref[full:G5.3]{G5.3}, now with \(0<m=m_2<d=m_1\).
+By \hyperref[full:G5.2]{G5.2},
+\(D_*=D_0-kd-\delta m\) and
+\(e=g\|Y\|_F^2+\delta(m-\|P_2X\|_F^2)\).
+Set \(\Delta=M_2-M_1\). A trace count on the entire second block
+would allow \(\min(2m,d)\) directions. The exact count in the
+maximized score is only \(m\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:G5.5}
+\stepid{a} For every \(\tau>0,\delta\ge0\), over all orthonormal frames,
+\[
+ \max_Q\Phi=dM_1+m(M_2-M_1)_+ .
+\]
+
+
+\stepid{b} In the regime of \hyperref[full:G5.3]{G5.3}(b) with \(b=m/d\), \(q_\tau\) tends to zero below \(\lambda_*\), to \(b\) above it, and admits every limit in \([0,b]\) at equality. Along any subsequence with limit \(q\),
+\[
+ \begin{aligned}
+ e/(d\tau^2)&\to H=h_1(1-q)+h_2q+\lambda(b-q),\\
+ \frac{U-\gamma d}{U_+(e)-\gamma d}&\to
+ \frac{\omega_1\sqrt{h_1}(1-q)+\omega_2\sqrt{h_2}q}
+ {\sqrt{(1-b)\omega_1^2+b\omega_2^2}\sqrt H}.
+ \end{aligned}
+\]
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:G5.5}
+\noindent\textit{(a)}\quad Group both halves of block one into rows \(U_0\), and of block
+two into \(V_0\). Their column Grams sum to \(I\). Write
+\(u=\alpha_1,\ a=\alpha_2,\ O_1=uA_1,\ O_2=aA_2\), where \(A_i\)
+interchanges upper and lower halves. Let
+\(K_i=\operatorname{diag}(b_i I,-gI)\).
+For each block write \(v=\alpha_i,\ B=b_i\) temporarily. At its
+maximizing unit pair \((c,s)\), \(c>s>0\), differentiation gives
+\[
+ (g+B)cs=2\tau v(t+2vcs)(c^2-s^2).
+\]
+Set \(z=2vcs\), \(\Lambda^2=(g+B)^2+16\tau^2v^2(t+z)^2\).
+Normalizing the positive vector with entries \(g+B,4\tau v(t+z)\)
+gives \((c^2-s^2,2cs)\). Therefore
+\(\Lambda(c^2-s^2)=g+B,\ \Lambda cs=2\tau v(t+z)\).
+For any unit pair \((x,y)\), replace \(\tau(2vxy)^2\) by its
+tangent at \(z\). The resulting quadratic form has eigenvectors
+\((c,s),(-s,c)\) with eigenvalue gap \(\Lambda\).
+Since \(xy-cs=(cx-sy)(cy-sx)\), restoring the square gives
+\[
+ M_i-F_i(x,y)=
+ [\Lambda-4\tau v^2(cx-sy)^2](cy-sx)^2 .
+\]
+Here \((\Lambda-4\tau v^2)z=4\tau v^2t\) and \(0<z\le v\).
+This identity applies also to competitors with opposite signs.
+
+From here \(c,s,z,\Lambda\) refer to block two. Put
+\[
+ P=\begin{pmatrix}c^2I&csI\\csI&s^2I\end{pmatrix},\qquad
+ \ell=-g-\Lambda s^2 .
+\]
+This projection has rank \(m\). Multiplication gives
+\[
+ K_2+2\tau(t+z)O_2=\ell I+\Lambda P,\quad
+ M_2+\tau z^2=\ell+\Lambda,\quad PO_2P=zP .
+\]
+If \(\Delta\le\Lambda-4\tau a^2\), the loss identity implies
+\(F_2(x,y)\le M_1+\Delta(cx+sy)^2\), even for negative \(\Delta\).
+Apply the mass averaging of \hyperref[full:G5.3]{G5.3}(a) to arbitrary columns after
+diagonalizing \(Z\). With \(S_0=V_0V_0^\top\preceq I\) this gives
+\[
+ \Phi\le dM_1+\Delta\tr(PS_0)\le dM_1+m\Delta_+ .
+\]
+For later use define
+\[
+ \mathcal F_i(R)=\tr(K_iR)+
+       \tau[2t\tr(O_iR)+\tr(O_iRO_iR)] .
+\]
+Applying the same column argument with both operators on block two
+set to zero bounds \(\mathcal F_1(U_0U_0^\top)\) by
+\(M_1\tr(U_0U_0^\top)\). Here the zero block contributes zero
+even when it has positive column mass.
+
+\paragraph{The large-gap case.}
+Now \(\Delta>\Lambda-4\tau a^2>0\). The preceding bound for a
+single pair can fail. We use orthogonality across columns.
+Let \(R=U_0U_0^\top,\ H=U_0V_0^\top,\ E=S_0-P\), and set
+\[
+ X_0=m-\tr(PS_0),\quad Y_0=\tr S_0-\tr(PS_0),\quad
+ l=\|H\|_F^2,\quad l_P=\|HP\|_F^2 .
+\]
+Both deficits are nonnegative. The full row Gram is a projection,
+so \(H^\top H=S_0-S_0^2\). Taking traces gives
+\(X_0-l_P=\|(I-S_0)P\|_F^2\ge0\) and
+\(\|E\|_F^2+l=X_0+Y_0\). Expanding the full square yields
+\[
+ \Phi=\mathcal F_1(R)+\mathcal F_2(S_0)
+        +2\tau\tr(O_1HO_2H^\top).
+\]
+Direct multiplication gives
+\(O_2P+PO_2=O_2+zI\) and
+\(O_2PO_2=zO_2+a^2(I-P)\).
+The second term on the right survives differentiation.
+Consequently the derivative matrix of \(\mathcal F_2\) at \(P\) is
+\(\ell I+\Lambda P+2\tau a^2(I-P)\).
+Put \(B_0=M_1-\ell-2\tau a^2\). Taking the trace against \(E\),
+using \(\tr(PE)=-X_0\), and keeping the full quadratic remainder gives
+\[
+ \begin{aligned}
+ \mathcal F_2(S_0)={}&mM_2+M_1(\tr S_0-m)
+       -(\Delta+\tau z^2)X_0-B_0Y_0\\
+       &+\tau\tr(O_2 E O_2 E).
+ \end{aligned}
+\]
+The last term is at most \(\tau a^2\|E\|_F^2\) by orthogonality of
+\(A_2\) and Cauchy--Schwarz. For the mixed term use the first
+identity for \(P\), transpose symmetry, and the Frobenius pairing:
+\[
+ \tr(O_1HO_2H^\top)
+ =u[2a\langle A_1HA_2,HP\rangle_F-z\langle A_1H,H\rangle_F].
+\]
+Completing a square gives
+\(2\langle L,N\rangle_F\le\|L\|_F^2/3+3\|N\|_F^2\).
+Since \(l_P\le X_0\), twice \(\tau\) times this mixed trace is at
+most \(6\tau uaX_0+2\tau u(z+a/3)l\).
+
+\paragraph{Absorbing the error terms.}
+Testing the equal pair on block one gives
+\(M_1+g\ge g/2+2\tau tu+\tau u^2\ge3\tau u^2\).
+Also \(\Lambda s^2=\tau(t+z)z+\Lambda s^4\), whence
+\[
+ B_0\ge\tau(3u^2-2a^2+uz+z^2)\ge\tau a^2 .
+\]
+Subtracting \(2\tau u(z+a/3)\) leaves at least
+\(\tau[(z-u/2)^2+11u^2/4-2a^2-2ua/3]\ge\tau u^2/12\).
+The large-gap assumption and \(M_2+\tau z^2=\ell+\Lambda\)
+also imply \(B_0+\tau z^2<2\tau a^2\).
+If \(2z\ge a\), the lower bound would give
+\(3u^2+uz+2z^2\ge4a^2\), a contradiction. Thus \(2z<a\), and
+\(\Delta>\Lambda-4\tau a^2=4\tau ta^2/z>8\tau ua\).
+As \(B_0<2\tau a^2\le2\tau ua\), it follows that \(B_0+6\tau ua\le\Delta+\tau z^2\).
+Combining these three checks bounds the two error terms above by
+\[
+ B_0(\|E\|_F^2+l)+6\tau uaX_0
+ \le(\Delta+\tau z^2)X_0+B_0Y_0 .
+\]
+Since \(\tr R+\tr S_0=d\), this proves the same upper bound for
+large gaps. To achieve it, use \(m\) distinct optimal pairs from
+block two and \(d-m\) from block one if \(\Delta>0\). Otherwise
+use \(d\) optimal pairs from block one. All columns have disjoint
+physical supports and unit length. Hence over \emph{all} frames
+\[
+ \max_Q\Phi=dM_1+m(M_2-M_1)_+ .
+\]
+This also implies the weaker estimate with \(\min(2m,d)\).
+
+\noindent\textit{(b)}\quad The small-weight calculation in \hyperref[full:G5.3]{G5.3}(b) used only \(m=n_2\), the
+row bound \(X_2\le m\), and an isometric coordinate selection on
+\(m\) rows. All hold here with \(0<m<d\). Thus at accuracy
+\(o(\tau^2)\) and \(\delta/\tau^2\to\lambda\), \(q_\tau=X_2/d\)
+tends to zero or \(b=m/d\) on the two strict sides. At equality
+every \(q\in[0,b]\) is realized by taking \(v=q/b\).
+For any limiting \(q\), substituting the actual number of pairs in
+the two-sided opportunity bounds gives
+\[
+ \begin{aligned}
+ H&=h_1(1-q)+h_2q+\lambda(b-q),\qquad e/(d\tau^2)\to H,\\
+ \frac{U-\gamma d}{U_+(e)-\gamma d}
+ &\longrightarrow
+ \frac{\omega_1\sqrt{h_1}(1-q)+\omega_2\sqrt{h_2}q}
+ {\sqrt{(1-b)\omega_1^2+b\omega_2^2}\sqrt H}.
+ \end{aligned}
+\]
+The denominator is eventually positive by the lower witness and
+\(H>0\). At \(\delta=0\), \(q\to0\) and the limit is
+\(\omega_1/\sqrt{(1-b)\omega_1^2+b\omega_2^2}>\omega_1/\omega_2\).
+Using the full-capacity opportunity would give the wrong efficiency.
+These limits keep dimension fixed. Even a correct static optimum
+does not determine which branch random initialization will reach.
+\end{proof}
+\returnlink{G5.5}{\hyperref[sec:aux]{Main text, p.~\pageref*{sec:aux}}}
+

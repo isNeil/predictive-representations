@@ -1,0 +1,121 @@
+\section{Can one representation meet all the thresholds?}
+\label{sec:joint}
+
+Let \(m_i(P)=b_i+\tr(PA_i)\) be a finite nonempty collection of
+normalized margins, with \(A_i\) real symmetric. Count an independent
+prediction constraint as one of the rows. The same rank-\(d\)
+orthogonal projector must satisfy them all. On the relaxed set
+\(\mathcal X_d=\{0\preceq X\preceq I,\tr X=d\}\), the best weakest
+margin is
+\begin{equation}\label{eq:game}
+ \max_{X\in\mathcal X_d}\min_i m_i(X)
+ =\min_{w_i\ge0,\ \sum_iw_i=1}
+   \left\{\sum_iw_i b_i+s_d\left(\sum_iw_i A_i\right)\right\}.
+\end{equation}
+For a direct proof, shift all margins by a level above the left side.
+The compact convex image misses the nonnegative orthant. At its
+closest point \(z\) to that orthant, \(w=(-z)_+\ne0\) satisfies
+\(w^\top y\le w^\top z=-\|w\|^2\) for every image point \(y\),
+by differentiating squared distance along segments. Normalize \(w\),
+lower the level to the optimum and use compactness of the simplex.
+The reverse inequality follows by averaging. Spectral filling
+evaluates the support function. A negative value excludes every real
+projector, regardless of the number of rows.
+
+\subsection{Why two rows can be recovered}
+
+\begin{theorem}[Two scores on one real subspace]
+For every \(X\in\mathcal X_d\) and two symmetric score matrices
+there is a real rank-\(d\) projector whose two scores are each at
+least those of \(X\).
+\end{theorem}
+
+\begin{proof}
+In the relaxed image choose a point dominating the given pair that
+maximizes the sum among all such points. No simultaneous strict
+improvement is possible. A supporting normal with nonnegative
+coordinates exists by separation from the open positive quadrant
+translated to this point. For the corresponding weighted matrix
+every relaxed optimizer is identity above its eigenvalue cutoff,
+zero below, with a positive contraction of integer trace on the tie.
+This follows by spectral filling and positivity of both \(X\) and
+\(I-X\) on saturated diagonal coordinates.
+
+On the tie, choose a rank equal to the remaining trace. The score
+of a single linear functional on real projectors of this rank fills
+the interval between its bottom and top spectral sums. The endpoints
+are eigenframes and a continuous curve joins their subspaces by plane
+rotations. The relaxed score lies in the same interval. Match one
+score whose companion has nonzero weight. The support equality
+fixes the other. Zero or full remaining rank is automatic.
+\end{proof}
+
+\subsection{A third requirement changes the price}
+
+Take the three unit directions at angles \(0,\pi/3,2\pi/3\) in the
+real plane. Score each by captured squared length. The best weakest
+score of a line is \(1/4\). Indeed one direction is within \(\pi/6\)
+of the perpendicular to any line, and taking the line through the
+first direction attains the bound. The matrix \(I/2\) achieves \(1/2\)
+on each row, optimal by averaging the three outer products. A full
+plane gives one. The distinction persists for every common threshold
+strictly between \(1/4\) and \(1/2\).
+
+Now regard the first direction as the prediction objective with cost
+\(1-x\), where \(x=P_{11}\), and require both other scores to be at
+least \(1/2\). Writing \(z=P_{12}\), the requirements reduce to
+\[
+ 1-2x\ge2\sqrt3\,|z|.
+\]
+The relaxation attains cost \(1/2\). A single line additionally obeys
+\(z^2=x(1-x)\), so \(x\le(2-\sqrt3)/4\). Equality is feasible with
+\(z=1/4\), yielding the exact minimum cost \((2+\sqrt3)/4\).
+A randomized mixture with the stated mean scores gives no realization
+of the relaxed budget. This calculation counts two downstream tasks
+and one independent prediction requirement.
+
+\subsection{What a fixed architecture can actually write}
+
+In a residualized feature dictionary, let the output columns be
+\(V+RL\) with \(k\) slots, free real \(L\), and a fixed skip \(V\).
+Write \(\mathcal D=\operatorname{ran}V+\operatorname{ran}R\).
+Take a quotient \(q\) with kernel \(\operatorname{ran}R\).
+A subspace \(S\subseteq\mathcal D\) is exactly writable iff
+\[
+ qS=q\mathcal D,\qquad \dim q\mathcal D\le\dim S\le k .
+\]
+Necessity follows by applying \(q\). For sufficiency split the slot
+domain into \(\ker(qV)\) and a complement. Map the complement onto
+a lift of \(qS\) in \(S\) with the prescribed quotient. Map the kernel
+onto \(S\cap\ker q\), possible by the dimension inequalities. The
+resulting map differs from \(V\) by columns in \(\operatorname{ran}R\),
+so each difference has a preimage. This construction writes one
+model and leaves all refitted heads on the same space.
+
+A single desired column may misstate the cost of a task. Let
+\(R=e_1,V=e_2\) with one slot. The column \(e_1\) alone is unavailable,
+even up to nonzero scaling. Yet \((e_1+e_2)/\sqrt2\) captures half
+the energy of \(e_1\). For a white input and the task of predicting
+its first coordinate, the fitted risk from \(w e_1+e_2\) is
+\(1/(1+w^2)\). A norm bound \(|w|\le C\) gives minimum
+\(1/(1+C^2)\). Removing it leaves an unattained zero infimum.
+
+\subsection{A task prior answers a different question}
+
+For a \(p\)-dimensional isometric task family, draw a projector of
+rank at most \(d\) before seeing the task direction. Suppose
+\(0<d<p\) and the tolerated squared error is \(0<\delta<1\).
+For a uniform unit direction, the captured fraction of a fixed
+\(d\)-plane in this space has the law of \(X/(X+Y)\) for independent
+chi-squares of \(d,p-d\) degrees. This follows by normalizing an
+isotropic Gaussian and splitting the coordinates. Write \(q_\delta\)
+for the probability that the fraction is at least \(1-\delta\).
+An arbitrary projector compresses to a positive contraction of rank
+at most \(d\), dominated by a task-space plane. Averaging over tasks
+and interchanging the integrals bounds the worst fixed direction's
+success probability by \(q_\delta\). A uniform random plane makes
+every fixed direction attain the bound by rotation invariance.
+
+Every realized plane still misses some direction entirely. The order
+of the random draw and the task quantifier accounts for the difference.
+A prior over tasks by itself supplies no prior over trained encoders.

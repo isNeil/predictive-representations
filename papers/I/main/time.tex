@@ -1,0 +1,60 @@
+\subsection{Can the JEPA score tell which way time runs?}\label{sec:arrow}
+
+The rival in \hyperref[question:01]{question 1} (Corollary~\ref{cor:interval}) wins on a family of targets
+built from the same process. We now draw the question independently.
+Can we tell from \emph{all} shared scores which code will answer it
+better? Consider two worlds with pair laws \((X,X')\) and \((X',X)\).
+For every shared whitened encoder, the two cross moments are transposes.
+Their squared Frobenius norms agree. Thus even the entire function
+\(f\mapsto D(f)\) agrees in the two worlds
+(\hyperref[question:02]{question 2}).
+
+\paragraph{A forecast chosen independently of the encoder.}
+Draw \(w\) uniformly on the unit sphere in \(\mathbb R^{2d}\) and
+reveal it to the readout. In each world predict the projection of the
+next frame onto \(w\) using the current code \(g_x\). Let \(F(x)\)
+and \(B(x)\) be the mean reductions in squared risk relative to the
+zero forecast, in the original and reversed worlds respectively.
+Under the assumptions of Theorem~\ref{thm:columns}, put
+\(u=\cos x,\ v=\sin x\). Then
+\begin{equation}\label{eq:directions}
+ 2F(x)=(au-cv)^2+b^2u^2,\qquad
+ 2B(x)=(au+bv)^2+c^2u^2 .
+\end{equation}
+For every \(0\le t<x\le h\), the shared loss decreases in both worlds,
+yet \(F(t)>F(x)\) and \(B(t)<B(x)\). To obtain the two means, use
+\(\mathbb E ww^\top=I_{2d}/(2d)\) in the fitted gains with \(T\) and
+\(T^\top\). The strict signs hold for the averages. A particular
+direction can disagree with its average.
+\hyperref[claim:Ia.2]{Theorem~\ref*{claim:Ia.2}} gives the
+\hyperref[deriv:Ia.2]{derivatives and a fixed-direction example}.
+
+\paragraph{Would probabilistic JEPA resolve the ambiguity?}\phantomsection\label{sec:log}
+To address \hyperref[question:03]{question 3}, suppose a predictor can
+report the true conditional distribution and
+is scored by negative log probability or density. For finite-valued
+\(U,V\) or joint Euclidean densities, with finite joint and marginal
+entropies and equal marginal laws, the optimal risks satisfy
+\[
+ H(V\mid U)=H(U,V)-H(U)=H(U\mid V).
+\]
+The improvement over unconditional prediction equals mutual information
+in both directions (\hyperref[claim:Ia.7]{Proposition~\ref*{claim:Ia.7}},
+\hyperref[deriv:Ia.7]{proof}). The fitted conditional laws themselves
+can distinguish the two directions even when their scores agree.
+
+For the same Gaussian codes, let \(\ell(z)=-\tfrac12\log(1-z)\) and
+\(r(x)=au^2+(b-c)uv\). The shared log gain per coordinate is
+\(\ell(r(x)^2)\). The mean log gains on the external questions are
+\begin{equation}\label{eq:log-directions}
+ \mathbb E\ell(2F(x)Z),\qquad \mathbb E\ell(2B(x)Z),\qquad
+ Z\sim\operatorname{Beta}(d/2,d/2).
+\end{equation}
+Indeed, each squared multiple correlation is a scale factor times
+the squared projection of a uniform unit vector onto a \(d\)-plane.
+The scale factors are \(2F\) and \(2B\) and both are below one.
+Strict monotonicity of \(\ell\) gives the same two opposite orderings.
+The expectation is taken \emph{after} applying \(\ell\).
+\hyperref[claim:Ia.7:2]{Theorem~\ref*{claim:Ia.7:2}} gives the
+\hyperref[deriv:Ia.7:2]{Gaussian calculation}. This compares the
+specified path. We have not characterized the global log-loss optima.

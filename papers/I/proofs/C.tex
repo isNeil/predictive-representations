@@ -1,0 +1,1075 @@
+\clearpage\section{Auxiliary losses, joint margins and changes of target}\label{group:C}
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule Key & Statement and proof & Page\\ \midrule
+\phantomsection\label{list:C1.1}\hyperref[full:C1.1]{C1.1} & \hyperref[full:C1.1]{The largest safe auxiliary weight} & \hyperref[full:C1.1]{\pageref*{full:C1.1}}\\
+\phantomsection\label{list:C2.1}\hyperref[full:C2.1]{C2.1} & \hyperref[full:C2.1]{Selection at zero primary cost} & \hyperref[full:C2.1]{\pageref*{full:C2.1}}\\
+\phantomsection\label{list:C2.2}\hyperref[full:C2.2]{C2.2} & \hyperref[full:C2.2]{Restricted heads and the safety threshold} & \hyperref[full:C2.2]{\pageref*{full:C2.2}}\\
+\phantomsection\label{list:C3.1}\hyperref[full:C3.1]{C3.1} & \hyperref[full:C3.1]{The exact set of codes below the spectral gap} & \hyperref[full:C3.1]{\pageref*{full:C3.1}}\\
+\phantomsection\label{list:C3.2}\hyperref[full:C3.2]{C3.2} & \hyperref[full:C3.2]{Upper and lower task values at a fixed prediction budget} & \hyperref[full:C3.2]{\pageref*{full:C3.2}}\\
+\phantomsection\label{list:C4.1}\hyperref[full:C4.1]{C4.1} & \hyperref[full:C4.1]{Identifiability of auxiliary efficiency} & \hyperref[full:C4.1]{\pageref*{full:C4.1}}\\
+\phantomsection\label{list:C4.2}\hyperref[full:C4.2]{C4.2} & \hyperref[full:C4.2]{Writable directions at fixed width} & \hyperref[full:C4.2]{\pageref*{full:C4.2}}\\
+\phantomsection\label{list:C5.1}\hyperref[full:C5.1]{C5.1} & \hyperref[full:C5.1]{Accuracy required of a fitted auxiliary objective} & \hyperref[full:C5.1]{\pageref*{full:C5.1}}\\
+\phantomsection\label{list:C5.2}\hyperref[full:C5.2]{C5.2} & \hyperref[full:C5.2]{Joint estimation and optimization with a shrinking gap} & \hyperref[full:C5.2]{\pageref*{full:C5.2}}\\
+\phantomsection\label{list:J2.1}\hyperref[full:J2.1]{J2.1} & \hyperref[full:J2.1]{A sharp lower endpoint for the weakest task} & \hyperref[full:J2.1]{\pageref*{full:J2.1}}\\
+\phantomsection\label{list:J2.2}\hyperref[full:J2.2]{J2.2} & \hyperref[full:J2.2]{The upper endpoint and the price actually paid} & \hyperref[full:J2.2]{\pageref*{full:J2.2}}\\
+\phantomsection\label{list:J2.3}\hyperref[full:J2.3]{J2.3} & \hyperref[full:J2.3]{Differentiating through nonunique readouts} & \hyperref[full:J2.3]{\pageref*{full:J2.3}}\\
+\phantomsection\label{list:J3.1}\hyperref[full:J3.1]{J3.1} & \hyperref[full:J3.1]{The balanced second variation} & \hyperref[full:J3.1]{\pageref*{full:J3.1}}\\
+\phantomsection\label{list:J3.2}\hyperref[full:J3.2]{J3.2} & \hyperref[full:J3.2]{One second-order correction for all contact tasks} & \hyperref[full:J3.2]{\pageref*{full:J3.2}}\\
+\phantomsection\label{list:J3.3}\hyperref[full:J3.3]{J3.3} & \hyperref[full:J3.3]{A sharp local maximum of the weakest margin} & \hyperref[full:J3.3]{\pageref*{full:J3.3}}\\
+\phantomsection\label{list:J3.4}\hyperref[full:J3.4]{J3.4} & \hyperref[full:J3.4]{Curved improvements and a second writable column} & \hyperref[full:J3.4]{\pageref*{full:J3.4}}\\
+\phantomsection\label{list:J3.5}\hyperref[full:J3.5]{J3.5} & \hyperref[full:J3.5]{Second-order paths in a restricted architecture} & \hyperref[full:J3.5]{\pageref*{full:J3.5}}\\
+\phantomsection\label{list:Ia.2}\hyperref[full:Ia.2]{Ia.2} & \hyperref[full:Ia.2]{Shared prediction and opposite task averages} & \hyperref[full:Ia.2]{\pageref*{full:Ia.2}}\\
+\phantomsection\label{list:Ia.3}\hyperref[full:Ia.3]{Ia.3} & \hyperref[full:Ia.3]{Comparison against every fixed target angle} & \hyperref[full:Ia.3]{\pageref*{full:Ia.3}}\\
+\bottomrule\end{tabularx}\endgroup\par\bigskip
+\entry{C1.1}{The largest safe auxiliary weight}
+Let \(D,S\) be finite nonnegative functions on a nonempty class of
+deployable candidates. Assume \(d=\min D\) and
+\(s=\min_{\{D=d\}}S\) are attained. Write \(v=D-d,\ h=s-S\),
+\(G(u)=\sup_{v\le u}h\), and \(J_t=D+tS\). A finite positive
+\(\lambda\) is safe when \(v\ge\lambda h\) everywhere.
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:C1.1}
+\stepid{a} With empty infima taken as \(+\infty\), the safety threshold is
+\[
+ \lambda_*=\inf_{h(f)>0}\frac{v(f)}{h(f)}
+ =\inf_{u>0:\,G(u)>0}\frac{u}{G(u)} .
+\]
+
+
+\stepid{b} A finite \(\lambda>0\) is safe iff \(\lambda\le\lambda_*\).
+For \(0<t<\lambda\) below a safe weight, \(J_t-d-ts\ge(1-t/\lambda)v\).
+At a positive finite threshold a nonprimary tie occurs iff a positive-gain ratio attains the infimum. Above the threshold some candidate strictly beats all primary optima.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:C1.1}
+\noindent\textit{(a)}\quad The common reference gives \(0\le G(u)\le s,\ G(0)=0\).
+If \(h(f)>0\) then \(v(f)>0\) and \(G(v(f))\ge h(f)\). Thus
+\(v(f)/G(v(f))\le v(f)/h(f)\).
+Conversely if \(G(u)>0\), choose gains tending to this supremum
+inside the band. Eventually they are positive, and for each,
+\(v(f)/h(f)\le u/h(f)\). Taking a limit gives the other bound on
+infima, even if the supremum is unattained. Hence
+\[
+ \lambda_*=\inf_{h(f)>0}v(f)/h(f)
+           =\inf_{u>0,\ G(u)>0}u/G(u)
+\]
+with both empty infima equal to \(+\infty\).
+
+\noindent\textit{(b)}\quad For \(h\le0\) safety is automatic, and for \(h>0\) it means precisely
+that \(\lambda\) is a lower bound for the first family.
+For \(0<t<\lambda\le\lambda_*\) finite,
+\[
+ J_t-d-ts=(1-t/\lambda)v+(t/\lambda)(v-\lambda h)
+           \ge(1-t/\lambda)v .
+\]
+The common reference attains the constant. At a finite positive
+threshold, a nonprimary candidate ties exactly when its ratio attains
+the infimum. At any larger weight some ratio is strictly smaller,
+so a candidate beats every primary optimum. This applies to all
+positive weights if \(\lambda_*=0\).
+\end{proof}
+\returnlink{C1.1}{\hyperref[thm:auxiliary]{Main text, p.~\pageref*{thm:auxiliary}}}
+
+\entry{C2.1}{Selection at zero primary cost}
+For C2--C5 let \(h,h',F,W\) be centered, square-integrable history,
+future, primary target and task on one law. Take
+\(\mathbb E hh^\top=I_p,\ 0<d<p\), with both feature vectors of
+dimension \(p\). Put \(M_Y=\mathbb E hY^\top,\ K=M_FM_F^\top\),
+\(C=M_WM_W^\top,\ T=M_{h'},\ V=\mathbb E h'h'^\top\).
+For one orthonormal frame \(A\) at both times let \(P=AA^\top\).
+Fitting the three affine heads simultaneously as in
+\hyperref[full:B1.1]{B1.1} gives
+\[
+ D=\mathbb E\|F\|^2-\tr(PK),\quad U=U_0+\tr(PC),\quad
+ S=\tr(PV)-\tr(PT^\top PT).
+\]
+Here \(U_0\) is fixed. If common features are available for free,
+regress the residual after the private prediction on their span.
+Projection removes the component in that span for every choice of
+private coefficients. This licenses the formulas on whitened residuals
+only when the common heads may be refitted and coexist.
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:C2.1}
+\stepid{a} For every admissible history law and rank-\(d\) projector \(P_*\), an extension with \(F=h\) exists on which
+\(D=p-d\) and \(S=\|P-P_*\|_F^2/2\) for every \(P\). Thus \(D+\tau S\) selects exactly \(P_*\) for every \(\tau>0\).
+
+
+\stepid{b} If the feature marginals agree, \(F=h\) and \(T=0\), every projector ties for every weight.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:C2.1}
+\noindent\textit{(a)}\quad Keep any admissible history law. Given a rank \(d\) projector \(P_*\),
+take an independent centered identity-covariance vector \(\xi\)
+on a product extension. Set \(F=h,\ h'=(I-P_*)\xi\). Independence
+and idempotence give \(K=I,T=0,V=I-P_*\). The primary prediction
+is \(Ph\) and the self-prediction is zero. Thus
+\[
+ D=p-d,\qquad S=d-\tr(PP_*)=\tfrac12\|P-P_*\|_F^2 .
+\]
+Every positive weight selects precisely \(P_*\), with the usual
+choice of basis inside its range. There is no primary sacrifice.
+
+\noindent\textit{(b)}\quad If the feature laws must coincide instead, \(V=I\). Keeping
+\(T=0,F=h\) now makes \(S=d\) for every \(P\) and leaves the
+primary risk constant. The changed marginal was essential.
+\end{proof}
+\returnlink{C2.1}{\hyperref[thm:auxiliary]{Main text, p.~\pageref*{thm:auxiliary}}}
+
+\entry{C2.2}{Restricted heads and the safety threshold}
+Take a compact parameter set containing zero, continuous nonnegative
+actual risks, and a unique primary minimizer at zero. Put
+\(v=D-D(0)\), \(h=S(0)-S\).
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:C2.2}
+\stepid{a} All minimizers of \(D+tS\) remain primary-optimal for all sufficiently small \(t>0\) iff \(h\le Cv\) locally for some finite \(C>0\).
+
+
+\stepid{b} On a closed polyhedral cone \(T_0\) near zero with \(v\asymp\|x\|^2\) and \(h=q^\top x+O(\|x\|^2)\), this holds iff \(q^\top u\le0\) for every \(u\in T_0\). On a linear space this means \(q\perp T_0\).
+
+
+\stepid{c} For restricted affine heads, vanishing of the free-head block
+\(B=(T^\top P_0T+TP_0T^\top-V)_{21}\) at the leading primary projector \(P_0\) is neither necessary nor sufficient. Both failures occur already for a single shared column in two dimensions with primary eigengap one.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:C2.2}
+\noindent\textit{(a)}\quad If every minimizer is primary-optimal for all sufficiently small
+positive weights, compactness gives an actual minimum at zero for
+one such \(t\), so \(h\le v/t\). Conversely assume \(h\le Cv\)
+near zero. On the compact complement of a smaller open ball, \(v\)
+has a positive minimum and \(h\) is bounded. Increasing \(C>0\)
+therefore makes the inequality global. At \(0<t<1/C\) the excess
+is at least \((1-tC)v>0\) away from zero.
+
+\noindent\textit{(b)}\quad If the domain near zero is a closed polyhedral cone \(T_0\) cut by a
+ball, \(a\|x\|^2\le v(x)\le A\|x\|^2\) for \(0<a\le A\), and
+\(h=q^\top x+O(\|x\|^2)\), a direction \(q^\top u>0\) in the cone
+forces \(h(ru)/v(ru)\to+\infty\). If all pairings are nonpositive,
+the quadratic remainder divided by the lower bound is bounded.
+On a subspace the two signs of each direction give \(q\perp T_0\).
+
+\noindent\textit{(c)}\quad The conjectured equivalence between positive safety and vanishing of the
+free block \(B=(T^\top P_0T+TP_0T^\top-V)_{21}\) fails in both
+directions. Here \(P_0\) projects onto the leading \(d\)
+eigenvectors of \(K\). 
+For independent fair signs \(X,Y\), history \((X,Y)\), future
+\((aX+Y,cY)\), and \(F=X\), the shared column is \((s,x)\),
+\(s=\sqrt{1-x^2},\ |x|\le1/2\). Independence gives
+\[
+ K=\operatorname{diag}(1,0),\qquad T=\begin{pmatrix}a&0\\1&c\end{pmatrix},
+ \qquad V=\begin{pmatrix}a^2+1&c\\c&c^2\end{pmatrix}.
+\]
+With zero intercepts, a primary slope \(p\) leaves residual
+\((1-ps)X-pxY\). An auxiliary slope \(w\) leaves
+\((a-w)sX+(s+(c-w)x)Y\). Squaring and averaging gives
+\[
+ D=(p-s)^2+x^2,\qquad S=(a-w)^2s^2+(s+(c-w)x)^2 .
+\]
+The gap is one and \(B=a-c\).
+For \(a=2,c=1\) freeze the auxiliary slope at one and fit the
+primary slope \(s\). Then \(h=2x^2,\ v=x^2\).
+The safe weights are exactly \((0,1/2]\), with all
+\(x\) tying at the endpoint, despite \(B=1\).
+For \(a=c=0\) tie both slopes at \(1+y,\ |y|\le1/2\).
+The only primary optimum is \((x,y)=(0,0)\), and \(B=0\).
+Along \(y=0,\ x>0\), \(v=2x^2/(1+s)\),
+\(h=x^2+2sx\ge x\). No positive weight is safe.
+Finally take \(a=c=1\) and bound the auxiliary slope by
+\(k\in(0,1/2]\) in absolute value. The free slope \(1+sx\ge1/2\)
+projects to \(k\). With primary slope \(s\), for negative \(x\)
+we have \(h=x^2-2(1-k)sx\ge|x|/2,\ v=x^2\), again excluding
+every positive weight.
+\end{proof}
+\returnlink{C2.2}{\hyperref[thm:auxiliary]{Main text, p.~\pageref*{thm:auxiliary}}}
+
+\entry{C3.1}{The exact set of codes below the spectral gap}
+Return to free heads. In the ordered eigenbasis of \(K\) write
+\(k_1\ge\cdots\ge k_p,\ g=k_d-k_{d+1}>0\).
+Write \(P_0=\operatorname{diag}(I_d,0)\), \(D_*=D(P_0)\),
+\(B=(T^\top P_0T+TP_0T^\top-V)_{21}\).
+For \(i\le d<j\) set \(\Delta_{ji}=k_i-k_j\),
+\(Q(Z)=\sum_{ji}\Delta_{ji} Z_{ji}^2\),
+\(N^\#_{ji}=N_{ji}/\Delta_{ji}\). Write
+\(\langle L,B\rangle_*=\sum L_{ji}B_{ji}/\Delta_{ji}\),
+\(L=C_{21}\), \(\ell=\|L\|_*\), \(\chi=\|B\|_*^2\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:C3.1}
+\stepid{a} For \(0\le e<g\), the full band \(D-D_*\le e\) is in bijection with \(Q(Z)\le e\) by the frame \([R;Z]\), \(R=(I-Z^\top Z)^{1/2}\). Its cost equals \(Q(Z)\), its inverse is \(Z=P_{21}P_{11}^{-1/2}\), and a singular upper block occurs at budget \(g\).
+
+
+\stepid{b} At the chart origin the primary Hessian evaluated on \(Z\) is \(2Q(Z)\). The differentials of \(U,-S\) are \(2\langle L,Z\rangle_F,2\langle B,Z\rangle_F\), respectively.
+
+
+\stepid{c} One can realize the frame change by \(\operatorname{rank} Z\) mutually orthogonal plane rotations with angles \(\arcsin s_i(Z)\) for the nonzero singular values. Rotating a single eigenpair \(i,j\) through \(\phi\) costs \(\Delta_{ji}\sin^2\phi\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:C3.1}
+\noindent\textit{(a)}\quad For a frame \([X;Y]\), summing the diagonal of \(P\) shows
+\(\sum_{i\le d}(1-P_{ii})=\sum_{j>d}P_{jj}=\|Y\|_F^2\).
+The primary excess above \(P_0\) is at least \(g\|Y\|_F^2\)
+by bounding the top and bottom eigenvalues at the cut. This proves
+uniqueness. Below budget \(g\), \(X^\top X=I-Y^\top Y\succ0\).
+Right multiplication by \(X^\top(XX^\top)^{-1/2}\), an orthogonal
+matrix, makes the upper block \(R=P_{11}^{1/2}\succ0\) and the
+lower block \(Z=P_{21}P_{11}^{-1/2}\). Conversely \(Q(Z)\le e<g\)
+implies \(\|Z\|_{\rm op}^2<1\).
+Then \(R=(I-Z^\top Z)^{1/2}\), and \([R;Z]\) has orthonormal
+columns. Its projector is
+\[
+ P(Z)=\begin{pmatrix}I-Z^\top Z&RZ^\top\\ ZR&ZZ^\top\end{pmatrix}.
+\]
+Tracing the diagonal blocks against \(K\) gives exactly \(Q(Z)\)
+as excess. The inverse above depends only on \(P\), proving bijection.
+Replacing the last top axis by the first bottom axis costs \(g\)
+and makes \(P_{11}\) singular.
+
+\noindent\textit{(b)}\quad At zero \(P'(0)Z=E(Z)=
+\left(\begin{smallmatrix}0&Z^\top\\Z&0\end{smallmatrix}\right)\).
+The primary Hessian is \(2Q\) on each velocity. Cyclically permuting
+the two differentiated factors of \(\tr(PT^\top PT)\) gives the
+pairing with \(T^\top P_0T+TP_0T^\top\). Subtracting \(V\) and
+taking both off-diagonal blocks gives \(d(-S)=2\langle B,Z\rangle_F\).
+Likewise \(dU=2\langle L,Z\rangle_F\).
+
+\noindent\textit{(c)}\quad For a singular triplet \(Zv_i=s_i u_i\), \(Rv_i=\sqrt{1-s_i^2}v_i\).
+The graph column in this direction is the rotation of \(v_i\)
+toward its orthogonal lower partner \(u_i\) by \(\arcsin s_i\).
+Different pairs span mutually orthogonal planes. Zero singular values
+require no rotation, giving exactly \(\operatorname{rank}Z\) planes
+in this construction. One eigenpair rotated by \(\phi\) loses
+\(k_i\sin^2\phi\) and regains \(k_j\sin^2\phi\).
+\end{proof}
+\returnlink{C3.1}{\hyperref[prop:price]{Main text, p.~\pageref*{prop:price}}}
+
+\entry{C3.2}{Upper and lower task values at a fixed prediction budget}
+Keep \(0\le e<g\). Put \(O_\sigma(e)=\max_{D-D_*\le e}
+\sigma(U-U(P_0))\), \(\sigma=\pm1\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:C3.2}
+\stepid{a} For the same feasible band and either sign,
+\[
+ |O_\sigma(e)-2\ell\sqrt e|\le
+ (\|C_{11}\|_{\rm op}+\|C_{22}\|_{\rm op})e/g+2\|L\|_F(e/g)^{3/2}.
+\]
+
+
+\stepid{b} If \(L=0\), set \(T_C(Z)=\tr(C_{22}ZZ^\top)-\tr(C_{11}Z^\top Z)\).
+Then \(O_\sigma(e)=e\max\{0,\max_{Q=1}\sigma T_C\}\) exactly.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:C3.2}
+\noindent\textit{(a)}\quad Multiplication of the blocks gives
+\[
+ U-U(P_0)=2\langle L,ZR\rangle_F+T_C(Z),\qquad
+ T_C(Z)=\tr(C_{22}ZZ^\top)-\tr(C_{11}Z^\top Z).
+\]
+Since \(1-\sqrt{1-x}\le x\) on \([0,1]\),
+\(\|R-I\|_{\rm op}\le\|Z\|_F^2\). The two trace terms are bounded
+by the block operator norms times \(\|Z\|_F^2\).
+Weighted Cauchy--Schwarz bounds the signed linear term by
+\(2\ell\sqrt e\), attained when \(\ell>0\) by
+\(Z=\sigma\sqrt e\,L^\#/\ell\).
+Using the uniform error once on the whole set and once at this
+witness yields
+\[
+ |O_\sigma(e)-2\ell\sqrt e|
+ \le(\|C_{11}\|_{\rm op}+\|C_{22}\|_{\rm op})e/g+
+                 2\|L\|_F(e/g)^{3/2}.
+\]
+For \(\ell=0\) the zero witness suffices for the lower bound.
+The witness maximizes the linear term only.
+
+\noindent\textit{(b)}\quad If \(L=0\), the remaining expression is homogeneous quadratic.
+Its signed maximum on \(Q=1\) exists by compactness. Scaling that
+direction by \(\sqrt e\), or keeping the origin when it is negative,
+gives \(O_\sigma(e)=e\max(0,\max_{Q=1}\sigma T_C)\).
+Conversely every nonzero competitor normalizes to that sphere.
+Thus strict gain requires and suffices that \(e>0\) and some
+direction have positive signed quadratic value.
+\end{proof}
+\returnlink{C3.2}{\hyperref[prop:price]{Main text, p.~\pageref*{prop:price}}}
+
+\entry{C4.1}{Identifiability of auxiliary efficiency}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:C4.1}
+\stepid{a} Assume \(g>0,\ell\sqrt\chi>0\). For every exact minimizer \(P_\tau\) of \(D+\tau S\) as \(\tau\downarrow0\),
+\[
+ \eta_\tau=\frac{U(P_\tau)-U(P_0)}{O_+(D(P_\tau)-D_*)}
+ \longrightarrow \gamma=\frac{\langle L,B\rangle_*}{\ell\sqrt\chi}\in[-1,1].
+\]
+The limit is invariant under changes of eigenbasis.
+
+
+\stepid{b} For each fixed visible law of \(h,h',F\) with \(g>0,B\ne0\), task extensions exist with limits \(+1\) and \(-1\), and also \(0\) if \(d(p-d)\ge2\). Any binary sign rule using only the visible observations has worst-case error at least \(1/2\) on the two extremes.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:C4.1}
+\noindent\textit{(a)}\quad Assume \(g>0,\ \ell\sqrt\chi>0\).
+For distinct eigenvalues \(a>b\) on opposite sides of the cut,
+the relevant contribution to \(\langle L,B\rangle_*\) is
+\(\tr(L_{ba}^\top B_{ba})/(a-b)\).
+Changing bases multiplies both blocks on the left and right by the
+same two orthogonal matrices. Cyclicity and cancellation preserve
+the trace. Applying this with the two blocks equal proves invariance
+of both norms as well. Cauchy--Schwarz gives
+\(\gamma=\langle L,B\rangle_*/(\ell\sqrt\chi)\in[-1,1]\).
+The efficiency is the task change divided by \(O_+(D-D_*)\)
+for the same candidate. The square completion in
+\hyperref[full:C5.1]{C5.1} gives this limit for every exact
+minimizer, since its objective regret is zero.
+
+\noindent\textit{(b)}\quad Fix the visible law of \(h,h',F\), with \(B\ne0\). For either
+\(L=B\) or \(L=-B\), choose \(c>\|L\|_{\rm op}\) and set
+\[
+ C=cI+\begin{pmatrix}0&L^\top\\L&0\end{pmatrix},\qquad W=C^{1/2}h .
+\]
+The cross term in its quadratic form is bounded by
+\(\|L\|_{\rm op}\) times the squared vector norm. Thus the root exists
+and \(\mathbb E hW^\top=C^{1/2}\). The fitted task coefficient
+\(A^\top C^{1/2}\) coexists with both other heads, and
+\(\ell=\sqrt\chi>0\). The two limits are \(1,-1\).
+When \(d(p-d)\ge2\), subtract the weighted projection on \(B\)
+from a block independent of \(B\). This nonzero orthogonal \(L\)
+gives limit zero by the same construction. The visible observations
+can be coupled identically for all extensions. A forced binary sign
+decision without task feedback has error at least one half on one
+of the two extremes. A requirement that labels themselves be
+future-measurable would need a separate realization.
+\end{proof}
+\returnlink{C4.1}{\hyperref[thm:auxiliary]{Main text, p.~\pageref*{thm:auxiliary}}}
+
+\entry{C4.2}{Writable directions at fixed width}
+Assume \(g>0\). Restrict to a compact set of projections containing
+\(P_0\), whose sine coordinates near zero form a boundaryless
+\(C^2\) embedded submanifold with tangent \(T_0\).
+Let \(\pi\) denote \(Q\)-orthogonal projection onto \(T_0\) and put
+\(l=\pi L^\#,\ a=\pi B^\#\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:C4.2}
+\stepid{a} For this restricted class the upper opportunity is \(2\|l\|_Q\sqrt e+o(\sqrt e)\). Its leading coefficient equals the free one iff \(L^\#\in T_0\).
+
+
+\stepid{b} Every restricted minimizer as \(\tau\downarrow0\) satisfies
+\(Z_\tau=\tau a+o(\tau)\), pays \(\tau^2 Q(a)+o(\tau^2)\), and gains \(2\tau\langle l,a\rangle_Q+o(\tau)\). Its limiting efficiency relative to the restricted band is the \(Q\)-cosine of \(l,a\) when both are nonzero.
+
+
+\stepid{c} Two width-one linear layers on the same law can have respective opportunities \(0\) and \(2\sqrt{e(1-e)}\) for \(0\le e\le1/2\), then \(0\) and \(1\) for \(e\ge1/2\). Excluding \(P_0\) can even raise the minimum cost.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:C4.2}
+\noindent\textit{(a)}\quad Containment gives the same primary minimum. Locally the projection
+onto \(T_0\) has invertible differential on the manifold. Hence write
+\(Z=x+r(x)\), \(x\in T_0,\ r(x)\perp_Q T_0,\ r(x)=O(\|x\|_Q^2)\).
+Then \(Q(Z)=Q(x)+Q(r)\) and the utility increment is
+\(2\langle l,x\rangle_Q+O(Q(x))\).
+The whole small band lies here by \hyperref[full:C3.1]{C3.1}. For \(l\ne0\), take
+\(x=s l/\|l\|_Q\) with \(s=\sqrt{e/(1+Ce)}\), where
+\(Q(r)\le C Q(x)^2\) locally. This meets the budget and matches
+the Cauchy--Schwarz upper bound to first order. If \(l=0\) use zero.
+Thus the opportunity is \(2\|l\|_Q\sqrt e+o(\sqrt e)\). Equality
+of its coefficient with the free one holds exactly when
+\(L^\#\in T_0\), by the orthogonal decomposition.
+
+\noindent\textit{(b)}\quad Compactness, bounded \(S\) and uniqueness of \(P_0\) put all
+restricted minimizers in this chart. Comparing with zero gives
+\(Q(x)\le C\tau\|x\|_Q\). For these \(x=O(\tau)\),
+\[
+ J_\tau-J_\tau(P_0)=Q(x-\tau a)-\tau^2Q(a)+o(\tau^2).
+\]
+Indeed \(Q(r)=O(\tau^4)\) and the auxiliary remainder is
+\(O(\tau\|x\|_Q^2)\). Testing \(x=\tau a\) gives
+\(Z_\tau=\tau a+o(\tau)\). The cost is \(\tau^2 Q(a)+o(\tau^2)\),
+and the gain is \(2\tau\langle l,a\rangle_Q+o(\tau)\).
+When both vectors are nonzero, division by part (a) gives
+\(\langle l,a\rangle_Q/(\|l\|_Q\|a\|_Q)\).
+A singular writable set need not admit this graph.
+
+\noindent\textit{(c)}\quad Let \(X,Y,H,Z_0\) be independent fair signs. Use history
+\((X,Y,H)\), future \((Z_0,-Z_0,0)\), primary target \(X\) and
+label \(X+Y\). A unit weight \((s,x,y)\) produces \(sX+xY+yH\).
+For target \(aX+bY+cH+dZ_0\), slope \(w\) and intercept \(u\),
+risk is
+\((a-ws)^2+(b-wx)^2+(c-wy)^2+d^2+u^2\).
+Minimizing gives \(w=as+bx+cy,\ u=0\).
+Hence the primary, task and self heads use \(s,s+x,0\), respectively.
+The excess, gain and auxiliary loss are
+\[
+ q=x^2+y^2,\qquad v=2sx-y^2,\qquad S=(s-x)^2 .
+\]
+One width-one layer allows \((\cos\theta,0,\sin\theta)\), so its
+best gain is zero. A second allows \((\cos\theta,\sin\theta,0)\).
+For every free column with \(q\le e\le1/2\),
+\(v\le2\sqrt{q(1-q)}\le2\sqrt{e(1-e)}\), since
+\((e-q)(1-e-q)\ge0\). The second layer realizes equality at
+\(\theta=\arcsin\sqrt e\). For \(e\ge1/2\), \(v\le1\) by
+\(2sx\le s^2+x^2\), and the half-budget witness attains one.
+The two compact circles project locally to coordinate axes.
+Restricting instead to the second axis alone excludes \(P_0\).
+The restricted minimum is one, so a zero budget relative to the
+free minimum incorrectly gives the empty set.
+\end{proof}
+\returnlink{C4.2}{\hyperref[thm:auxiliary]{Main text, p.~\pageref*{thm:auxiliary}}}
+
+\entry{C5.1}{Accuracy required of a fitted auxiliary objective}
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:C5.1}\label{pf:aux}
+Fix the free-head model with \(g>0\) and let \(\tau\downarrow0\).
+\stepid{a} If \(J_\tau(P_\tau)-\min J_\tau=o(\tau^2)\), \(J_\tau=D+\tau S\), then \(Z_\tau=\tau B^\#+o(\tau)\) and
+\[
+ \begin{aligned}
+ e_\tau=D(P_\tau)-D_*&=\tau^2\chi+o(\tau^2),&
+ S(P_0)-S(P_\tau)&=2\tau\chi+o(\tau),\\
+ U(P_\tau)-U(P_0)&=2\tau\langle L,B\rangle_*+o(\tau).
+ \end{aligned}
+\]
+
+
+\stepid{b} If \(\ell\sqrt\chi>0\) the efficiency in \hyperref[full:C4.1]{C4.1} tends to \(\gamma\).
+
+
+\stepid{c} When the pairing is nonzero, regret \(4\tau^2\chi+o(\tau^2)\) allows the opposite sign of the task change.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:C5.1}
+\noindent\textit{(a)}\quad For fixed data, \(g>0\), allow true objective regret \(o(\tau^2)\).
+Comparison with \(P_0\) first gives \(D-D_*=O(\tau)\) by boundedness
+of \(S\), hence entry into the chart. At the chart origin
+\(S(P_0)-S(P(Z))=2\langle B,Z\rangle_F+O(\|Z\|_F^2)\).
+Thus \(g\|Z\|_F^2\le C\tau\|Z\|_F+o(\tau^2)\), which forces
+\(Z=O(\tau)\). Throughout this scale
+\[
+ J_\tau-J_\tau(P_0)=Q(Z-\tau B^\#)-\tau^2\chi+O(\tau^3).
+\]
+The point \(Z=\tau B^\#\) is feasible for small \(\tau\).
+Comparison gives \(Z_\tau=\tau B^\#+o(\tau)\). Substitution gives
+\[
+ \begin{aligned}
+ e_\tau&=\tau^2\chi+o(\tau^2),\qquad
+ S(P_0)-S(P_\tau)=2\tau\chi+o(\tau),\\
+ U(P_\tau)-U(P_0)&=2\tau\langle L,B\rangle_*+o(\tau).
+ \end{aligned}
+\]
+
+\noindent\textit{(b)}\quad For \(\ell\sqrt\chi>0\), \hyperref[full:C3.2]{C3.2} gives
+\(O_+(e_\tau)=2\tau\ell\sqrt\chi+o(\tau)\), positive eventually.
+The ratio tends to \(\gamma\) without any continuous choice of
+optimizers.
+
+\noindent\textit{(c)}\quad At \(Z=-\tau B^\#\) the square in part (a) is \(4\tau^2\chi\).
+The minimum relative to the base is \(-\tau^2\chi+o(\tau^2)\),
+so the regret is \(4\tau^2\chi+o(\tau^2)\). The task linear term
+changes sign, strictly when the pairing is nonzero.
+\end{proof}
+\returnlink{C5.1}{\hyperref[thm:auxiliary]{Main text, p.~\pageref*{thm:auxiliary}}}
+
+\entry{C5.2}{Joint estimation and optimization with a shrinking gap}
+Keep \(p,d\) fixed and the operator norms of \(K,T,V,C\) uniformly
+bounded over a sequence of models. Suppress the sequence index.
+Assume \(g>0,\ t=\tau/g\to0\) with positive weights, and that
+\(g\chi,g\ell^2\) are bounded below by a positive constant.
+Both are bounded above because \(\Delta_{ji}\ge g\).
+Suppose the available estimates of \(D,S,U\) are uniformly accurate
+within \(\delta_D,\delta_S,\delta_U\), respectively, and the
+candidate has estimated joint regret at most \(\epsilon\).
+Require \(\zeta=\epsilon+2(\delta_D+\tau\delta_S)=o(\tau^2/g)\)
+and \(\delta_U=o(t)\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:C5.2}
+\stepid{a} For any such sequence, \(Q(Z-\tau B^\#)=o(\tau^2/g)\), \(e/(\tau^2\chi)\to1\), and
+\[
+ U(P_n)-U(P_0)=2\tau\langle L,B\rangle_*+o(t),\qquad
+ O_+(e)=2\tau\ell\sqrt\chi+o(t).
+\]
+In particular \(\eta_n-\gamma_n\to0\).
+
+
+\stepid{b} If \(\liminf|\gamma_n|>0\), the true and estimated changes eventually have the sign of \(\gamma_n\). With exact moments, replacing the little-oh regret bound by \(O(\tau^2/g)\) can give \(\eta_n=-1,\gamma_n=1\).
+
+
+\stepid{c} Separately, for a fixed model with \(g=0\) and true regret \(o(\tau)\) as \(\tau\downarrow0\), every cluster point minimizes \(S\) on \(\arg\min D\). The utility range on that set of primary optima can have length one.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:C5.2}
+\noindent\textit{(a)}\quad Substitution at both compared points gives
+\(J_\tau(P_n)\le J_\tau(P)+\zeta\) for every \(P\).
+Testing \(P_0\) gives \(e/g\le Ct+\zeta/g=o(1)\) with a uniform
+constant, hence chart entry and \(\|Z\|_F=o(1)\).
+The comparison \(Z_0=\tau B^\#\) satisfies
+\(\|Z_0\|_F\le t\|B\|_F,\ Q(Z_0)/g=t^2g\chi\to0\).
+For \(H=P(Z)-P_0\), projector identities give
+\(\|H\|_F^2=2\|Z\|_F^2\), while \hyperref[full:C3.1]{C3.1} gives
+\(\|H-E(Z)\|_F\le 2\|Z\|_F^2+2\|Z\|_F^3\).
+Bound \(|\tr(HT^\top HT)|\) by \(\|T\|_{\rm op}^2\|H\|_F^2\).
+Applying Frobenius Cauchy--Schwarz to the linear remainder gives
+\[
+ J_\tau-J_\tau(P_0)=Q(Z)-2\tau\langle B,Z\rangle_F+R,\qquad
+ |R|\le C\tau\|Z\|_F^2\le CtQ(Z) .
+\]
+The constant is uniform because the dimensions and matrix bounds
+are fixed. Comparing to \(Z_0\) after completing the square gives
+\[
+ Q(Z-Z_0)\le\zeta+Ct[Q(Z)+Q(Z_0)]
+ \le\zeta+Ct[2Q(Z-Z_0)+3\tau^2\chi].
+\]
+For \(Ct\le1/4\) the left side is thus bounded by
+\(2\zeta+6Ct\,\tau^2\chi=o(\tau^2/g)\).
+The reverse triangle inequality in \(Q^{1/2}\) yields
+\(e/(\tau^2\chi)\to1\), so \(\|Z\|_F=O(t)\). The linear task
+error is at most \(2\ell\sqrt{Q(Z-Z_0)}=o(t)\).
+\hyperref[full:C3.2]{C3.2} bounds curvature errors by \(O(t^2)\), giving
+\[
+ U(P_n)-U(P_0)=2\tau\langle L,B\rangle_*+o(t),\qquad
+ O_+(e)=2\tau\ell\sqrt\chi+o(t).
+\]
+The latter leading term divided by \(t\) is bounded away from zero.
+Hence \(\eta_n-\gamma_n\to0\), even for rotating directions.
+
+\noindent\textit{(b)}\quad If \(\liminf|\gamma_n|>0\), the true leading change has magnitude
+at least a positive constant times \(t\). The estimated change
+differs by at most \(2\delta_U=o(t)\), so both signs eventually
+match the pairing. To see the scale is essential, take independent
+fair signs \(X,Y,Z_0\), history \((X,Y)\), future \((Z_0,-Z_0)\),
+\(F=\sqrt g X,\ W=X+Y,\ g\downarrow0,\ \tau=g^2\).
+Then \(K=\operatorname{diag}(g,0),\ L=B=1,\ \gamma=1\),
+\(g\ell^2=g\chi=1\). For a unit column \((s,x)\) the true joint
+increment is
+\[
+ gx^2-2g^2sx=-g^3+g(x-gs)^2+g^3x^2\ge-g^3 .
+\]
+Let \(r=\sqrt{1-g^2}\). Testing \((r,g)\) puts an upper bound on the minimum of \(g^3(1-2r)\). The reverse \((r,-g)\) costs \(g^3(1+2r)\)
+above the base, so its regret divided by \(\tau^2/g=g^3\) lies
+between \(4r\) and \(2+2r\), tending to four. Its paid primary cost
+is \(g^3\), so feasible competitors have \(x^2\le g^2\).
+By \hyperref[full:C4.2]{C4.2}(c) the best gain is \(2gr\) for small \(g\), yet the actual
+gain is \(-2gr\). Even with exact observations the efficiency is
+exactly minus one at this order of optimization error.
+
+\noindent\textit{(c)}\quad Separately fix a zero-gap model. For any sequence with true joint
+regret \(o(\tau)\), comparison with each primary optimum \(y\) gives
+\(0\le D(P_\tau)-D_*\le\tau(S(y)-S(P_\tau))+o(\tau)\).
+Continuity on the compact projector class gives primary optimality of
+each cluster point. Division by \(\tau>0\) then gives secondary
+optimality among primary optima. With the same independent signs,
+\(F=h,\ h'=(0,Z_0),\ W=X\), every line minimizes \(D\),
+\(S=P_{22}\) selects the first axis, and the task reduction \(P_{11}\)
+ranges from zero to one. This change is available at zero cost.
+
+\paragraph{Which bounds can be checked?}
+For authorized, already whitened moments with simultaneous operator
+errors \(r_K,r_C,r_T,r_V\), rank \(d\) trace errors are at most
+\(dr_K,dr_C\) plus errors in the baseline constants.
+Expanding the two factors of the compressed \(T\) gives auxiliary
+error at most \(d[r_V+r_T(2\|\widehat T\|_{\rm op}+r_T)]\).
+The min--max principle gives a gap lower bound
+\(\widehat g-2r_K\). Unknown whitening and restricted heads require
+separate errors. A single fitted model does not certify global
+optimization accuracy, and unlabeled histories cannot test the sign
+in \hyperref[full:C4.1]{C4.1}(b).
+\end{proof}
+\returnlink{C5.2}{\hyperref[thm:auxiliary]{Main text, p.~\pageref*{thm:auxiliary}}}
+
+\entry{J2.1}{A sharp lower endpoint for the weakest task}
+Let a compact set \(K\) in a finite-dimensional Euclidean space
+contain zero in its interior. The continuous primary loss has its
+unique minimum at zero, with
+\(D-D_*=\|x\|_H^2/2+o(\|x\|^2)\), \(H\succ0\).
+A finite nonempty list of continuous margins \(m_i=(c_i-R_i)/s_i\),
+\(s_i>0\), is evaluated at the same point. Write \(m=\min_i m_i\),
+\(b=m(0), I=\{i:m_i(0)=b\}\), and let \(g_i\) be the derivative
+of each active margin at zero. Denote the largest and smallest
+weakest margins on \(D-D_*\le e\) by \(M(e),M_-(e)\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:J2.1}
+\stepid{a} Put \(a=\max_{i\in I}\|g_i\|_{H^{-1}}\) and \(r=\sqrt{2e}\). Uniformly on the shrinking band, \(\|x\|_H\le r(1+o(1))\) and \(m(x)=b+\min_I g_i^\top x+o(r)\).
+
+
+\stepid{b} Thus \(M_-(e)=b-ar+o(r)\). When \(a>0\), every maximizing row \(i\) admits a feasible path \(x_e/r\to-H^{-1}g_i/a\) attaining the leading decrease. When \(a=0\) the variation is uniformly \(o(r)\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:J2.1}
+\noindent\textit{(a)}\quad For \(r=\sqrt{2e}\), compactness and uniqueness exclude the complement
+of every neighborhood for small budgets. A positive lower bound for
+the quadratic form first gives \(\|x\|=O(r)\) uniformly, then
+\(\|x\|_H\le r(1+o(1))\). Any inactive rows remain separated by
+continuity and finiteness. The minimum of finitely many numbers
+changes by at most the largest component change. Thus uniformly
+\(m(x)=b+\min_{i\in I}g_i^\top x+o(r)\). Write
+\(a=\max_I\|g_i\|_{H^{-1}}\). Duality gives the simultaneous lower
+bound \(b-ar+o(r)\). Part (b) proves it is sharp.
+
+\noindent\textit{(b)}\quad When \(a>0\) fix \emph{any} maximizing row \(i\). Put
+\(v_i=-H^{-1}g_i/a\) and
+\[
+ \epsilon(r)=\sup_{0<\|x\|_H\le r}
+ \left|\frac{2(D(x)-D_*)}{\|x\|_H^2}-1\right|,\qquad
+ x_e=\frac{r v_i}{\sqrt{1+\epsilon(r)}}.
+\]
+For small \(r\) the whole ball lies in \(K\) and \(\epsilon(r)\to0\).
+Thus \(D(x_e)-D_*\le e\) and \(x_e/r\to v_i\).
+Row \(i\) supplies the matching upper bound since \(g_i^\top v_i=-a\).
+Consequently \(M_-(e)=b-a\sqrt{2e}+o(\sqrt e)\). If \(a=0\),
+all active derivatives vanish and the same expansion with coefficient
+zero holds uniformly throughout the band.
+\end{proof}
+\returnlink{J2.1}{\hyperref[thm:first]{Main text, p.~\pageref*{thm:first}}}
+
+\entry{J2.2}{The upper endpoint and the price actually paid}
+Let \(G=\operatorname{conv}\{g_i:i\in I\}\),
+\(\rho=\min_{g\in G}\|g\|_{H^{-1}}\ge0\), and
+\(f(v)=\min_I g_i^\top v\). Keep \hyperref[full:J2.1]{the hypotheses of J2.1}.
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:J2.2}\label{pf:first}
+\stepid{a} One has \(M(e)=b+\rho\sqrt{2e}+o(\sqrt e)\). If \(\rho>0\), for any \(x_n\in K\) with \(e_n=D(x_n)-D_*\to0\), \(e_n>0\), and \(v_n=x_n/\sqrt{2e_n}\to v\),
+\[
+ \frac{m(x_n)-b}{M(e_n)-b}\longrightarrow f(v)/\rho\le1.
+\]
+
+
+\stepid{b} Without convergence of \(v_n\), still with \(\rho>0\), the set of ratio limits along subsequences is exactly the image of the direction cluster set under \(f/\rho\).
+
+
+\stepid{c} For every \(0<u<w\), a one-dimensional shared code with fixed heads and exact weighted-loss minimization can have limiting ratio \(-w/u\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:J2.2}
+\noindent\textit{(a)}\quad If \(\rho=0\), a convex combination of the active gradients is zero.
+The minimum of their pairings with any vector is at most that average,
+so \hyperref[full:J2.1]{J2.1} bounds \(M(e)\) by \(b+o(\sqrt e)\). The origin gives the lower bound \(b\).
+Assume henceforth that \(\rho>0\). For a closest point \(g_*\), differentiating the squared dual norm
+along every segment to \(g_i\) gives
+\(g_i^\top H^{-1}g_*\ge\rho^2\).
+Thus \(v_*=H^{-1}g_*/\rho\) achieves \(f(v_*)=\rho\) on the unit
+ball, since \(f(v)\le g_*^\top v\le\rho\) throughout that ball.
+\hyperref[full:J2.1]{J2.1}'s shortened witness with \(v_*\) and its uniform expansion
+give \(M(e)=b+\rho\sqrt{2e}+o(\sqrt e)>b\) eventually.
+For any feasible \(x_n\) with \(e_n=D(x_n)-D_*>0\) tending to
+zero, put \(v_n=x_n/\sqrt{2e_n}\). Localization and the primary
+expansion give \(\|v_n\|_H\to1\). Along \(v_n\to v\) the ratio
+\((m(x_n)-b)/(M(e_n)-b)\) tends to \(f(v)/\rho\le1\).
+
+\noindent\textit{(b)}\quad Every direction cluster point gives such a ratio by continuity.
+On any subsequence with a convergent ratio the bounded directions
+have a further convergent subsequence. Its ratio is unchanged, giving
+the reverse inclusion of the two cluster sets.
+
+\noindent\textit{(c)}\quad For any \(0<u<w\), let \(Z\) be uniform on \(\{0,1\}\).
+Use code \(xZ,\ |x|\le1\), and fixed identity readouts for targets
+\(aZ\), giving risk \((x-a)^2/2\).
+Take \(a=0\) for the primary loss, \(-1\) for the auxiliary and
+\(u,w\) for the tasks with baseline thresholds. Then \(H=1\),
+\(\rho=u\) and the margins are \(ux-x^2/2,wx-x^2/2\).
+Differentiating the strictly convex joint loss gives the global
+minimizer \(x=-\tau/(1+\tau)\). The actual excess is \(x^2/2\),
+so its normalized direction is minus one and efficiency tends to
+\(-w/u<-1\). One code and one auxiliary give this response.
+\end{proof}
+\returnlink{J2.2}{\hyperref[thm:first]{Main text, p.~\pageref*{thm:first}}}
+
+\entry{J2.3}{Differentiating through nonunique readouts}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:J2.3}
+\stepid{a} Suppose the finite columns of \(A(x):\mathbb R^p\to L^2\) and targets \(Y_j(x)\) are \(C^2\) on a common open set, with constant design rank and coexisting unrestricted least-squares heads. Then \(P=A(A^*A)^\dagger A^*\) is \(C^2\). With \(r_j=(I-P)Y_j\), the fitted risks are \(R_j=\|r_j\|^2\) and
+\[
+ dR_j[v]=2\langle r_j,dr_j[v]\rangle,\qquad
+ d^2R_j[v,v]=2\|dr_j[v]\|^2+2\langle r_j,d^2r_j[v,v]\rangle.
+\]
+
+
+\stepid{b} On a smooth section removing risk-invariant directions, stationarity and a positive definite primary Hessian suffice for the local hypotheses of \hyperref[full:J2.1]{J2.1} on a small closed ball. A trainable linear unit realizes this case.
+
+
+\stepid{c} A redundant scale can make that Hessian singular. Rank loss can make fitted risk discontinuous, and constant rank alone permits a kink.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:J2.3}
+\noindent\textit{(a)}\quad On a fixed law let \(A(x):\mathbb R^p\to L^2\) have \(C^2\)
+columns on an open parameter neighborhood, including constants and
+all authorized common features. Assume constant rank. Let \(Y_j(x)\)
+be finite families of \(C^2\) target columns with independent
+coexisting least-squares heads. For every positive eigenvalue
+\(\lambda\) of \(A^*A\) take \(Au/\sqrt\lambda\) with \(u\)
+a corresponding orthonormal eigenvector. These form an orthonormal
+basis of the range since the remaining eigenvectors are killed by
+\(A\). Thus \(P=A(A^*A)^\dagger A^*\) projects onto that range.
+A maximal independent subfamily \(B\) remains independent near the
+point by positivity of its Gram determinant. Constant rank makes
+its span the entire range. Therefore \(P=B(B^*B)^{-1}B^*\) is
+\(C^2\), also true at rank zero where \(P=0\).
+By orthogonality the loss at an arbitrary prediction splits as
+\(\|(I-P)Y_j\|^2+\|PY_j-AW\|^2\). The latter can be set to zero
+for all columns at once. With \(r_j=(I-P)Y_j\), differentiation
+of \(R_j=\|r_j\|^2\) gives
+\[
+ dR_j[v]=2\langle r_j,dr_j[v]\rangle,\quad
+ d^2R_j[v,v]=2\|dr_j[v]\|^2+2\langle r_j,d^2r_j[v,v]\rangle .
+\]
+For moving targets this includes
+\(d^2r_j=(I-P)d^2Y_j-2(dP)dY_j-(d^2P)Y_j\) along the line.
+
+\noindent\textit{(b)}\quad On a writable section removing risk-invariant parameters, suppose
+the primary derivative vanishes and its quadratic form is positive
+on every nonzero velocity. Compactness of the unit sphere gives a
+positive lower bound, so Taylor expansion gives a strict unique
+minimum on a small closed ball. Margin derivatives of both orders
+are the risk derivatives multiplied by \(-1/s_j\).
+For independent fair signs \(X,Y\), a unit with output
+\(s(X+tY)\) near \(s=1\) admits section \(s=1\).
+The primary target \(X\) has slope \(1/(1+t^2)\), zero intercept
+and risk \(t^2/(1+t^2)\), of second derivative two at zero.
+For any extra scalar target \(W\), the intercept \(\mathbb E W\)
+and slope \(\mathbb E[(X+tY)W]/(1+t^2)\) fit simultaneously.
+
+\noindent\textit{(c)}\quad Retaining \(s\) divides each slope by \(s\) without changing risks,
+so the primary Hessian is singular. Replacing the unit by \(tX\)
+makes the risk for \(X\) zero away from zero and one at zero.
+For \(X+t_+Y\), \(t_+=\max(0,t)\), the rank stays constant yet
+risk for \(X+Y\) is \(2-(1+t_+)^2/(1+t_+^2)\), with one-sided
+derivatives zero and minus two. The three obstructions concern
+different hypotheses.
+\end{proof}
+\returnlink{J2.3}{\hyperref[thm:second]{Main text, p.~\pageref*{thm:second}}}
+
+\entry{J3.1}{The balanced second variation}
+Assume the active margins of \hyperref[full:J2.1]{J2.1} admit expansions
+\(m_i(x)=b+g_i^\top x+Q_i[x,x]/2+o(\|x\|^2)\)
+with symmetric bilinear \(Q_i\). Suppose
+\(\Lambda=\{w\ge0:\sum w_i=1,\ \sum w_i g_i=0\}\) is nonempty,
+with indices in \(I\). Let \(K_0=\{v:g_i^\top v\ge0\text{ for all }i\}\),
+\(V_0=K_0\cap\{\|v\|_H\le1\}\), \(q(v,w)=\sum w_iQ_i[v,v]\).
+\par\needspace{5\baselineskip}\begin{lemma}\label{claim:J3.1}
+\stepid{a} Both extrema in \(\beta=\max_{v\in V_0}\min_{w\in\Lambda}q(v,w)\) are attained. This equals the largest \(t\) for which a single \(v\in V_0\) has \(q(v,w)\ge t\) for every balanced \(w\). Whitening by \(H^{1/2}\) preserves the value.
+
+
+\stepid{b} The value is unchanged by any local \(C^2\) coordinate change fixing zero with invertible derivative there.
+\end{lemma}
+\begin{proof}\phantomsection\label{deriv:J3.1}
+\noindent\textit{(a)}\quad The weight set is closed in a finite simplex and \(V_0\) is compact
+and contains zero. Hence the inner minimum exists and its change
+between \(v,v'\) is bounded by \(\max_i|Q_i[v,v]-Q_i[v',v']|\).
+It is continuous and has a maximizer on \(V_0\). Thus
+\[
+ \beta=\max_{v\in V_0}\min_{w\in\Lambda}q(v,w)
+ =\max\{t:\exists v\in V_0,\ \forall w\in\Lambda,\ t\le q(v,w)\}.
+\]
+For the Euclidean formulation put \(y=H^{1/2}v\).
+The constraints become \(\|y\|\le1\) and
+\((H^{-1/2}g_i)^\top y\ge0\), the weights are unchanged, and
+each form is evaluated on \(H^{-1/2}y\). This identifies the same
+set of lower bounds. The normalized primary cost is twice the excess,
+so radius \(\sqrt{2e}\) leaves coefficient \(e\) on the quadratic term.
+
+\noindent\textit{(b)}\quad For a local \(C^2\) change \(x=\psi(y)\) preserving zero with invertible
+derivative \(A\), the primary Hessian becomes \(A^\top HA\) by
+stationarity. Gradients transform to \(A^\top g_i\), preserving
+exactly the balanced weights, and \(v=Au\) bijects the velocity sets.
+The new forms are \(Q_i[Au,Au]+g_i^\top d^2\psi[u,u]\).
+Only after summing against a balanced weight does the last term vanish.
+The ordered maximum of minima is therefore unchanged.
+\end{proof}
+\returnlink{J3.1}{\hyperref[thm:second]{Main text, p.~\pageref*{thm:second}}}
+
+\entry{J3.2}{One second-order correction for all contact tasks}
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:J3.2}\label{pf:second}
+Under \hyperref[full:J3.1]{J3.1}, for \(v\in K_0\) set \(J_v=\{i\in I:g_i^\top v=0\}\) and \(l_v=\min_{w\in\Lambda}q(v,w)\).
+\stepid{a} Every balanced weight is supported on the nonempty set \(J_v\).
+
+
+\stepid{b} For every such \(v\) the maximum below is attained by a single correction \(z\), and the resulting constrained optimum satisfies
+\[
+ \max_z\min_{i\in J_v}(g_i^\top z+Q_i[v,v])=l_v,\qquad M(e)=b+e\beta+o(e).
+\]
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:J3.2}
+\noindent\textit{(a)}\quad Take any \(v\in K_0\), including zero. For every \(w\in\Lambda\),
+the nonnegative numbers \(w_i g_i^\top v\) sum to zero. Thus every
+positive weight is on \(J_v=\{i:g_i^\top v=0\}\), which is nonempty.
+
+\noindent\textit{(b)}\quad Set \(l_v=\min_{\Lambda}q(v,w)\). To find a common correction
+solve \(g_i^\top z\ge l_v-Q_i[v,v]\) on \(J_v\).
+If infeasible, the finite inequality alternative would give
+\(a_i\ge0,\ \sum a_i g_i=0,\ \sum a_i(l_v-Q_i[v,v])>0\).
+To prove the alternative, induct on the number of unknowns.
+Without unknowns a violated row already has the required form.
+Write a row as \(p_i^\top y+a_i' t\ge b_i\). Retain every row
+with \(a_i'=0\). For each pair \(a_i'>0>a_j'\) add row \(i\)
+divided by \(a_i'\) to row \(j\) divided by \(-a_j'\).
+This cancels \(t\) and states exactly that its lower bound from \(i\)
+does not exceed its upper bound from \(j\). When the reduced system is feasible, the finite
+interval bounds admit a lift, including unbounded ends. Induction
+therefore reduces a contradiction to a positive right side with
+zero left side. Normalizing its coefficients to sum one and extending
+by zeros contradicts minimality of \(l_v\). Conversely a minimizing
+weight averages any corrected scores to \(l_v\), so
+\[
+ \max_z\min_{i\in J_v}(g_i^\top z+Q_i[v,v])=l_v .
+\]
+This handles zero gradients and repeated rows.
+
+\paragraph{Returning to the constrained optimum.}
+Take maximizers at budgets \(e\downarrow0\) and a subsequence
+\(x_e/\sqrt{2e}\to v\). Since zero is feasible, the linear term
+forces \(v\in K_0\), and \hyperref[full:J2.1]{J2.1} puts it in the unit ball.
+A balanced weight bounds the minimum above by its average, cancelling
+the entire linear term even for curved paths. Dividing by \(e\)
+and taking the minimum over weights gives upper limit \(l_v\le\beta\).
+For the reverse inequality take a maximizing velocity, shrink it to
+\(v'\) by a factor \(0<\alpha<1\), and use the correction for
+\(v'\) in \(x_e=\sqrt{2e}\,v'+ez\). The primary cost divided by
+\(e\) tends to \(\|v'\|_H^2<1\). Noncontact active margins increase
+on the larger scale \(\sqrt e\), and every contact row gains at
+least \(e\alpha^2\beta+o(e)\). Letting \(\alpha\uparrow1\)
+gives \(M(e)=b+e\beta+o(e)\).
+\end{proof}
+\returnlink{J3.2}{\hyperref[thm:second]{Main text, p.~\pageref*{thm:second}}}
+
+\entry{J3.3}{A sharp local maximum of the weakest margin}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:J3.3}
+\stepid{a} Under \hyperref[full:J2.1]{J2.1} in positive dimension, \(0\in\operatorname{int}G\) iff \(m(x)\le b-c\|x\|\) near zero for some \(c>0\). Then \(M(e)=b\) with unique maximizer zero for every sufficiently small \(e\).
+
+
+\stepid{b} Relative interior alone allows \(M(e)-b=e\) for \(0\le e\le1\). Strict maximality alone need not imply linear decrease.
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:J3.3}
+\noindent\textit{(a)}\quad In positive dimension, if \(G\) contains a ball of radius \(r>0\)
+about zero, testing the point opposite \(x\) gives
+\(\min_I g_i^\top x\le-r\|x\|\). Shrinking the neighborhood absorbs
+the uniform first-order remainder into half that decrease.
+Conversely, if \(m(x)\le b-c\|x\|\) near zero for \(c>0\), applying
+it to every small ray and dividing by its length gives
+\(\min_I g_i^\top v\le-c\) on the unit sphere. Testing \(-v\)
+shows the support of \(G\) dominates that of the radius \(c\) ball.
+Strict separation of a missing point would contradict this inequality.
+Thus zero is interior. All sufficiently small bands lie inside that
+neighborhood, making zero the sole maximizer and \(M(e)=b\).
+
+\noindent\textit{(b)}\quad In the closed unit disk let \(D=x^2+y^2,\ m_\pm=\pm x+y^2\).
+The gradient segment contains zero in relative interior only.
+Here \(m=y^2-|x|\le e\), attained at \(x=0,y=\sqrt e\) throughout
+\(0\le e\le1\). Even strict maximality alone would not prove the
+linear test, as a single row \(-\|x\|^2\) illustrates.
+\end{proof}
+\returnlink{J3.3}{\hyperref[thm:second]{Main text, p.~\pageref*{thm:second}}}
+
+\entry{J3.4}{Curved improvements and a second writable column}
+\par\needspace{5\baselineskip}\begin{proposition}\label{claim:J3.4}
+Use centered white inputs and coexisting free affine heads.
+\stepid{a} A one-column model in dimension three can have negative weakest gain along every nonzero straight ray near zero and positive optimal gain at every budget \(e>0\).
+For the tasks constructed below, with constants \(b_0>0,\ k>\mu>0\), the exact value is
+\[
+ M(e)=b_0\mu\,\frac{2r}{1+\sqrt{1+4k^2r/(1-r)}},\qquad
+ r=\min\{e,(1+k)/(1+2k)\}.
+\]
+
+
+\stepid{b} With \(p>d\ge2\) predict the first \(d\) coordinates, and use tasks \(ah_1\pm bh_{d+1}\) for \(a,b>0\) with thresholds \(b^2\) and unit scales.
+For \(0\le e\le1\), locking columns \(2,\ldots,d\) at their coordinate axes gives
+\(M_{\rm lock}(e)=\max\{0,(b^2-a^2)e-2ab\sqrt{e(1-e)}\}\).
+Releasing column two already achieves \(M_{\rm free}(e)=b^2e\).
+\end{proposition}
+\begin{proof}\phantomsection\label{deriv:J3.4}
+\noindent\textit{(a)}\quad With a white three-vector \(h\), predict \(h_1\) from one unit
+weight \((s,x,y),\ s\ge0\). Give each task \(W_\pm=C_\pm^{1/2}h\)
+its baseline risk as threshold and scale one, where
+\[
+ C_\pm=aI\pm b_0(e_1e_2^\top+e_2e_1^\top)/2+d_\pm e_3e_3^\top .
+\]
+Assume \(b_0>0,\ d_+>0>d_-,\ d_++d_->0,\ a>\max(b_0/2,-d_-)\).
+The eigenvalues \(a\pm b_0/2,\ a+d_\pm\) are positive. Covariances
+give slopes \(s,C_\pm^{1/2}(s,x,y)^\top\). Thus the primary excess
+is \(R=x^2+y^2\) and margins are \(\pm b_0sx+d_\pm y^2\).
+Set \(k=(d_+-d_-)/(2b_0),\ \mu=(d_++d_-)/(2b_0)\) and \(Y=y^2\).
+The weaker margin divided by \(b_0\) is \(\mu Y-|sx+kY|\).
+For every \(e\ge0\) put
+\[
+ r=\min\{e,(1+k)/(1+2k)\},\qquad
+ z=\frac{2r}{1+\sqrt{1+4k^2r/(1-r)}} .
+\]
+The increasing polynomial \(p_r(u)=k^2u^2+(1-r)(u-r)\) on
+\(u\ge0\) has the displayed root \(z\in[0,r]\) by the quadratic formula.
+If \(r>1/2\), then \(k(2r-1)\le1-r\) by the cap on \(r\), so
+\(p_r(2r-1)\le0\). Thus \(2r\le1+z\) for all \(r\), with equality at the cap.
+For \(R\le e\) and \(Y>z\), \((sx)^2=(R-Y)(1-R)\le(R-z)(1-R)\).
+The latter quadratic increases up to \(R=(1+z)/2\). Before saturation
+\(R\le r=e\) and at saturation \(r\) is the vertex. In either case the upper
+bound is \((r-z)(1-r)=k^2z^2\).
+For \(Y\le z\) the value is at most \(\mu z\). Otherwise the value is at most \(\mu Y-k(Y-z)\le\mu z\).
+The column \((\sqrt{1-r},-\sqrt{r-z},\sqrt z)\) attains both
+task margins at \(b_0\mu z=M(e)\). Along a fixed nonzero ray
+\((x,y)=t(u,v)\) the leading term is \(-b_0|u|t\) if \(u\ne0\),
+and otherwise the exact weaker margin is \(d_-v^2t^2<0\).
+
+\noindent\textit{(b)}\quad Let \(p\ge d+1,\ d\ge2\). Predict the first \(d\) white coordinates,
+with tasks \(ah_1\pm bh_{d+1}\), \(a,b>0\), thresholds \(b^2\).
+The fitted slopes in a frame \(A\) are the coordinates under
+\(A^\top\) of each target vector. For \(P=AA^\top\) excess is
+\(\sum_{i>d}P_{ii}\). The smaller improvement cannot exceed the
+average \(a^2(P_{11}-1)+b^2P_{d+1,d+1}\le b^2e\).
+On \(0\le e\le1\), keep the first column and replace only the second
+by \(\sqrt{1-e}\,e_2+\sqrt e\,e_{d+1}\). The cross term vanishes
+and both tasks attain the bound, even for \(p=d+1\).
+With columns two through \(d\) locked instead, let \(s,t\) be the
+absolute first and \((d+1)\)-st components of column one. Even if
+there are unused extra axes, \(s\ge\sqrt{1-e},\ t\le\sqrt e\).
+The weaker margin is \((as-bt)^2-a^2\), with
+\(as-bt\in[a\sqrt{1-e}-b\sqrt e,a]\). Both endpoints are attainable
+in the first and extra coordinate plane. Maximizing the square gives
+\[
+ M_{\rm lock}(e)=\max\{0,(b^2-a^2)e-2ab\sqrt{e(1-e)}\},
+ \qquad M_{\rm release}(e)=M_{\rm free}(e)=b^2e .
+\]
+\end{proof}
+\returnlink{J3.4}{\hyperref[thm:second]{Main text, p.~\pageref*{thm:second}}}
+
+\entry{J3.5}{Second-order paths in a restricted architecture}
+Use the primary risk and margins of \hyperref[full:J2.1]{J2.1} with the second-order expansions of \hyperref[full:J3.1]{J3.1}.
+Let \(\Theta\) be a compact subset of Euclidean space containing zero in its interior. Assume a
+continuous map \(\Phi:\Theta\to K\) is \(C^2\) near zero with
+\(\Phi^{-1}(0)=\{0\}\), injective derivative \(A\) there and
+second derivative \(R\).
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:J3.5}
+\stepid{a} There exists a path approaching zero with image \(\sqrt{2e}\,v+ez+o(e)\) for given \(v,z\) iff these coefficients are realizable as \(v=Au,\ z=Aw+R[u,u]\) for some \(u,w\). Its primary cost divided by \(e\) tends to \(\|v\|_H^2\).
+
+
+\stepid{b} Under the expansions of \hyperref[full:J3.1]{J3.1}, use the pulled-back Hessian \(A^\top HA\), gradients \(A^\top g_i\) and forms \(Q_i[Au,Au]+g_i^\top R[u,u]\). If the restricted balance set is nonempty, \(M_\Theta(e)=b+e\beta'+o(e)\) with the corresponding coefficient. If the free balance set is also nonempty, \(\beta'\le\beta\).
+
+
+\stepid{c} In \hyperref[full:J3.4]{J3.4}(a) the curves \(x=cy^2\) have the same tangent for all \(c\). Their budget limits are
+\(\lim_{e\downarrow0}M_c(e)/e=\max\{0,\min(d_++b_0c,d_- -b_0c)\}\).
+This is positive exactly for \(-d_+/b_0<c<d_-/b_0\).
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:J3.5}
+\noindent\textit{(a)}\quad Suppose a single path tending to zero satisfies
+\(\Phi(\theta_e)=\sqrt{2e}\,v+ez+o(e)\). Injectivity gives
+\(\|\Phi(\theta)\|\ge c\|\theta\|\) locally by subtracting the
+first-order remainder from the least singular value bound.
+Hence \(\theta_e=O(\sqrt e)\). A left inverse \(L\) now gives
+\(\theta_e/\sqrt{2e}\to u=Lv\), so \(v=Au\).
+Applying it again after subtracting \(\sqrt{2e}v\) gives
+\((\theta_e-\sqrt{2e}u)/e\to w=L(z-R[u,u])\).
+Thus \(z=Aw+R[u,u]\), with no assumed expansion for the path itself.
+Conversely \(\theta_e=\sqrt{2e}u+ew\) realizes these coefficients.
+The cost divided by \(e\) tends to \(\|v\|_H^2\), deciding feasibility
+on either strict side of one. At equality a higher-order term matters.
+
+\noindent\textit{(b)}\quad Compactness and the unique preimage exclude other primary optima.
+Taylor substitution gives \(H'=A^\top HA\succ0,\ g'_i=A^\top g_i\),
+\(Q'_i[u,u]=Q_i[Au,Au]+g_i^\top R[u,u]\). Form \(K'_0,\Lambda'\)
+and \(\beta'\) as in \hyperref[full:J3.1]{J3.1} using these data. If \(\Lambda'\ne\varnothing\),
+\hyperref[full:J3.2]{J3.2}'s uniform upper bound and strictly shortened witnesses apply on
+the actual parameter set, giving \(M_\Theta(e)=b+e\beta'+o(e)\).
+Every original balanced weight is still balanced and cancels the
+extra term. The image of each restricted critical velocity is a free
+critical velocity. Thus when both sides are balanced, minimizing over
+the larger weight set and maximizing over fewer velocities yields
+\(\beta'\le\beta\).
+
+\noindent\textit{(c)}\quad Use \hyperref[full:J3.4]{J3.4}(a) with the only parameter \(y\in[-r,r]\) and weights
+\((\sqrt{1-y^2-c^2y^4},cy^2,y)\), \(r>0,\ r^2+c^2r^4<1\).
+The same slopes give cost \(Y+c^2Y^2\), \(Y=y^2\). On this band
+\(s=1+O(e)\), so the smaller margin is
+\(Y[\min(d_++b_0c,d_- -b_0c)+O(e)]\).
+Since \(Y\le e\), this controls all competitors. Both zero and
+\(Y=2e/(1+\sqrt{1+4c^2e})\) are feasible eventually, giving
+\[
+ \lim_{e\downarrow0}M_c(e)/e=\max(0,\min(d_++b_0c,d_- -b_0c)).
+\]
+At a common admissible radius the curves \(c=0,-k\) have the same
+tangent but coefficients zero and \((d_++d_-)/2\), respectively.
+The latter agrees with the free limit since \(z/e\to1\) in \hyperref[full:J3.4]{J3.4}(a).
+The coefficient is positive on the open interval
+\((-d_+/b_0,d_-/b_0)\). Frequencies would require a measure on
+curves or a training law.
+\end{proof}
+\returnlink{J3.5}{\hyperref[thm:second]{Main text, p.~\pageref*{thm:second}}}
+
+\entry{Ia.2}{Shared prediction and opposite task averages}
+\par\needspace{5\baselineskip}\begin{theorem}\label{claim:Ia.2}
+\stepid{a} For \(d\ge1,\ a>0,\ b>c>0\), suppose
+\(T=\left(\begin{smallmatrix}a&b\\-c&0\end{smallmatrix}\right)\otimes I_d\) has operator norm below one. A stationary Gaussian process with white marginals and lag-one cross moment \(T\) exists. For the two-block code \(\cos x\,X_1+\sin x\,X_2\) its per-coordinate shared score \(J\) and direction-averaged forward and reverse task reductions \(F,B\) are
+\[
+ \begin{aligned}
+ J(x)&=[a\cos^2x+(b-c)\sin x\cos x]^2,\\
+ 2F(x)&=(a\cos x-c\sin x)^2+b^2\cos^2x,\\
+ 2B(x)&=(a\cos x+b\sin x)^2+c^2\cos^2x.
+ \end{aligned}
+\]
+The task direction is uniform on the unit sphere and known to the fitted readout.
+
+
+\stepid{b} On \([0,h]\), \(h=\frac12\arctan((b-c)/a)\), \(J,B\) strictly increase and \(F\) strictly decreases. The forward ordering need not hold task by task.
+\end{theorem}
+\begin{proof}\phantomsection\label{deriv:Ia.2}
+\noindent\textit{(a)}\quad Let \(d\ge1,\ a>0,\ b>c>0\), and
+\(T=\left(\begin{smallmatrix}a&b\\-c&0\end{smallmatrix}\right)
+\otimes I_d\) have operator norm below one. Then \(G=I-T^\top T\)
+is positive definite. For independent standard Gaussian vectors
+\(\xi_k,\ k\in\mathbb Z\), take
+\[
+ X_k=\sum_{n\ge0}(T^\top)^nG^{1/2}\xi_{k-n}.
+\]
+The \(L^2\) norms of the terms are bounded by
+\(\|T\|_{\rm op}^n\sqrt{\tr G}\).
+Every finite linear combination of times is an \(L^2\) limit of
+centered Gaussians, whose variances converge. The characteristic
+functions converge by \(|e^{itx}-e^{ity}|\le |t||x-y|\).
+Thus the process is Gaussian, and shifting innovations proves strict
+stationarity. Covariances telescope to
+\(I-(T^\top)^{N+1}T^{N+1}\to I\).
+The recursion \(Y=X_{k+1}=T^\top X_k+G^{1/2}\xi_{k+1}\) gives
+\(\mathbb E XY^\top=T\) for \(X=X_k\).
+
+Let \(f_x(X)=\cos x\,X_1+\sin x\,X_2\) for the two blocks.
+Both outputs are white. Their cross matrix at angles \(x,y\)
+is \(q(x,y)I_d\), where
+\(q(x,y)=(a\cos x-c\sin x)\cos y+b\cos x\sin y\).
+Thus the per-coordinate fitted score in either shared direction is
+\(J(x)=[a\cos^2 x+(b-c)\sin x\cos x]^2\).
+Independently sample \(w=(w_1,w_2)\) uniformly on \(S^{2d-1}\)
+and reveal it to the readout. By the affine fit the reductions for
+predicting \(w^\top Y\) and in reverse \(w^\top X\) are respectively
+\[
+ \|(a\cos x-c\sin x)w_1+b\cos x\, w_2\|^2,\qquad
+ \|(a\cos x+b\sin x)w_1-c\cos x\, w_2\|^2 .
+\]
+Reflection kills the off-diagonal moments and permutations equalize
+the diagonal entries, whose sum is one. Therefore the means satisfy
+\[
+ 2F(x)=(a\cos x-c\sin x)^2+b^2\cos^2x,\quad
+ 2B(x)=(a\cos x+b\sin x)^2+c^2\cos^2x .
+\]
+
+\noindent\textit{(b)}\quad Let \(h=\tfrac12\arctan((b-c)/a)\), \(0\le t<u\le h\), and
+\(s=t+u,\ D_1=(b-c)\cos s-a\sin s>0\) since \(s<2h\).
+Subtracting with the sum and difference identities gives
+\[
+ \begin{aligned}
+ q(u,u)-q(t,t)&=\sin(u-t)D_1,\\
+ 2(F(t)-F(u))&=\sin(u-t)[(a^2+b^2-c^2)\sin s+2ac\cos s],\\
+ 2(B(u)-B(t))&=\sin(u-t)[(b^2-c^2)\sin s+
+                         a((b+c)\cos s+D_1)] .
+ \end{aligned}
+\]
+All right sides are positive. The shared covariance is positive, so
+\(J\) increases, \(F\) decreases and \(B\) increases on the closed
+interval. No pointwise task ordering follows. In one coordinate
+pair the forward coefficient vectors at zero and at \(x>0\) have
+determinant \(bc\sin x\). A unit task perpendicular to the first
+but not the second improves.
+\end{proof}
+\returnlink{Ia.2}{\hyperref[thm:columns]{Main text, p.~\pageref*{thm:columns}}}
+
+\entry{Ia.3}{Comparison against every fixed target angle}
+\par\needspace{5\baselineskip}\begin{corollary}\label{claim:Ia.3}\label{pf:columns}
+\stepid{a} Under \hyperref[full:Ia.2]{Ia.2} with \(a\ge c\), on the entire square \([0,h]^2\) the forward cross coefficient \(q(x,y)\) is positive with \(q_x<0<q_y\).
+
+
+\stepid{b} For every fixed \(y\) in this interval and \(0\le t<u\le h\), \(S(t,y)>S(u,y)\) and \(S(y,t)<S(y,u)\), where \(S=q^2\).
+Writing \(L=1-S\) for fitted risk per coordinate gives
+\(L(t,u)<L(u,u)<L(t,t)<L(u,t)\).
+\end{corollary}
+\begin{proof}\phantomsection\label{deriv:Ia.3}
+\noindent\textit{(a)}\quad Add \(a\ge c\) in \hyperref[full:Ia.2]{Ia.2}. On the entire square \([0,h]^2\),
+\(a\cos x-c\sin x>0\), hence \(q>0\) and the fitted score is
+\(S(x,y)=q(x,y)^2\). Directly
+\[
+ \begin{aligned}
+ q_x&=-(a\sin x+c\cos x)\cos y-b\sin x\sin y<0,\\
+ q_y&=\cos x(b\cos y-a\sin y)+c\sin x\sin y>0 .
+ \end{aligned}
+\]
+The last strict inequality uses \(a\tan y\le a\tan h<b-c\);
+it includes both endpoints. Positivity of \(q\) throughout would
+in fact require only \(a>c\tan h\), as the corner \((h,0)\) shows.
+
+\noindent\textit{(b)}\quad Fix any target \(y\in[0,h]\). The mean value theorem and positivity
+give \(S(t,y)>S(u,y)\) for \(0\le t<u\le h\).
+Reversing time transposes the cross matrix and swaps the angle roles,
+so \(S(y,t)<S(y,u)\). This comparison holds for every fixed target
+angle despite the increasing diagonal score.
+
+For a whitened output with cross matrix \(qI_d\), the slope \(qI_d\)
+and zero intercept give fitted risk per coordinate \(L=1-q^2\) by
+\hyperref[full:Ia.1]{the affine regression identity}.
+Using \(y=u\) and \(y=t\) in turn gives \(L(t,u)<L(u,u)\) and
+\(L(t,t)<L(u,t)\). Between them, \hyperref[full:Ia.2]{Ia.2(b)}
+gives \(L(u,u)<L(t,t)\). These are exactly the three strict
+inequalities in \eqref{eq:four}. Transposition fixes both diagonal scores.
+\end{proof}
+\returnlink{Ia.3}{\hyperref[thm:columns]{Main text, p.~\pageref*{thm:columns}}}
+

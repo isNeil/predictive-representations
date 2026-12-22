@@ -1,0 +1,86 @@
+{
+  "mathlib": {
+    "git": "https://github.com/leanprover-community/mathlib4.git",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "packages": {
+    "Cli": [
+      "https://github.com/leanprover/lean4-cli",
+      "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+    ],
+    "LeanSearchClient": [
+      "https://github.com/leanprover-community/LeanSearchClient",
+      "99657ad92e23804e279f77ea6dbdeebaa1317b98"
+    ],
+    "Qq": [
+      "https://github.com/leanprover-community/quote4",
+      "dea6a3361fa36d5a13f87333dc506ada582e025c"
+    ],
+    "aesop": [
+      "https://github.com/leanprover-community/aesop",
+      "725ac8cd67acd70a7beaf47c3725e23484c1ef50"
+    ],
+    "batteries": [
+      "https://github.com/leanprover-community/batteries",
+      "8da40b72fece29b7d3fe3d768bac4c8910ce9bee"
+    ],
+    "importGraph": [
+      "https://github.com/leanprover-community/import-graph",
+      "d768126816be17600904726ca7976b185786e6b9"
+    ],
+    "plausible": [
+      "https://github.com/leanprover-community/plausible",
+      "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805"
+    ],
+    "proofwidgets": [
+      "https://github.com/leanprover-community/ProofWidgets4",
+      "556caed0eadb7901e068131d1be208dd907d07a2"
+    ]
+  },
+  "proofs": {
+    "proofs/PaperI/FixedTarget/AnglesI.lean": "17db386149b17b3a82de3da14403f1fe0708484c9b3b12f665161ece69536b46",
+    "proofs/PaperI/FixedTarget/DecodeA.lean": "54f38cc10dd441306c3b50fc64c4ed2ab3d3d927ed84b249af0e0da13c543017",
+    "proofs/PaperI/FixedTarget/DenseA.lean": "915cdaaa289d8df0552d98d45e095f3d343c91b34cede199c7bdd551177f52e3",
+    "proofs/PaperI/FixedTarget/FixedTarget.lean": "3af7f80180a61f99b885acc6e804932d3fcbdb93e3d764e1879b2304dd9fe901",
+    "proofs/PaperI/FixedTarget/FourCells.lean": "75bda538631a465fc2bf91f7469c9c64af9f1cc8ed3eafb2c5f42a073f21cf6c",
+    "proofs/PaperI/FixedTarget/LimitA.lean": "dbfac31a4ce32f6a62d99cfc388bf66c222076ecff02549ec750ae369ca4ba5c",
+    "proofs/PaperI/FixedTarget/RiskA.lean": "40a8e5933dcc8c98f3ac6870baa607cfb4391d2340ad1f3ede0069870abdfcb1",
+    "proofs/PaperI/FixedTarget/SquareA.lean": "d918a6c4b802cf67d01df780464e4d3e19121e2dc3967d4a452559b11a3ee79c",
+    "proofs/PaperI/PlanScores.lean": "72b5f6515a73a627f77cb8c0db7976d3c67f68726d70b90fb1c5862591d64ad1",
+    "proofs/PaperI/Shared/AnglesI.lean": "ae14e0b6c9775621603bb1c5031364841acc7997139b99f11aa7d9f089ed75f0",
+    "proofs/PaperI/Shared/Assemble6.lean": "e36265308f2f9600c50e8e9ce3a4e8bec5b64bd15c749cf813242091bd07854b",
+    "proofs/PaperI/Shared/Basis.lean": "8398844c93db2debfe6754d36a004d780c029df63f9b7b1c90fd94b7a8d43b09",
+    "proofs/PaperI/Shared/Block147.lean": "15b4e9c33262a9bb5539e709fa227113304d97e72ced827a1484720146b15f90",
+    "proofs/PaperI/Shared/Coordinates6.lean": "41ea02d8761b355445e9a1266d11047fbd912e28d9743ca77500b40f6e6c2729",
+    "proofs/PaperI/Shared/Couple.lean": "c23a30320585019d4dbef26748fd6892a7f38c50cfd1d9e9321ce96b6e783f46",
+    "proofs/PaperI/Shared/Entry.lean": "fb90777221927a25fc5048905405b1206748834a1578bfb5dc1c49ecfbb63de2",
+    "proofs/PaperI/Shared/Final6.lean": "ca1b1db0e3e4ce151d86fd5b8c6fab56b23bb7b770ca3c440971b4768f0eff29",
+    "proofs/PaperI/Shared/Fit6.lean": "d98046aa3d9ac05c7793b669f98baf21cef9796e476cd1a23f7e51ab8f51c31c",
+    "proofs/PaperI/Shared/Frame6.lean": "80c32828e0dc4681195378c94b566e230ac27d56017140a116135c2ef9e60ddd",
+    "proofs/PaperI/Shared/Gap6.lean": "044db9c130029ea4ea986ec5144ec2e6c3e8697529186daa7bf5493806be9072",
+    "proofs/PaperI/Shared/GaussianPair.lean": "988b51702695c932d2dbe7c608f3193f12f0936efad9f397ee6de86faa3067c4",
+    "proofs/PaperI/Shared/Global6.lean": "5f4d4941a55c1aabbec7d4e48e17b4d259349298cab8538ff43b1c468427b6b7",
+    "proofs/PaperI/Shared/Growth170.lean": "7f5d27103ccb000cd2a25160529b14a7f282edc2694ec4038078da0b5440eb86",
+    "proofs/PaperI/Shared/High.lean": "5ef7ca2d90bab2c28273f6db8f7b5bec02a59b42df9ece00c0d695cd103bc300",
+    "proofs/PaperI/Shared/Ia5.lean": "9f02e1df9d353b350b6db980eaada9eb72625b291cca81f7a2dc43a5c26d7a38",
+    "proofs/PaperI/Shared/Interval165.lean": "f1d02349b107c1a1d79acaf31ee8143e89b3cc7be4ed7ca86e519b43079b4384",
+    "proofs/PaperI/Shared/Layers.lean": "10646a5a5ca52871fda4b4e0f22b73395d6c3ab8a7813ba4a261664cfd6ad55c",
+    "proofs/PaperI/Shared/Low.lean": "877c9472b83b9c5022c8b8fec53eb899f7ec93068e57beb7500f84d27d7401ec",
+    "proofs/PaperI/Shared/Mixture.lean": "4efd631e74ab0db1d10d021315a92380dc2f731e74e8f0c24a7d2210d83cd381",
+    "proofs/PaperI/Shared/NearOptimal161.lean": "d2f12267448103adf1feffb5723a4a93c164c879d0533fb34960c0ad9d339296",
+    "proofs/PaperI/Shared/NextGrowth.lean": "675c32643fbe57ca41f093252fa6e3b50c5036757b6c2142e037b5338ede0cb7",
+    "proofs/PaperI/Shared/NextRotation.lean": "5ff25bf20447620a967e77fcdae9c15ecd570dc49613e24d5812fee7c5dc97b4",
+    "proofs/PaperI/Shared/Orbit6.lean": "5911c87c8988d3a36286515c87245518329d6e844f65c3eb7d46e3eeae92d6be",
+    "proofs/PaperI/Shared/Original.lean": "03b0eaf9c038516451d73ca3557051621297423f8783dffc64ba10fac6f6c964",
+    "proofs/PaperI/Shared/Own169.lean": "d188b175a32a84d659b71e890c3312d639a7518b370be15c89343ad143df6244",
+    "proofs/PaperI/Shared/Paper2Tilt91.lean": "0b91a8de734318a12dbcebaed0b4d7f1af643c62380d69022932b08caf595c81",
+    "proofs/PaperI/Shared/Poly.lean": "021e0e800665815db2a3c398f5fe8d19a141bc1de7bb8eb085bbd43e6a4962c7",
+    "proofs/PaperI/Shared/Readout.lean": "69a52fd6c0d863b223ec4a0ab533e682d238257049fd49c8184c6983842cce04",
+    "proofs/PaperI/Shared/Spectral6.lean": "7769f7db54e56daf8bbdf1787bfc72c614803e9ed220a74a0ca7b8b7cf6aa9c2",
+    "proofs/PaperI/Shared/Svd.lean": "4c0b94af65140dbae20ba87aa9da18cef309507dd43e0b6af7417fa6cfaf846b",
+    "proofs/PaperI/Shared/Tensor.lean": "f5e064ef38713083e6a8a8d2cb70a2bd841ce3cf7a1c79bc02bb828a06a395e6",
+    "proofs/PaperI/Shared/Unique.lean": "ddc2f9fe02ff38a8d2131e35a162bc6df610e6463afaced66cbe03bc3a903e38",
+    "proofs/PaperI/Shared/Wick.lean": "257c3f0fe5b0958a80bbd1356bc6fd38f14cd7e73d5687419d60ba7b6930029a"
+  },
+  "toolchain": "leanprover/lean4:v4.24.0"
+}

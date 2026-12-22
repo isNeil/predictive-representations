@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{193345}
+\definecolor{teal}{HTML}{11695E}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={What Does a Predictive Objective Select? Why JEPA Alone May Not Be Enough for General-Purpose World Models}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}LEARNING BY PREDICTION \enspace / \enspace I}
+\fancyhead[R]{\small\sffamily\color{teal}THEORY \enspace / \enspace SECTIONS 2--4}
+\fancyfoot[L]{\small\sffamily\color{teal}What Does a Predictive Objective Select? \enspace $\cdot$ \enspace Working draft}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex}{.7ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.2ex}{.55em}
+\setlength{\parskip}{.34em}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+{\LARGE\bfseries\color{ink}What Does a Predictive Objective Select?\par}
+{\large\color{teal}Why JEPA Alone May Not Be Enough for General-Purpose World Models\par}
+\setcounter{section}{1}
+\input{sections/protocol}
+\input{sections/fixed-target}
+\clearpage
+\input{sections/changing-target}
+\end{document}

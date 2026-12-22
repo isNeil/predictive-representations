@@ -1,0 +1,146 @@
+\subsection{Can a more expressive encoder rescue JEPA?}
+\label{sec:global}
+
+Could an encoder outside the interval win by learning nonlinear
+features of the same width (\hyperref[question:07]{question 7})? Retain the Gaussian law in Theorem~\ref{thm:columns}.
+Write \(s=\|T\|_{\rm op}\), \(k=(b+c)/2\),
+\(\Delta=\sqrt{a^2+(b-c)^2}\) and \(\lambda=(a+\Delta)/2\).
+Let \(\Pi_1\) project onto the linear functions of a standard Gaussian
+frame. Let \(\Pi_+\) and \(\Pi_-\) project onto the spans of the
+coordinates of \(g_h\) and \(g_h^\perp=-\sin h\,X_1+\cos h\,X_2\),
+respectively. These are orthogonal and sum to \(\Pi_1\).
+For a centered whitened code with \(d\) coordinates define
+\[
+ Q=\sum_i\|(I-\Pi_1)f_i\|_2^2,\qquad
+ V_-=\sum_i\|\Pi_-f_i\|_2^2.
+\]
+The first term counts energy in nonlinear features. The second
+counts energy in the other linear eigenspace of the symmetric part
+of \(T\). Both use the same marginal law.
+
+\par\needspace{6\baselineskip}\begin{theorem}[All global optimizers under two gaps]\label{thm:global}
+Suppose \(A=\lambda^2-2s^4>0\) and \(B=a\Delta-2k^2>0\).
+Allow every measurable, centered, whitened \(d\)-coordinate code
+with finite second moment, shared across time. Write
+\(C_f=\mathbb E[f(X)f(X')^\top]\). Its total risk with an optimal
+affine predictor satisfies
+\begin{equation}\label{eq:jointgap}
+ D(f)-d(1-\lambda^2)=d\lambda^2-\|C_f\|_F^2
+       \ \ge\ A Q+B V_- .
+\end{equation}
+The minimum is \(D_*=d(1-\lambda^2)\). The minimizers are exactly
+\(O g_h\) almost surely, with \(O^\top O=I_d\).
+Any subclass containing a member of this orbit has precisely its
+intersection with the orbit as minimizers.
+\end{theorem}
+
+The distinction between the two terms is observable even in this
+model. The competing code \(g_0\) is linear, so \(Q=0\), but
+\(V_-=d\sin^2h>0\). Dropping the second term would give no
+quantitative penalty for this competitor.
+
+Both gaps hold on an open set. Fix \(a>0\). As \(0<c<b\) tend to zero,
+\(B\to a^2>0\). Choose \(c<b<a\) with \(B>0\). Rescaling by \(r>0\)
+gives \(B_r=r^2B\) and \(A_r=r^2(\lambda^2-2r^2s^4)\).
+For small \(r\), \(rs<1\) and both gaps are positive, also for nearby
+parameters by continuity. \(B\) controls linear competitors and \(A\)
+controls higher Gaussian degrees.
+
+\paragraph{How close must a good predictor be?}
+Take \emph{any} installed affine predictor with total risk at most
+\(D_*+e\). Optimizing its head on the same code can only reduce
+that risk. As \(Q+V_-\) counts the entire energy outside the
+optimal linear subspace, \eqref{eq:jointgap} gives
+\begin{equation}\label{eq:budget}
+ \sum_i\|(I-\Pi_+)f_i\|_2^2=Q+V_-
+   \le \min\{d,e/\min(A,B)\}.
+\end{equation}
+For a per-coordinate tolerance, multiply it by \(d\) before
+applying this formula. The bound degrades near either gap boundary.
+The proof controls every smaller linear frame, then the higher
+Gaussian degrees, before combining them for one shared code.
+\prooflink{global} See also \hyperref[full:Ia.4]{the linear compression bound}.
+The \hyperref[gs:1]{eleven-step Gaussian proof} gives the operator bound for arbitrary finite families.\prooflink{gaussian}
+
+\par\needspace{6\baselineskip}\begin{corollary}[One competitor for an interval of fixed forecasts]\label{cor:interval}
+Under Theorem~\ref{thm:global}, for every globally optimal shared code
+\(f\) and every \(0\le y\le h\), the refitted risk per coordinate on
+\(g_y(X')\) satisfies \(L(f,y)=L(h,y)>L(0,y)\).
+In particular, let \(\mathcal L(p,q)\) be the best affine squared risk
+per coordinate for predicting \(q(X')\) from \(p(X)\). Then
+\begin{equation}\label{eq:own}
+ \boxed{\ \mathcal L(g_0,f)<\mathcal L(f,f)
+                 <\mathcal L(g_0,g_0)\quad
+         \text{for every } f\in\arg\min D.\ }
+\end{equation}
+The challenger \(g_0\) is independent of the chosen minimizer.
+\end{corollary}
+\begin{proof}\phantomsection\label{pf:interval}
+By \hyperref[pf:global]{the equality case}, \(f=Og_h\) almost surely
+for a fixed orthogonal matrix \(O\). For any angle \(x\), write
+\(u=Og_x(X)\), \(v=g_y(X')\). The two vectors are centered with
+identity covariance. Multiplying the two block rows against \(T\) gives
+\[
+ C=\mathbb E[uv^\top]=q(x,y)O,\qquad
+ q(x,y)=(a\cos x-c\sin x)\cos y+b\cos x\sin y.
+\]
+For every slope \(H\) and intercept \(z\), expansion and completion of
+the square give
+\[
+ \mathbb E\|v-Hu-z\|^2
+ =d-2\tr(HC)+\|H\|_F^2+\|z\|^2
+ =d(1-q(x,y)^2)+\|H-C^\top\|_F^2+\|z\|^2 .
+\]
+Thus the minimum is attained at \((C^\top,0)\). Dividing by \(d>0\)
+removes the width and leaves the same risk for every \(O\).
+Take \(x=h\) for the optimizer and \(x=0,O=I\) for the competitor.
+The \hyperref[pf:columns]{fixed-column comparison} gives
+\(q(h,y)^2<q(0,y)^2\) for every \(y\) in the interval. At \(y=0\)
+the risk gap is \(a^2-(a\cos h-c\sin h)^2>0\).
+
+\phantomsection\label{pf:rotated}For the winner's actual target \(f(X')=Og_h(X')\), take any present
+code \(p\). The map \((H,z)\mapsto(O^\top H,O^\top z)\) is a bijection
+of the affine heads. Orthogonality gives
+\[
+ \|Og_h(X')-Hp(X)-z\|^2
+ =\|g_h(X')-O^\top Hp(X)-O^\top z\|^2 .
+\]
+Taking expectations and infima yields \(\mathcal L(p,f)=L(p,h)\),
+where \(L(p,h)\) uses present code \(p\). Apply the interval result at
+\(y=h\) first to \(p=g_0\) and then to \(p=f\). The strict comparison between the two diagonal
+risks follows from Theorem~\ref{thm:columns} at \(t=0,u=h\).
+This proves \eqref{eq:own}.
+\end{proof}
+\paragraph{One model must pass all the tests.}\phantomsection\label{sec:bundle-fail}
+Choose any finite nonempty set of the fixed targets \(g_y(X')\) and a risk threshold strictly
+between the two fitted risks for each. With coexisting free heads,
+one \(g_0\) passes all the tests and each global optimum fails them all.
+The list can be fixed before choosing the optimizer because its fitted
+risk \(L(h,y)\) is independent of the rotation. This separates tasks
+that one code can meet jointly from tasks guaranteed by JEPA optimality.
+A restricted class must contain both the competitor and an orbit member
+for this comparison to transfer directly. The strict inequalities
+persist under small parameter changes. They do not specify the probability
+of learning either code.
+
+\subsection{A positive case for shared prediction}\label{sec:positive}
+
+On a finite stationary chain, let \(Tg=\mathbb E[g(X')\mid X]\)
+on centered \(L^2\). Assume detailed balance and nonnegative spectrum.
+For a shared whitened frame let \(P\) project onto its columns,
+\(M=s_d(T^2)\) the sum of the top \(d\) eigenvalues and
+\(D=d-\|PTP\|_F^2\) the affine risk. Set
+\(\Delta_{\rm sp}=M-\tr(PT^2)\).
+Then
+\[
+ \Delta_{\rm sp}\le D-(d-M)\le2\Delta_{\rm sp}.
+\]
+The leading eigenframe attains \(D_*=d-M\). In general \(D-D_*=\Delta_{\rm sp}+\|(I-P)TP\|_F^2\). Nonnegativity of the spectrum bounds this leakage by the spectral deficit itself.\prooflink{positive}
+
+On three equally likely states, average the identity and the swap of
+the first two states. The centered eigenvalues are \(1,0\). A unit
+line whose squared projection onto the unit eigenvector of eigenvalue one is \(p\) has excesses \(1-p,1-p^2\).
+Their ratio approaches two. The swap alone has eigenvalues \(1,-1\)
+and gives excesses zero and one at \(p=1/2\). Nonnegative spectrum
+therefore matters. Even in the positive case, the desired tasks must
+align with the retained space.

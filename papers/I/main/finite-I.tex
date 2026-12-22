@@ -1,0 +1,44 @@
+\subsection{When sharing can improve statistical accuracy}
+
+Sharing can remove estimation noise. It can also suppress a directional
+signal. The following comparison keeps the observations and evaluation
+tasks identical. Fix \(1\le d<p,\ 0<r<s<1\), a real
+\((p-d)\)-by-\(d\) matrix \(J\), and put
+\[
+ D=\operatorname{diag}(sI_d,rI_{p-d}),\quad
+ F=\begin{pmatrix}0&-J^\top\\J&0\end{pmatrix},\quad
+ T_n=D+n^{-1/2}F .
+\]
+Use \(n\) independent jointly Gaussian pairs with standard normal marginals and within-pair cross moment \(T_n\)
+for sufficiently large \(n\). Concretely, draw independent standard
+\(X,\xi\) in each row and set
+\(Y=T_n^\top X+(I-T_n^\top T_n)^{1/2}\xi\).
+Let \(M=n^{-1}\sum_i X_iY_i^\top\).
+The direct estimator \(P_1\) takes the leading \(d\) left singular
+subspace of \(M\). The shared estimator \(P_0\) maximizes
+\(\|PMP\|_F^2\) among rank-\(d\) orthogonal projectors.
+Allow measurable tie choices using the sample and independent randomness.
+
+Test on a fresh pair, with known independent uniform direction \(w\)
+and an optimal population affine readout of \(w^\top Y\) from \(PX\).
+Averaging over \(w\) yields \(R_n(P)=1-\tr(PT_nT_n^\top)/p\) since
+\(\mathbb E ww^\top=I/p\).
+\par\needspace{6\baselineskip}\begin{theorem}[Local comparison under sharing]\label{thm:sharing}
+For the estimators and fresh-pair risk just defined,
+\begin{equation}\label{eq:sharing}
+ \lim_{n\to\infty} n\,\mathbb E[R_n(P_1)-R_n(P_0)]
+ =\frac{s-r}{p(s+r)}
+ \left(\frac{d(p-d)(1-sr)}2-\|J\|_F^2\right).
+\end{equation}
+For a small enough antisymmetric signal, sharing wins in expectation.
+Above the threshold the direct estimate wins. At equality the difference
+is \(o(1/n)\) and the comparison is unresolved at this order.
+\end{theorem}
+
+Only the skew part separates the two leading errors. Estimating it pays variance in \(d(p-d)\) directions. Discarding it leaves squared bias \(\|J\|_F^2\). The proof controls the expectation of the perturbation remainder for all admissible tie choices.\prooflink{finite}
+The \hyperref[full:S3.2]{continuous sharing calculation} gives the
+corresponding comparison for intermediate sharing weights.
+
+This comparison concerns an empirical cross moment and a specified
+task prior. It does not predict which optimizer a deep network will
+reach or which method wins a particular training run.

@@ -1,0 +1,116 @@
+\section{When does an auxiliary loss pay for itself?}
+\label{sec:aux}
+
+An auxiliary objective can select among equally good predictors,
+spend some prediction accuracy, or do both. Whether the exchange is
+worthwhile depends on the task and the alternatives at the same cost.
+
+\subsection{An exact threshold before any primary loss}
+
+Suppose the minima \(d=\min D\) and \(s=\min_{\{D=d\}}S\) are attained
+on the actual deployment class, and both losses are finite and
+nonnegative. Write \(v=D-d,\ h=s-S\). Define
+\[
+ \lambda_*=\inf_{h>0}v/h,\qquad \inf\varnothing=+\infty.
+\]
+For any finite \(0<\lambda\le\lambda_*\) and \(0<t<\lambda\),
+\[
+ D+tS-(d+ts)=v-th\ \ge\ (1-t/\lambda)v .
+\]
+Indeed \(v\ge\lambda h\) holds on every candidate. A primary optimum
+minimizing \(S\) attains equality at zero. Conversely if \(t>\lambda_*\),
+some candidate beats every primary optimum. At a finite positive
+threshold, a worse primary model ties exactly when the ratio is
+attained with \(h>0\).
+
+With a unique primary optimum on a compact domain and continuous
+losses, a positive threshold is equivalent to \(h\le Cv\) locally
+for some finite \(C>0\). Away from the optimum the denominator
+has a positive minimum and \(h\) is bounded. If locally the feasible
+set is a closed polyhedral cone, \(v\) is bounded above and below by
+positive multiples of squared distance and \(h(x)=q^\top x+O(\|x\|^2)\),
+the condition reduces to \(q^\top u\le0\) on the whole cone. A
+positive derivative along a feasible ray gives an unbounded ratio
+\(h/v\). In the other direction the quadratic remainder suffices.
+A test computed with free heads cannot decide this question for every
+restricted architecture. Freezing a parameter removes directions,
+and tying a head can change the derivative of the actual loss.
+
+\subsection{Efficiency at the cost actually paid}
+
+Use the positive-gap model of Section~\ref{sec:range}, with the fixed
+primary risk and \(S=D_{\rm self}\) from \eqref{eq:self}.
+Below the cutoff write
+\[
+ G=T^\top P_0T+TP_0T^\top-V,\qquad B=G_{21},\qquad
+ \chi=\langle B,B\rangle_* .
+\]
+Expansion of the trace at \(P_0\) gives
+\(S(P(Z))=S(P_0)-2\langle B,Z\rangle_F+O(\|Z\|_F^2)\).
+For a global minimizer \(P_t\) of \(D+tS\), compactness and uniqueness
+of \(P_0\) force \(P_t\to P_0\). Comparing to zero gives
+\(g\|Z_t\|_F^2\le O(t\|Z_t\|_F)\). Completing the square and comparing
+with \(Z_{ji}=t B_{ji}/(k_i-k_j)\) now yields
+\[
+ (Z_t)_{ji}=\frac{tB_{ji}}{k_i-k_j}+o(t),\qquad
+ e_t=D(P_t)-D(P_0)=t^2\chi+o(t^2).
+\]
+The square completion is valid uniformly on the resulting \(O(t)\)
+ball, where the weighted Taylor remainder is \(O(t^3)\).
+When \(\ell\sqrt\chi>0\), the fraction of attainable improvement is
+\begin{equation}\label{eq:eff}
+ \frac{\tr((P_t-P_0)C)}{O_+(e_t)}
+ \longrightarrow \frac{\langle L,B\rangle_*}{\ell\sqrt\chi}.
+\end{equation}
+All three inner products are invariant under basis changes within
+equal-eigenvalue blocks, since each block pair carries a common weight.
+The inverse gaps measure which rotations are cheap. An ordinary
+inner product ignores those prices.
+
+\subsection{Selection when the best predictors form a manifold}
+
+Let the full set of minima of \(D\) be a compact smooth embedded
+submanifold \(M\) in the interior of a compact Riemannian domain.
+Losses are continuous, with \(D\) of class \(C^2\) and \(S\) of class
+\(C^1\) near \(M\). In normal tube coordinates \((y,n)\), suppose
+the normal Hessian \(H_y\) is uniformly positive. Put
+\(s_y=d_NS(y),\ c_y=\|s_y\|_{H_y^{-1}}\),
+\(T_0=\arg\min_M S\) and \(c_*=\max_{T_0}c_y\).
+Then
+\begin{equation}\label{eq:tube}
+ \min(D+tS)=D_*+t\min_M S-\tfrac12t^2c_*^2+o(t^2).
+\end{equation}
+
+Here is why the second selection is needed. Outside any fixed small
+tube the primary loss has a positive gap. Within it uniform Taylor
+expansion gives a positive quadratic lower bound in the normal
+coordinate. Comparing with the foot point forces \(\|n\|=O(t)\)
+for a fiber minimizer. Completing the square gives
+\[
+ D_*+t S(y)-\tfrac12t^2c_y^2
+ +\tfrac12\|n+tH_y^{-1}s_y\|_{H_y}^2+o(t^2)
+\]
+uniformly on that scale. The trial displacement \(-tH_y^{-1}s_y\)
+is feasible for small \(t\). A global \(o(t^2)\)-near minimizer also
+lies on this scale by comparison with its foot point. Its foot points
+can only accumulate in \(T_0\) by the order-\(t\) term. Comparison
+with a point attaining \(c_*\) then forces \(c_y\to c_*\),
+\(S(y)-\min_M S=o(t)\) and the square to be \(o(t^2)\).
+This proves \eqref{eq:tube} and identifies the normal displacement.
+
+For \(C^1\) utility constant on \(M\), put \(u_y=d_NU(y)\) and
+\(a_*=\max_M\|u_y\|_{H_y^{-1}}>0\).
+The best utility increment at cost \(e\) is
+\(\sqrt{2e}\,a_*+o(\sqrt e)\) by the same uniform expansion,
+Cauchy--Schwarz and a slightly shortened maximizing displacement.
+Along a selected subsequence with \(y\to x,\ c_x>0\), the efficiency is
+\[
+ -\frac{u_x^\top H_x^{-1}s_x}{a_*c_x}.
+\]
+Even perfect local alignment can waste an opportunity elsewhere.
+On a cylinder let \(D=z^2/2,\ S=C-q(y)z,\ U=a(y)z\) for smooth
+positive \(q,a\) with distinct unique maxima. Take \(C\) large
+enough for nonnegative loss. Selection goes to the maximum \(y_q\)
+of \(q\) with \(z=tq(y_q)\). Efficiency tends to
+\(a(y_q)/\max a<1\). If \(U\) varies on the minimum manifold, the
+loss in utility along that manifold must also be charged.

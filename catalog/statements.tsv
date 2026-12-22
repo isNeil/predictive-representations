@@ -1,0 +1,146 @@
+﻿id	arg	title	group	env	route	number	statement	proof	file	statement_line	proof_line	parts
+A1.1	A1.1	Conditional means and the worst task excess at the prediction floor	A	proposition		A.1	34	34	proofs/A.tex	38	59	a
+A1.1	A1.1:2	Conditional means and the worst task excess at the prediction floor	A	theorem	floor	A.2	35	35	proofs/A.tex	113	127	b
+A1.1	A1.1:3	Conditional means and the worst task excess at the prediction floor	A	corollary	bundle	A.3	36	36	proofs/A.tex	187	203	
+A1.2	A1.2	A prior over tasks and one shared representation	A	proposition		A.4	37	37	proofs/A.tex	240	250	a
+A1.2	A1.2:2	A prior over tasks and one shared representation	A	theorem		A.5	37	37	proofs/A.tex	269	286	b
+A1.2	A1.2:3	A prior over tasks and one shared representation	A	counterexample	alternating	A.6	38	38	proofs/A.tex	306	314	
+A1.3	A1.3	Local length and loss across components of a fiber	A	proposition		A.7	38	38	proofs/A.tex	343	352	a
+A1.3	A1.3:2	Local length and loss across components of a fiber	A	counterexample		A.8	38	38	proofs/A.tex	360	380	b
+A1.4	A1.4	Conditional measures on regular fibers and a branchwise variance bound	A	proposition		A.9	39	39	proofs/A.tex	418	433	a
+A1.4	A1.4:2	Conditional measures on regular fibers and a branchwise variance bound	A	corollary		A.10	40	40	proofs/A.tex	503	523	b
+A1.4	A1.4:3	Conditional measures on regular fibers and a branchwise variance bound	A	lemma		A.11	41	41	proofs/A.tex	536	549	
+A1.5	A1.5	Risk increments after group deletion and optimal refitting	A	proposition		A.12	41	41	proofs/A.tex	576	585	a
+A1.5	A1.5:2	Risk increments after group deletion and optimal refitting	A	corollary		A.13	42	42	proofs/A.tex	623	634	b
+A1.5	A1.5:3	Risk increments after group deletion and optimal refitting	A	counterexample		A.14	42	42	proofs/A.tex	641	647	
+A2.1	A2.1	The least transfer constant over all codes	A	theorem		A.15	42	42	proofs/A.tex	669	674	a
+A2.1	A2.1:2	The least transfer constant over all codes	A	corollary		A.16	43	43	proofs/A.tex	730	742	b
+A2.2	A2.2	Restricted encoders and detection of support violations	A	proposition		A.17	44	44	proofs/A.tex	758	775	a
+A2.2	A2.2:2	Restricted encoders and detection of support violations	A	counterexample		A.18	44	44	proofs/A.tex	786	795	b
+A2.2	A2.2:3	Restricted encoders and detection of support violations	A	lemma		A.19	44	44	proofs/A.tex	806	813	
+A3.1	A3.1	Observation, information, head-class and fitting errors	A	proposition		A.20	45	45	proofs/A.tex	840	854	a
+A3.1	A3.1:2	Observation, information, head-class and fitting errors	A	counterexample		A.21	45	45	proofs/A.tex	868	877	
+A3.1	A3.1:3	Observation, information, head-class and fitting errors	A	proposition		A.22	45	45	proofs/A.tex	887	911	b
+A3.2	A3.2	Sensitivity bounds from arbitrary couplings of histories	A	proposition		A.23	46	46	proofs/A.tex	953	963	a
+A3.2	A3.2:2	Sensitivity bounds from arbitrary couplings of histories	A	corollary		A.24	46	46	proofs/A.tex	973	986	b
+A3.3	A3.3	Projection onto invariant functions and a sharper sensitivity bound	A	lemma		A.25	47	47	proofs/A.tex	1009	1015	a
+A3.3	A3.3:2	Projection onto invariant functions and a sharper sensitivity bound	A	proposition		A.26	47	47	proofs/A.tex	1049	1065	b
+A3.4	A3.4	Calibrated sensitivity requirements for an entire readout class	A	proposition		A.27	48	48	proofs/A.tex	1095	1111	a
+A3.4	A3.4:2	Calibrated sensitivity requirements for an entire readout class	A	proposition		A.28	48	48	proofs/A.tex	1127	1156	b
+A3.4	A3.4:3	Calibrated sensitivity requirements for an entire readout class	A	counterexample		A.29	49	49	proofs/A.tex	1187	1192	
+A3.5	A3.5	Task mixtures and detection by a restricted family of projections	A	proposition		A.30	49	49	proofs/A.tex	1212	1226	a
+A3.5	A3.5:2	Task mixtures and detection by a restricted family of projections	A	theorem		A.31	50	50	proofs/A.tex	1252	1267	b
+A3.5	A3.5:3	Task mixtures and detection by a restricted family of projections	A	corollary		A.32	50	50	proofs/A.tex	1289	1300	
+A4.1	A4.1	Uniform task recovery under a changing teacher	A	theorem		A.33	51	51	proofs/A.tex	1335	1343	a
+A4.1	A4.1:2	Uniform task recovery under a changing teacher	A	corollary		A.34	52	52	proofs/A.tex	1410	1424	b
+A4.2	A4.2	Restrictions tying the teacher, encoder and readouts	A	proposition		A.35	52	53	proofs/A.tex	1452	1472	a
+A4.2	A4.2:2	Restrictions tying the teacher, encoder and readouts	A	proposition		A.36	53	53	proofs/A.tex	1495	1508	b
+A4.2	A4.2:3	Restrictions tying the teacher, encoder and readouts	A	counterexample		A.37	53	53	proofs/A.tex	1521	1533	
+Ia.5	Ia.5	Conditional expectations on higher Gaussian degrees	A	theorem	gaussian	A.38	54	54	proofs/A.tex	1572	1593	a b
+Ia.5	Ia.5:2	Conditional expectations on higher Gaussian degrees	A	counterexample		A.39	59	59	proofs/A.tex	1958	1964	
+Ia.6	Ia.6	Two energy penalties and the optimal shared Gaussian encoder	A	theorem	global	A.40	59	59	proofs/A.tex	1997	2006	a
+Ia.6	Ia.6:2	Two energy penalties and the optimal shared Gaussian encoder	A	corollary		A.41	60	60	proofs/A.tex	2060	2071	b
+Ia.6	Ia.6:3	Two energy penalties and the optimal shared Gaussian encoder	A	proposition		A.42	60	60	proofs/A.tex	2090	2099	
+Ia.7	Ia.7	Time reversal for logarithmic loss and an external task	A	proposition		A.43	61	61	proofs/A.tex	2119	2136	a
+Ia.7	Ia.7:2	Time reversal for logarithmic loss and an external task	A	theorem		A.44	61	61	proofs/A.tex	2162	2192	b
+Ia.7	Ia.7:3	Time reversal for logarithmic loss and an external task	A	counterexample		A.45	62	62	proofs/A.tex	2256	2260	
+B1.1	B1.1	From one joint law to three scores	B	proposition	trace	B.1	64	64	proofs/B.tex	46	77	a b c
+B1.2	B1.2	An integrable family of tasks on a single code	B	proposition		B.2	65	65	proofs/B.tex	163	190	a b
+B1.3	B1.3	The width bound with arbitrary observations	B	theorem	width	B.3	66	66	proofs/B.tex	256	276	a b
+B2.1	B2.1	Finite states, exact collisions and the zero budget	B	theorem		B.4	67	67	proofs/B.tex	358	369	a
+B2.1	B2.1:2	Finite states, exact collisions and the zero budget	B	proposition		B.5	68	68	proofs/B.tex	409	428	b
+B2.1	B2.1:3	Finite states, exact collisions and the zero budget	B	proposition		B.6	69	69	proofs/B.tex	469	489	c
+B2.1	B2.1:4	Finite states, exact collisions and the zero budget	B	counterexample		B.7	69	69	proofs/B.tex	528	532	
+B2.2	B2.2	Random task coverage and simultaneous coverage	B	theorem		B.8	70	70	proofs/B.tex	563	590	a b c
+B3.1	B3.1	Rank and attainment with a fixed skip connection	B	theorem		B.9	71	71	proofs/B.tex	650	686	a b c
+B3.2	B3.2	The least predictive cost of meeting a target	B	theorem		B.10	72	73	proofs/B.tex	768	800	a b c
+B3.3	B3.3	A fixed Gaussian world and a growing family of tasks	B	theorem		B.11	74	74	proofs/B.tex	890	899	a
+B3.3	B3.3:2	A fixed Gaussian world and a growing family of tasks	B	theorem		B.12	74	75	proofs/B.tex	950	977	b
+B3.3	B3.3:3	A fixed Gaussian world and a growing family of tasks	B	theorem		B.13	76	76	proofs/B.tex	1073	1091	c
+B3.4	B3.4	Ridge training and improvement at every minimizer	B	theorem		B.14	77	77	proofs/B.tex	1151	1182	a b c
+B4.1	B4.1	Comparing backbones at the same absolute budget	B	proposition		B.15	78	78	proofs/B.tex	1248	1280	a b
+B4.2	B4.2	The minimum number of additional physical slots	B	theorem		B.16	79	79	proofs/B.tex	1333	1351	a
+B4.2	B4.2:2	The minimum number of additional physical slots	B	proposition		B.17	79	79	proofs/B.tex	1387	1402	b
+B4.2	B4.2:3	The minimum number of additional physical slots	B	counterexample		B.18	80	80	proofs/B.tex	1433	1444	c
+B5.1	B5.1	A sharp comparison of spectral and affine excess	B	theorem	positive	B.19	80	81	proofs/B.tex	1469	1492	a b
+B5.2	B5.2	A shared measurable code at arbitrary precision	B	theorem	digits	B.20	82	82	proofs/B.tex	1589	1613	a b
+B5.3	B5.3	Discontinuous probe accuracy in a refresh process	B	proposition		B.21	83	83	proofs/B.tex	1680	1690	a
+B5.3	B5.3:2	Discontinuous probe accuracy in a refresh process	B	proposition		B.22	83	83	proofs/B.tex	1717	1739	b
+B5.3	B5.3:3	Discontinuous probe accuracy in a refresh process	B	proposition		B.23	84	84	proofs/B.tex	1808	1819	c
+B6.1	B6.1	All affine refits after independent code noise	B	proposition		B.24	85	85	proofs/B.tex	1856	1874	a b
+B6.2	B6.2	Quantization, boundary mass and positive margins	B	proposition		B.25	86	86	proofs/B.tex	1913	1920	a
+B6.2	B6.2:2	Quantization, boundary mass and positive margins	B	proposition		B.26	86	86	proofs/B.tex	1943	1960	b
+B6.2	B6.2:3	Quantization, boundary mass and positive margins	B	proposition		B.27	87	87	proofs/B.tex	1988	2001	c
+B6.3	B6.3	A background reference channel for dependent tasks	B	lemma		B.28	87	87	proofs/B.tex	2031	2039	a
+B6.3	B6.3:2	A background reference channel for dependent tasks	B	theorem	noise	B.29	88	88	proofs/B.tex	2071	2085	b
+B6.3	B6.3:3	A background reference channel for dependent tasks	B	proposition		B.30	89	89	proofs/B.tex	2150	2167	c
+B6.4	B6.4	All minimizers with bounded noise at the training input	B	theorem		B.31	89	89	proofs/B.tex	2212	2232	a b
+J1.1	J1.1	Strict separation and the largest common margin	B	theorem		B.32	90	90	proofs/B.tex	2288	2306	a b
+Recovery	Recovery	Recovery of two scores by a single real subspace	B	theorem	recover	B.33	91	91	proofs/B.tex	2358	2362	
+Price	Price	A supporting price and the zero-budget face	B	proposition	price	B.34	92	92	proofs/B.tex	2425	2433	
+Gap	Gap	The third constraint changes the price	B	counterexample	three	B.35	93	93	proofs/B.tex	2484	2487	
+J1.2	J1.2	Robust guarantees on one frozen installation	B	theorem		B.36	94	94	proofs/B.tex	2547	2573	a b
+J1.2	J1.2:2	Robust guarantees on one frozen installation	B	counterexample		B.37	95	95	proofs/B.tex	2620	2625	
+J1.2	J1.2:3	Robust guarantees on one frozen installation	B	counterexample		B.38	95	95	proofs/B.tex	2652	2666	c
+J1.2	J1.2:4	Robust guarantees on one frozen installation	B	proposition		B.39	96	96	proofs/B.tex	2707	2719	
+J1.2	J1.2:5	Robust guarantees on one frozen installation	B	lemma		B.40	96	96	proofs/B.tex	2751	2766	
+Ia.1	Ia.1	Separating history and target changes under reversal	B	proposition		B.41	97	97	proofs/B.tex	2831	2859	a b c
+Ia.4	Ia.4	Every linear optimum and a sharp competing plane	B	theorem		B.42	98	98	proofs/B.tex	2928	2957	a b c
+C1.1	C1.1	The largest safe auxiliary weight	C	proposition		C.1	100	100	proofs/C.tex	31	43	a b
+C2.1	C2.1	Selection at zero primary cost	C	proposition		C.2	101	101	proofs/C.tex	90	97	a b
+C2.2	C2.2	Restricted heads and the safety threshold	C	proposition		C.3	101	101	proofs/C.tex	119	129	a b c
+C3.1	C3.1	The exact set of codes below the spectral gap	C	theorem		C.4	102	102	proofs/C.tex	189	198	a b c
+C3.2	C3.2	Upper and lower task values at a fixed prediction budget	C	theorem		C.5	103	103	proofs/C.tex	239	250	a b
+C4.1	C4.1	Identifiability of auxiliary efficiency	C	proposition		C.6	104	104	proofs/C.tex	283	294	a b
+C4.2	C4.2	Writable directions at fixed width	C	theorem		C.7	104	104	proofs/C.tex	335	345	a b c
+C5.1	C5.1	Accuracy required of a fitted auxiliary objective	C	theorem	aux	C.8	105	105	proofs/C.tex	400	417	a b c
+C5.2	C5.2	Joint estimation and optimization with a shrinking gap	C	theorem		C.9	106	106	proofs/C.tex	460	474	a b c
+J2.1	J2.1	A sharp lower endpoint for the weakest task	C	theorem		C.10	107	107	proofs/C.tex	563	569	a b
+J2.2	J2.2	The upper endpoint and the price actually paid	C	theorem	first	C.11	108	108	proofs/C.tex	600	612	a b c
+J2.3	J2.3	Differentiating through nonunique readouts	C	proposition		C.12	108	108	proofs/C.tex	647	660	a b c
+J3.1	J3.1	The balanced second variation	C	lemma		C.13	109	109	proofs/C.tex	715	721	a b
+J3.2	J3.2	One second-order correction for all contact tasks	C	theorem	second	C.14	110	110	proofs/C.tex	748	758	a b
+J3.3	J3.3	A sharp local maximum of the weakest margin	C	proposition		C.15	110	110	proofs/C.tex	802	808	a b
+J3.4	J3.4	Curved improvements and a second writable column	C	proposition		C.16	111	111	proofs/C.tex	830	845	a b
+J3.5	J3.5	Second-order paths in a restricted architecture	C	theorem		C.17	112	112	proofs/C.tex	905	916	a b c
+Ia.2	Ia.2	Shared prediction and opposite task averages	C	theorem		C.18	113	113	proofs/C.tex	962	977	a b
+Ia.3	Ia.3	Comparison against every fixed target angle	C	corollary	columns	C.19	114	114	proofs/C.tex	1038	1046	a b
+C6.1	C6.1	The price of moving from an isolated primary optimum	G	theorem		D.1	115	115	proofs/G.tex	23	34	a b
+G4.1	G4.1	Selection on a manifold of primary minima	G	theorem	tube	D.2	116	116	proofs/G.tex	76	92	a b
+G4.2	G4.2	Budget endpoints on a set of tied optima	G	theorem		D.3	117	117	proofs/G.tex	168	174	a b
+G4.3	G4.3	Alignment and the choice of location	G	corollary		D.4	117	117	proofs/G.tex	199	205	a b
+G4.4	G4.4	Tangential drift and higher orders	G	proposition		D.5	118	118	proofs/G.tex	226	242	a b c
+G5.1	G5.1	A single law realizes all three regressions	G	proposition		D.6	119	119	proofs/G.tex	329	339	a b
+G5.2	G5.2	Exact utility endpoints with a finite number of pairs	G	theorem		D.7	120	120	proofs/G.tex	397	409	a b
+G5.3	G5.3	Branch selection and the critical window	G	theorem		D.8	121	121	proofs/G.tex	477	496	a b c
+G5.4	G5.4	Writing a subspace and refitting the backbone	G	proposition		D.9	123	123	proofs/G.tex	649	660	a b
+G5.5	G5.5	Exact capacity of the smaller block	G	theorem		D.10	124	124	proofs/G.tex	738	755	a b
+V1.1	V1.1	Temporal contrast under a shared affine slope	S	theorem		E.1	127	127	proofs/S.tex	38	62	a b
+V1.1	V1.1:2	Temporal contrast under a shared affine slope	S	corollary		E.2	128	128	proofs/S.tex	130	139	c
+V2.1	V2.1	Optimal low-rank extensions of a temporal readout	S	theorem		E.3	129	129	proofs/S.tex	163	187	a b c
+V3.1	V3.1	Temporal information identifiable from permitted batches	S	theorem		E.4	130	130	proofs/S.tex	271	292	a b
+V3.1	V3.1:2	Temporal information identifiable from permitted batches	S	proposition		E.5	131	131	proofs/S.tex	335	346	c
+V3.2	V3.2	Identifiability with a stopped future encoder	S	theorem		E.6	131	132	proofs/S.tex	377	402	a b
+V3.2	V3.2:2	Identifiability with a stopped future encoder	S	counterexample		E.7	132	132	proofs/S.tex	437	452	c
+S1.1	S1.1	Band endpoints without an attained minimum	S	theorem		E.8	133	133	proofs/S.tex	526	551	a b
+S1.2	S1.2	Independent sources with arbitrarily dependent windows	S	theorem	library	E.9	134	134	proofs/S.tex	600	627	a b
+S1.3	S1.3	Two-way transfer under empirical whitening	S	theorem		E.10	135	136	proofs/S.tex	727	762	a b c
+S1.3	S1.3:2	Two-way transfer under empirical whitening	S	counterexample		E.11	137	137	proofs/S.tex	854	862	d
+S2.1	S2.1	Confidence bounds for spectral and implemented efficiency	S	theorem		E.12	138	138	proofs/S.tex	913	940	a b
+S2.1	S2.1:2	Confidence bounds for spectral and implemented efficiency	S	proposition		E.13	139	139	proofs/S.tex	1043	1063	c
+S2.2	S2.2	Common ascent under uncertainty about active tasks	S	proposition		E.14	140	140	proofs/S.tex	1101	1114	a
+S2.2	S2.2:2	Common ascent under uncertainty about active tasks	S	lemma		E.15	141	141	proofs/S.tex	1146	1154	b
+S2.3	S2.3	A feasible improvement beyond the best linearized margin	S	theorem		E.16	141	142	proofs/S.tex	1191	1252	a b c
+S2.3	S2.3:2	A feasible improvement beyond the best linearized margin	S	corollary		E.17	144	144	proofs/S.tex	1399	1408	
+S2.3	S2.3:3	A feasible improvement beyond the best linearized margin	S	counterexample		E.18	144	144	proofs/S.tex	1444	1451	
+S3.1	S3.1	Partial sharing in a stationary exchange process	S	theorem		E.19	145	145	proofs/S.tex	1489	1523	a b c
+S3.2	S3.2	Expected risk for every fixed degree of symmetrization	S	theorem	finite	E.20	147	147	proofs/S.tex	1659	1687	a b
+S4.1	S4.1	Opposite task effects on the same visible history	S	theorem		E.21	150	151	proofs/S.tex	1958	1980	a b
+S4.2	S4.2	Action selection with calibrated proxy scores	S	theorem		E.22	152	152	proofs/S.tex	2065	2091	a b
+S4.2	S4.2:2	Action selection with calibrated proxy scores	S	counterexample		E.23	153	153	proofs/S.tex	2145	2153	c
+Plans	Plans	Plan choice with a uniform error in score differences	S	proposition	plans	E.24	153	153	proofs/S.tex	2168	2176	
+Ia.8	Ia.8	Forward and reverse gains of a physically installed layer	S	proposition		E.25	154	154	proofs/S.tex	2249	2259	a
+Ia.8	Ia.8:2	Forward and reverse gains of a physically installed layer	S	theorem		E.26	155	155	proofs/S.tex	2311	2340	b c
+Ib.1	Ib.1	Joint pass probabilities on one delivery	S	theorem		E.27	156	156	proofs/S.tex	2417	2435	a b
+Ib.1	Ib.1:2	Joint pass probabilities on one delivery	S	counterexample		E.28	157	157	proofs/S.tex	2485	2493	c
+Ib.2	Ib.2	Estimation from sampled task outcomes	S	theorem		E.29	157	157	proofs/S.tex	2516	2544	a b c

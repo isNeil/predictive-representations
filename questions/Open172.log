@@ -1,0 +1,4 @@
+Open172.CompressionGap : Prop
+Open172.JointPrice : Prop
+'Open172.CompressionGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Open172.JointPrice' depends on axioms: [propext, Classical.choice, Quot.sound]

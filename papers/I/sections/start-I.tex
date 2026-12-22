@@ -1,0 +1,71 @@
+\begin{abstract}
+A predictor can improve its score by changing what counts as the
+future. We ask when progress on a predictive objective guarantees that
+one representation supports a specified family of tasks. For a fixed
+target and squared loss, the conditional mean identifies exactly the
+worst task loss compatible with optimal prediction. For a shared,
+whitened encoder with a refitted affine predictor, we exhibit a
+stationary Gaussian family in which every improvement along an interval
+makes every fixed prediction in the family worse. Under two explicit
+gap conditions the endpoint exhausts the globally optimal measurable
+encoders up to rotation. We then compute the price of keeping several
+tasks in one model. Two linear score constraints admit exact projection
+recovery. Three already permit a strict gap. Locally, the closest point
+in a convex hull of task gradients determines the first gain. When
+gradients cancel, a common second-order correction can be decisive.
+These are population guarantees and obstructions. We give separate
+conditions for inferring them from observed data.
+\end{abstract}
+
+\section{What improved when the loss went down?}
+
+Give two predictive models the same history. Each first describes the
+present and then forecasts its own description of the future.
+The second model has lower loss. Now freeze the future description
+chosen by the first model and fit a new predictor to each present
+representation. The first wins. Repeat with the second model's
+future description. The first wins again.
+
+Theorem~\ref{thm:columns} constructs this ordering for an interval of
+whitened representations at every positive width. Neither rescaling the
+output nor fitting a poor predictor explains it. In a subfamily we can
+even solve the global optimization problem over nonlinear measurable
+encoders. The winner can be unique up to a change of orthonormal
+coordinates and still be the worse answer to a fixed question.
+
+\paragraph{What we mean by JEPA alone.}
+We study a shared-encoder prediction criterion with population
+refitting. We state separately when we fix the prediction target,
+change the head or restrict the deployment class.
+Whitening rules out a constant representation. Our question concerns
+what follows from a good value of the specified objective, conditional
+on these restrictions. A system may have further sources of task
+information through its architecture, data selection, supervision,
+action inputs or downstream adaptation. Each can change the answer.
+
+\paragraph{A necessary test for a general-purpose model.}
+Name a family of intended uses, the information each user can access,
+and a resource limit. Can a single deployed model meet every
+requirement? Section~\ref{sec:protocol} separates existence from a
+guarantee for every optimizer. Section~\ref{sec:target} gives a positive
+answer under a precise sufficiency condition. Sections~\ref{sec:changing}
+and~\ref{sec:range} show how the choice of target and the precision of
+a code change the set of answers.
+
+We next ask how much prediction quality one must give up.
+Sections~\ref{sec:joint} and~\ref{sec:local} distinguish simultaneous
+feasibility from a collection of task-specific optima.
+Section~\ref{sec:aux} compares an auxiliary objective with the best
+improvement at its actual prediction cost. Section~\ref{sec:learn}
+separates observable quantities from hidden ones.
+Section~\ref{sec:decision} returns to actions. All budgets below refer
+to risk unless a physical or sampling constraint is specified.
+
+\paragraph{How to read the results.}
+A necessary implication can fail on one law. An interval of failures
+establishes more about stability along that family. A frequency claim
+needs a probability measure on the relevant objects. We keep the law
+of observations, any prior over tasks and the law of a trained model
+distinct throughout.
+
+\clearpage

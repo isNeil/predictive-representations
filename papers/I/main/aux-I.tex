@@ -1,0 +1,152 @@
+\par\needspace{12\baselineskip}\section{When does an auxiliary loss pay for itself?}
+\label{sec:aux}
+
+There are two versions of \hyperref[question:08]{question 8}.
+One adds a second target to JEPA. The other adds JEPA self-prediction
+to a fixed-target objective. They have different baselines.
+
+\paragraph{JEPA as the primary loss.}\phantomsection\label{pf:background-aux}
+In the \hyperref[sec:growing]{growing Gaussian family}, keep the
+shared loss \(D\) and add the squared risk \(S\) of predicting
+the future background \(A'\) from the same code. Allow the two
+fitted heads to coexist. By independence of the innovation, for
+any square-integrable forecast \(p(Z)\),
+\[
+ \mathbb E\|A'-p(Z)\|^2
+ =d(1-\alpha^2)+\mathbb E\|\alpha A-p(Z)\|^2 .
+\]
+Write \(Z'\) for the same encoder's future output and let \(m=\mathbb E[Z'\mid A,B]\).
+The same orthogonality gives \(D=d-\|m\|_2^2+\|m-\widehat Z'\|_2^2\)
+for any square-integrable forecast \(\widehat Z'\) based on \(Z\). The spectral calculation
+in \hyperref[sec:chance]{Section~\ref*{sec:scaling}} bounds
+\(\|m\|_2^2\) by \(\alpha^2(d-H_A)+\beta^2 H_A\).
+Adding the two decompositions gives, for every \(t\ge0\),
+\begin{equation}\label{eq:background-aux}
+ (D+tS)-(1+t)d(1-\alpha^2)\ \ge\ (\alpha^2-\beta^2)H_A .
+\end{equation}
+The code \(Z=A\) attains the lower bound with \(H_A=0\) and both
+heads equal to \(\alpha A\). Every minimizer must therefore have
+\(H_A=0\). Even at arbitrarily large auxiliary weights, the best
+accuracy on each task is \(1/2\). The auxiliary target rewards a
+distinction the code already preserves. A target sensitive to the
+task block need not have this property.
+
+\subsection{An exact threshold before any primary loss}
+
+Suppose the minima \(d=\min D\) and \(s=\min_{\{D=d\}}S\) are attained
+on the actual deployment class, and both losses are finite and
+nonnegative. Write \(v=D-d,\ h=s-S\). Define
+\[
+ \lambda_*=\inf_{h>0}v/h,\qquad \inf\varnothing=+\infty.
+\]
+For any finite \(0<\lambda\le\lambda_*\) and \(0<t<\lambda\),
+\[
+ D+tS-(d+ts)=v-th\ \ge\ (1-t/\lambda)v .
+\]
+Indeed \(v\ge\lambda h\) holds on every candidate. A primary optimum
+minimizing \(S\) attains equality at zero. Conversely if \(t>\lambda_*\),
+some candidate beats every primary optimum. At a finite positive
+threshold, a worse primary model ties exactly when the ratio is
+attained with \(h>0\).
+
+With a unique primary optimum on a compact domain and continuous
+losses, a positive threshold is equivalent to \(h\le Cv\) locally
+for some finite \(C>0\). Away from the optimum the denominator
+has a positive minimum and \(h\) is bounded. If locally the feasible
+set is a closed polyhedral cone, \(v\) is bounded above and below by
+positive multiples of squared distance and \(h(x)=q^\top x+O(\|x\|^2)\),
+the condition reduces to \(q^\top u\le0\) on the whole cone. A
+positive derivative along a feasible ray gives an unbounded ratio
+\(h/v\). In the other direction the quadratic remainder suffices.
+A test computed with free heads cannot decide this question for every
+restricted architecture. Freezing a parameter removes directions,
+and tying a head can change the derivative of the actual loss.
+See \hyperref[full:C1.1]{the threshold characterization} and
+\hyperref[full:C2.2]{the restricted-head counterexamples}.
+
+\subsection{JEPA as the auxiliary loss}
+
+In this section \(t\downarrow0\) through positive values. Use the positive-gap model of Section~\ref{sec:range}, with the fixed
+primary risk and \(S=D_{\rm self}\) from \eqref{eq:self}.
+Below the cutoff write
+\[
+ G=T^\top P_0T+TP_0T^\top-V,\qquad B=G_{21},\qquad
+ \chi=\langle B,B\rangle_* .
+\]
+Expansion of the trace at \(P_0\) gives
+\(S(P(Z))=S(P_0)-2\langle B,Z\rangle_F+O(\|Z\|_F^2)\).
+
+\par\needspace{6\baselineskip}\begin{theorem}[Response to a small auxiliary weight]\label{thm:auxiliary}
+For a global minimizer \(P_t\) of \(D+tS\), one has
+\[
+ (Z_t)_{ji}=\frac{tB_{ji}}{k_i-k_j}+o(t),\qquad
+ e_t=D(P_t)-D(P_0)=t^2\chi+o(t^2).
+\]
+When \(\ell\sqrt\chi>0\), the fraction of attainable improvement is
+\begin{equation}\label{eq:eff}
+ \frac{\tr((P_t-P_0)C)}{O_+(e_t)}
+ \longrightarrow \frac{\langle L,B\rangle_*}{\ell\sqrt\chi}.
+\end{equation}
+\end{theorem}
+All three inner products are invariant under basis changes within
+equal-eigenvalue blocks, since each block pair carries a common weight.
+The inverse gaps measure which rotations are cheap.\prooflink{aux} An ordinary inner product ignores those prices.
+Keeping the visible law fixed with \(B\ne0\), hidden tasks that may be
+functions of history can give limiting efficiencies \(+1,-1\), or
+also zero when \(d(p-d)\ge2\). The same observable law can therefore support opposite transfer effects.
+See \hyperref[full:C4.1]{the indistinguishable laws}.
+
+\subsection{Selection when the best predictors form a manifold}\label{sec:alignment}
+
+When several representations minimize the primary loss, a locally
+efficient direction at one of them can be a poor use of the budget.
+A different minimizer may offer larger task gains at the same cost.
+
+
+\par\needspace{6\baselineskip}\begin{theorem}[Selection along a set of minima]\label{thm:tube}
+Let the full set of minima of \(D\) be a compact smooth embedded
+submanifold \(M\) without boundary in the interior of a compact Riemannian domain.
+Losses are continuous, with \(D\) of class \(C^2\) and \(S\) of class
+\(C^1\) near \(M\). In normal tube coordinates \((y,n)\), suppose
+the normal Hessian \(H_y\) is uniformly positive. Put
+\(s_y=d_NS(y),\ c_y=\|s_y\|_{H_y^{-1}}\),
+\(T_0=\arg\min_M S\) and \(c_*=\max_{T_0}c_y\).
+Then
+\begin{equation}\label{eq:tube}
+ \min(D+tS)=D_*+t\min_M S-\tfrac12t^2c_*^2+o(t^2).
+\end{equation}
+
+First select the smallest value of \(S\) on \(M\). Among such
+points the largest \(c_y\) wins at second order. For a candidate within
+\(o(t^2)\) of the combined minimum, every limiting foot point makes
+both selections, and its displacement satisfies
+\(n=-tH_y^{-1}s_y+o(t)\).
+\end{theorem}\prooflink{tube}
+
+For utility continuous on the domain, \(C^1\) near \(M\) and constant on \(M\), put \(u_y=d_NU(y)\) and
+\(a_*=\max_M\|u_y\|_{H_y^{-1}}>0\).
+The best utility increment at cost \(e\) is
+\(\sqrt{2e}\,a_*+o(\sqrt e)\) by the same uniform expansion,
+Cauchy--Schwarz and a slightly shortened maximizing displacement.
+Along a selected subsequence with \(y\to x,\ c_x>0\), the efficiency is
+\[
+ -\frac{u_x^\top H_x^{-1}s_x}{a_*c_x}.
+\]
+Writing \(a_x=\|u_x\|_{H_x^{-1}}>0\), this ratio factors as
+\[
+ \underbrace{\frac{-u_x^\top H_x^{-1}s_x}{a_x c_x}}_{\text{alignment at }x}
+ \ \underbrace{\frac{a_x}{a_*}}_{\text{opportunity at }x}.
+\]
+The first factor can equal one while the second is strictly smaller.
+On a cylinder let \(D=z^2/2,\ S=C-q(y)z,\ U=a(y)z\) for smooth
+positive \(q,a\) with distinct unique maxima. Take \(C\) large
+enough for nonnegative loss. Selection goes to the maximum \(y_q\)
+of \(q\) with \(z=tq(y_q)\). Efficiency tends to
+\(a(y_q)/\max a<1\). If \(U\) varies on the minimum manifold, the
+loss in utility along that manifold must also be charged. See \hyperref[full:G4.3]{the efficiency formula} and \hyperref[full:G4.4]{the drift correction}.
+
+Two restrictions matter in applying the formula. With finitely many
+\hyperref[full:G5.5]{available directions}, recompute both the selected
+gain and the best attainable gain. With a
+\hyperref[full:C5.2]{shrinking spectral gap}, optimization error can
+preserve the leading cost while changing the sign of transfer.

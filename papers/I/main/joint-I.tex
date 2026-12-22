@@ -1,0 +1,105 @@
+\par\needspace{6\baselineskip}\section{Can one representation meet all the thresholds?}
+\label{sec:joint}
+
+For \hyperref[question:06]{question 6}, Corollary~\ref{cor:interval}
+shows that one code can pass tests that every JEPA optimum fails.
+There is a second risk when assessing a proposed replacement. If we
+average across encoders, the scores can suggest a set of capabilities
+that no single encoder has at that cost. We quantify the discrepancy
+in a projection model that also applies beyond JEPA.
+
+Let \(m_i(P)=b_i+\tr(PA_i)\) be a finite nonempty collection of
+normalized margins, with \(A_i\) real symmetric. Count an independent
+prediction constraint as one of the rows. The same rank-\(d\)
+orthogonal projector must satisfy them all. On the relaxed set~\cite{vu}
+\(\mathcal X_d=\{0\preceq X\preceq I,\tr X=d\}\), the best weakest
+margin is
+\begin{equation}\label{eq:game}
+ \max_{X\in\mathcal X_d}\min_i m_i(X)
+ =\min_{w_i\ge0,\ \sum_iw_i=1}
+   \left\{\sum_iw_i b_i+s_d\left(\sum_iw_i A_i\right)\right\}.
+\end{equation}
+Here \(s_d\) is the sum of the leading \(d\) eigenvalues. Spectral filling evaluates the support function. A separating vector of weights certifies infeasibility when the optimal value is negative. See \hyperref[full:J1.1]{the separation theorem}.
+
+\subsection{Why two rows can be recovered}
+
+\par\needspace{6\baselineskip}\begin{theorem}[Two scores on one real subspace]\label{thm:recover}
+For every \(X\in\mathcal X_d\) and two symmetric score matrices
+there is a real rank-\(d\) projector whose two scores are each at
+least those of \(X\).
+\end{theorem}
+
+A supporting weighted score fixes the eigenspaces above and below its cutoff. Inside the tied eigenspace a continuous rotation matches the remaining scalar requirement.\prooflink{recover}
+
+\needspace{10\baselineskip}\subsection{A third requirement changes the price}
+
+\label{sec:three}
+
+\par\needspace{6\baselineskip}\begin{counterexample}[Three scores on a plane]\label{ex:gap}
+Use unit vectors at angles \(0,\pi/3,2\pi/3\) in the plane.
+Each score is the squared length captured by a rank-one projector.
+The largest possible minimum of the three scores is \(1/4\).
+The relaxed matrix \(I/2\) achieves \(1/2\) on all three simultaneously.
+The gap persists for an interval of thresholds.
+
+Treat the first vector as the prediction objective, with cost one
+minus its captured energy. Require the two remaining scores to reach
+\(1/2\) each. Then
+\[
+ e_{\rm relaxed}=\tfrac12,\qquad e_{\rm one\ line}=\frac{2+\sqrt3}{4}.
+\]
+\end{counterexample}
+A mixture can attain the relaxed scores in expectation, yet no line
+meets all three requirements at the relaxed cost.\prooflink{three}
+
+For \(m\ge1\) positive semidefinite score matrices, one can preserve
+all relaxed lower bounds with a projector of some rank \(r\ge d\)
+satisfying \((r-d+1)(r-d+2)\le2m\). In this example a second slot
+is necessary. The enlarged frame and its heads must be available to the
+deployed model. See \hyperref[full:J1.2]{the rank bound and its limits}.
+
+\subsection{What a fixed architecture can actually write}
+
+In a residualized feature dictionary, let the output columns be
+\(V+RL\) with \(k\) slots, free real \(L\), and a fixed skip \(V\).
+Write \(\mathcal D=\operatorname{ran}V+\operatorname{ran}R\).
+Take a quotient \(q\) with kernel \(\operatorname{ran}R\).
+A subspace \(S\subseteq\mathcal D\) is exactly writable iff
+\[
+ qS=q\mathcal D,\qquad \dim q\mathcal D\le\dim S\le k .
+\]
+Necessity follows by applying \(q\). For sufficiency split the slot
+domain into \(\ker(qV)\) and a complement. Map the complement onto
+a lift of \(qS\) in \(S\) with the prescribed quotient. Map the kernel
+onto \(S\cap\ker q\), possible by the dimension inequalities. The
+resulting map differs from \(V\) by columns in \(\operatorname{ran}R\),
+so each difference has a preimage. This construction writes one
+model and leaves all refitted heads on the same space.
+
+A single desired column may misstate the cost of a task. Let
+\(R=e_1,V=e_2\) with one slot. The column \(e_1\) alone is unavailable,
+even up to nonzero scaling. Yet \((e_1+e_2)/\sqrt2\) captures half
+the energy of \(e_1\). For a white input and the task of predicting
+its first coordinate, the fitted risk from \(w e_1+e_2\) is
+\(1/(1+w^2)\). A norm bound \(|w|\le C\) gives minimum
+\(1/(1+C^2)\). Removing it leaves an unattained zero infimum.
+
+\subsection{A task prior answers a different question}
+
+For a \(p\)-dimensional isometric task family, draw a projector of
+rank at most \(d\) before seeing the task direction. Suppose
+\(0<d<p\) and the tolerated squared error is \(0<\delta<1\).
+For a uniform unit direction, the captured fraction of a fixed
+\(d\)-plane in this space has the law of \(X/(X+Y)\) for independent
+chi-squares of \(d,p-d\) degrees. This follows by normalizing an
+isotropic Gaussian and splitting the coordinates. Write \(q_\delta\)
+for the probability that the fraction is at least \(1-\delta\).
+An arbitrary projector compresses to a positive contraction of rank
+at most \(d\), dominated by a task-space plane. Averaging over tasks
+and interchanging the integrals bounds the worst fixed direction's
+success probability by \(q_\delta\). A uniform random plane makes
+every fixed direction attain the bound by rotation invariance.
+
+Every realized plane still misses some direction entirely. The order
+of the random draw and the task quantifier accounts for the difference.
+A prior over tasks by itself supplies no prior over trained encoders.

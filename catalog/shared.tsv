@@ -1,0 +1,120 @@
+﻿section	page	step	declaration	source	line	axioms
+A.38 · Step 1	55	Determining the joint law from the given moments	Ia5.second	proofs/PaperI/Shared/Original.lean	11	Classical.choice Quot.sound propext
+A.38 · Step 1	55	Determining the joint law from the given moments	Ia5.marginal	proofs/PaperI/Shared/Original.lean	24	Classical.choice Quot.sound propext
+A.38 · Step 1	55	Determining the joint law from the given moments	Ia5.expand	proofs/PaperI/Shared/Original.lean	31	Classical.choice Quot.sound propext
+A.38 · Step 1	55	Determining the joint law from the given moments	Ia5.centeredGaussian	proofs/PaperI/Shared/Original.lean	40	Classical.choice Quot.sound propext
+A.38 · Step 1	55	Determining the joint law from the given moments	Ia5.from_moments	proofs/PaperI/Shared/Original.lean	43	Classical.choice Quot.sound propext
+A.38 · Step 1	55	Determining the joint law from the given moments	Ia5.standard	proofs/PaperI/Shared/Basis.lean	11	Classical.choice Quot.sound propext
+A.38 · Step 1	55	Determining the joint law from the given moments	Ia5.projLaw	proofs/PaperI/Shared/GaussianPair.lean	14	Classical.choice Quot.sound propext
+A.38 · Step 1	55	Determining the joint law from the given moments	Ia5.joint	proofs/PaperI/Shared/GaussianPair.lean	35	Classical.choice Quot.sound propext
+A.38 · Step 2	55	Constructing the two frames and rotating the law	Ia5.block	proofs/PaperI/Shared/Svd.lean	64	Classical.choice Quot.sound propext
+A.38 · Step 2	55	Constructing the two frames and rotating the law	Ia5.block_inj	proofs/PaperI/Shared/Svd.lean	69	Classical.choice Quot.sound propext
+A.38 · Step 2	55	Constructing the two frames and rotating the law	Ia5.factor	proofs/PaperI/Shared/Svd.lean	11	Classical.choice Quot.sound propext
+A.38 · Step 2	55	Constructing the two frames and rotating the law	Ia5.rot	proofs/PaperI/Shared/GaussianPair.lean	39	Classical.choice Quot.sound propext
+A.38 · Step 2	55	Constructing the two frames and rotating the law	Ia5.rot_meas	proofs/PaperI/Shared/GaussianPair.lean	41	Classical.choice Quot.sound propext
+A.38 · Step 2	55	Constructing the two frames and rotating the law	Ia5.rot_dot	proofs/PaperI/Shared/GaussianPair.lean	45	Classical.choice Quot.sound propext
+A.38 · Step 2	55	Constructing the two frames and rotating the law	Ia5.rotate	proofs/PaperI/Shared/GaussianPair.lean	50	Classical.choice Quot.sound propext
+A.38 · Step 2	55	Constructing the two frames and rotating the law	Ia5.diag_proj	proofs/PaperI/Shared/GaussianPair.lean	65	Classical.choice Quot.sound propext
+A.38 · Step 3	55	Proving independence of all coordinate pairs	Ia5.q2	proofs/PaperI/Shared/GaussianPair.lean	63	Classical.choice Quot.sound propext
+A.38 · Step 3	55	Proving independence of all coordinate pairs	Ia5.one_proj	proofs/PaperI/Shared/GaussianPair.lean	72	Classical.choice Quot.sound propext
+A.38 · Step 3	55	Proving independence of all coordinate pairs	Ia5.proj_char	proofs/PaperI/Shared/GaussianPair.lean	22	Classical.choice Quot.sound propext
+A.38 · Step 3	55	Proving independence of all coordinate pairs	Ia5.duo	proofs/PaperI/Shared/GaussianPair.lean	85	Classical.choice Quot.sound propext
+A.38 · Step 3	55	Proving independence of all coordinate pairs	Ia5.duo_meas	proofs/PaperI/Shared/GaussianPair.lean	89	Classical.choice Quot.sound propext
+A.38 · Step 3	55	Proving independence of all coordinate pairs	Ia5.duo_inner	proofs/PaperI/Shared/GaussianPair.lean	99	Classical.choice Quot.sound propext
+A.38 · Step 3	55	Proving independence of all coordinate pairs	Ia5.pair_indep	proofs/PaperI/Shared/GaussianPair.lean	103	Classical.choice Quot.sound propext
+A.38 · Step 4	55	Hermite recurrence and differentiation under the integral	Ia5.he	proofs/PaperI/Shared/Wick.lean	14	Classical.choice Quot.sound propext
+A.38 · Step 4	55	Hermite recurrence and differentiation under the integral	Ia5.he_cont	proofs/PaperI/Shared/Wick.lean	19	Classical.choice Quot.sound propext
+A.38 · Step 4	55	Hermite recurrence and differentiation under the integral	Ia5.dominate	proofs/PaperI/Shared/Wick.lean	25	Classical.choice Quot.sound propext
+A.38 · Step 4	55	Hermite recurrence and differentiation under the integral	Ia5.tilt_deriv	proofs/PaperI/Shared/Wick.lean	42	Classical.choice Quot.sound propext
+A.38 · Step 4	55	Hermite recurrence and differentiation under the integral	Ia5.tilt_he	proofs/PaperI/Shared/Wick.lean	58	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.proj_mgf	proofs/PaperI/Shared/GaussianPair.lean	17	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.pair_he	proofs/PaperI/Shared/Wick.lean	100	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.hermite	proofs/PaperI/Shared/Tensor.lean	11	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.hermite_cont	proofs/PaperI/Shared/Tensor.lean	13	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.pair_normal	proofs/PaperI/Shared/Tensor.lean	16	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.tensor	proofs/PaperI/Shared/Tensor.lean	32	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.tensor_cont	proofs/PaperI/Shared/Tensor.lean	34	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.diagonal_tensor	proofs/PaperI/Shared/Tensor.lean	38	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.svd_tensor	proofs/PaperI/Shared/Tensor.lean	63	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.hermite_identity	proofs/PaperI/Shared/Entry.lean	52	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.standard_joint	proofs/PaperI/Shared/Basis.lean	36	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.gram	proofs/PaperI/Shared/Basis.lean	45	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.tensor_mem	proofs/PaperI/Shared/Basis.lean	51	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.atom	proofs/PaperI/Shared/Basis.lean	61	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.atom_ae	proofs/PaperI/Shared/Basis.lean	64	Classical.choice Quot.sound propext
+A.38 · Step 5	56	From one pair to two orthonormal tensor systems	Ia5.orth	proofs/PaperI/Shared/Basis.lean	67	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.raw	proofs/PaperI/Shared/Poly.lean	12	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.raw_tensor	proofs/PaperI/Shared/Poly.lean	14	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.raw_step	proofs/PaperI/Shared/Poly.lean	23	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.dual_vec	proofs/PaperI/Shared/Poly.lean	41	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.cancels	proofs/PaperI/Shared/Poly.lean	51	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.cancel_step	proofs/PaperI/Shared/Poly.lean	55	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.cancel_power	proofs/PaperI/Shared/Poly.lean	72	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.zero_char	proofs/PaperI/Shared/Unique.lean	15	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.unique_moments	proofs/PaperI/Shared/Unique.lean	46	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.exp_abs	proofs/PaperI/Shared/Basis.lean	16	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.complete	proofs/PaperI/Shared/Basis.lean	75	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.frame	proofs/PaperI/Shared/Basis.lean	97	Classical.choice Quot.sound propext
+A.38 · Step 6	57	Completeness by annihilating all linear moments	Ia5.frame_ae	proofs/PaperI/Shared/Basis.lean	100	Classical.choice Quot.sound propext
+A.38 · Step 7	57	Identifying conditional expectation and its coefficients	Ia5.pull	proofs/PaperI/Shared/Readout.lean	12	Classical.choice Quot.sound propext
+A.38 · Step 7	57	Identifying conditional expectation and its coefficients	Ia5.kernel	proofs/PaperI/Shared/Readout.lean	15	Classical.choice Quot.sound propext
+A.38 · Step 7	57	Identifying conditional expectation and its coefficients	Ia5.test	proofs/PaperI/Shared/Readout.lean	18	Classical.choice Quot.sound propext
+A.38 · Step 7	57	Identifying conditional expectation and its coefficients	Ia5.cond	proofs/PaperI/Shared/Readout.lean	33	Classical.choice Quot.sound propext
+A.38 · Step 7	57	Identifying conditional expectation and its coefficients	Ia5.cross	proofs/PaperI/Shared/Ia5.lean	14	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.tail	proofs/PaperI/Shared/Low.lean	11	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.tensor_zero	proofs/PaperI/Shared/Low.lean	14	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.tensor_one	proofs/PaperI/Shared/Low.lean	19	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.low_index	proofs/PaperI/Shared/Low.lean	27	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.frame_test	proofs/PaperI/Shared/Low.lean	46	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.first_test	proofs/PaperI/Shared/Low.lean	53	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.high_iff	proofs/PaperI/Shared/Low.lean	64	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.high	proofs/PaperI/Shared/High.lean	14	Classical.choice Quot.sound propext
+A.38 · Step 8	57	Identifying the high subspace and bounding each multiplier	Ia5.weight_le	proofs/PaperI/Shared/High.lean	17	Classical.choice Quot.sound propext
+A.38 · Step 9	58	Passing to the infinite expansion in the Hilbert norm	Ia5.coefficient	proofs/PaperI/Shared/High.lean	29	Classical.choice Quot.sound propext
+A.38 · Step 9	58	Passing to the infinite expansion in the Hilbert norm	Ia5.contract	proofs/PaperI/Shared/High.lean	42	Classical.choice Quot.sound propext
+A.38 · Step 10	58	The reverse direction and an equality witness	Ia5.reverse	proofs/PaperI/Shared/Readout.lean	29	Classical.choice Quot.sound propext
+A.38 · Step 10	58	The reverse direction and an equality witness	Ia5.cond	proofs/PaperI/Shared/Readout.lean	33	Classical.choice Quot.sound propext
+A.38 · Step 10	58	The reverse direction and an equality witness	Ia5.both	proofs/PaperI/Shared/High.lean	60	Classical.choice Quot.sound propext
+A.38 · Step 10	58	The reverse direction and an equality witness	Ia5.two_way	proofs/PaperI/Shared/Ia5.lean	26	Classical.choice Quot.sound propext
+A.38 · Step 10	58	The reverse direction and an equality witness	Ia5.sharp_at	proofs/PaperI/Shared/Ia5.lean	49	Classical.choice Quot.sound propext
+A.38 · Step 10	58	The reverse direction and an equality witness	Ia5.forward_reverse	proofs/PaperI/Shared/Entry.lean	12	Classical.choice Quot.sound propext
+A.38 · Step 11	58	A bound for an arbitrary finite matrix with omitted rows	Ia5.compressed	proofs/PaperI/Shared/High.lean	73	Classical.choice Quot.sound propext
+A.38 · Step 11	58	A bound for an arbitrary finite matrix with omitted rows	Ia5.family	proofs/PaperI/Shared/Ia5.lean	35	Classical.choice Quot.sound propext
+A.38 · Step 11	58	A bound for an arbitrary finite matrix with omitted rows	Ia5.padded	proofs/PaperI/Shared/Entry.lean	22	Classical.choice Quot.sound propext
+A.41	60	From the installed predictor to a matrix norm	FitA.fit	proofs/PaperI/Shared/Fit6.lean	65	Classical.choice Quot.sound propext
+A.41	60	From the installed predictor to a matrix norm	FitA.actual	proofs/PaperI/Shared/Fit6.lean	92	Classical.choice Quot.sound propext
+B.42	98	Linear compression at every smaller width	JNext.angles	proofs/PaperI/Shared/NextRotation.lean	7	Classical.choice Quot.sound propext
+B.42	98	Linear compression at every smaller width	JNext.blockRotate	proofs/PaperI/Shared/NextRotation.lean	35	Classical.choice Quot.sound propext
+B.42	98	Linear compression at every smaller width	JNext.rawCompression	proofs/PaperI/Shared/NextRotation.lean	70	Classical.choice Quot.sound propext
+B.42	98	Linear compression at every smaller width	B147.blockDefect	proofs/PaperI/Shared/Block147.lean	36	Classical.choice Quot.sound propext
+B.42	98	Linear compression at every smaller width	B147.compression	proofs/PaperI/Shared/Block147.lean	74	Classical.choice Quot.sound propext
+B.42	98	Linear compression at every smaller width	B147.onlyPositive	proofs/PaperI/Shared/Block147.lean	112	Classical.choice Quot.sound propext
+A.38	54	What the Gaussian law supplies	Ia5.forward_reverse	proofs/PaperI/Shared/Entry.lean	12	Classical.choice Quot.sound propext
+A.38	54	What the Gaussian law supplies	Ia5.padded	proofs/PaperI/Shared/Entry.lean	22	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.coeff_synth	proofs/PaperI/Shared/Coordinates6.lean	28	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.proj_tail	proofs/PaperI/Shared/Coordinates6.lean	41	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.pure_orth	proofs/PaperI/Shared/Coordinates6.lean	59	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.pure_lag	proofs/PaperI/Shared/Coordinates6.lean	72	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.mix_diagonal	proofs/PaperI/Shared/Frame6.lean	20	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.unit_frame	proofs/PaperI/Shared/Frame6.lean	55	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.expand_unit	proofs/PaperI/Shared/Frame6.lean	67	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.energy_invariant	proofs/PaperI/Shared/Frame6.lean	97	Classical.choice Quot.sound propext
+A.40	59	Splitting one code without splitting its coordinates	Ia6.mix_min	proofs/PaperI/Shared/Mixture.lean	18	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.level_bound	proofs/PaperI/Shared/Layers.lean	19	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.block_gap	proofs/PaperI/Shared/Layers.lean	38	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.layers	proofs/PaperI/Shared/Mixture.lean	39	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.negmix	proofs/PaperI/Shared/Spectral6.lean	14	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.spectral	proofs/PaperI/Shared/Spectral6.lean	63	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.rows_cols	proofs/PaperI/Shared/Couple.lean	8	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.coupled_gap	proofs/PaperI/Shared/Couple.lean	29	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.assembled	proofs/PaperI/Shared/Assemble6.lean	31	Classical.choice Quot.sound propext
+A.40	59	The same index set at both times	Ia6.gap	proofs/PaperI/Shared/Gap6.lean	15	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.main_bound	proofs/PaperI/Shared/Gap6.lean	46	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.pure_equal	proofs/PaperI/Shared/Orbit6.lean	61	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.white	proofs/PaperI/Shared/Orbit6.lean	37	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.rotated_ae	proofs/PaperI/Shared/Orbit6.lean	16	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.optimal	proofs/PaperI/Shared/Global6.lean	10	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.subclass	proofs/PaperI/Shared/Global6.lean	53	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.orbit_iff	proofs/PaperI/Shared/Final6.lean	11	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.full	proofs/PaperI/Shared/Final6.lean	24	Classical.choice Quot.sound propext
+A.41	60	Equality, the budget and the fixed forecast	Ia6.installed_budget	proofs/PaperI/Shared/NearOptimal161.lean	13	Classical.choice Quot.sound propext

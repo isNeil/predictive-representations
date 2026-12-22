@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=24mm,left=26mm,right=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs,fancyhdr,titlesec,tabularx,needspace,xurl}
+\usepackage{CJKutf8}
+% pdfTeX already maps the Arphic glyph names to Unicode.
+% Avoid a second ToUnicode dictionary for the same fonts.
+\makeatletter
+\ifdefined\pdfgentounicode
+  \ifnum\pdfgentounicode>0 \let\CJK@addcmap\@gobble\fi
+\fi
+\makeatother
+\newcommand{\ChineseName}[1]{{\mdseries\begin{CJK*}{UTF8}{gbsn}#1\end{CJK*}}}
+\usepackage[backend=biber,style=numeric-comp,sorting=nyt,giveninits=true,maxbibnames=6,minbibnames=3,doi=true,isbn=false,backref=true]{biblatex}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{5pt}
+\DefineBibliographyStrings{english}{backrefpage={cited on p.},backrefpages={cited on pp.}}
+\DeclareFieldFormat{url}{\href{#1}{Proceedings link}}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{teal}{HTML}{04655D}
+\definecolor{mist}{HTML}{9FBCB7}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksopen,bookmarksopenlevel=0,bookmarksnumbered,pdfdisplaydoctitle,unicode,pdfauthor={Tianhao (Steins) Chen 陈添豪},pdfsubject={Learning by Prediction I. Predictive representation learning and task guarantees. PearsEVO 梨刻进化},pdftitle={What Does a Predictive Objective Select? Why JEPA Alone May Not Be Enough for General-Purpose World Models}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\hyperref[results]{LEARNING BY PREDICTION \enspace / \enspace I}}
+\fancyhead[R]{\small\sffamily\color{teal}\hyperref[results]{Main results}\enspace\textcolor{mist}{/}\enspace\hyperref[references]{References}\enspace\textcolor{mist}{/}\enspace\hyperref[proofs]{Proofs}}
+\fancyfoot[L]{\small\sffamily\color{ink}Tianhao (Steins) Chen\enspace\ChineseName{陈添豪}\enspace\textcolor{mist}{/}\enspace What Does a Predictive Objective Select?}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{2ex}{.7ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.2ex}{.55em}
+\setlength{\parskip}{.34em}\setlength{\parindent}{0pt}
+\newtheoremstyle{formal}{6pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{formal}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\prooflink}[1]{\unskip\space\mbox{\small\sffamily\hyperref[pf:#1]{Proof, p.~\pageref*{pf:#1}}}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{counterexample}[theorem]{Counterexample}
+\newcommand{\entry}[2]{\par\needspace{9\baselineskip}\def\entryid{#1}%
+\phantomsection\label{full:#1}\addcontentsline{toc}{subsection}{#1 #2}%
+\noindent{\large\bfseries\color{ink}\textsf{\color{teal}#1}\enspace #2\par}\nobreak}
+\newcommand{\stepid}[1]{\leavevmode\phantomsection\label{part:\entryid:#1}\textup{\textbf{(#1)}}\enspace\ignorespaces}
+\newcommand{\returnlink}[2]{\par\nobreak{\footnotesize\sffamily #2\hfill\hyperref[list:#1]{Section index}\enspace\textcolor{mist}{/}\enspace\hyperref[proofs]{Proof index}}\par\medskip}
+\numberwithin{equation}{section}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\input{main/front}
+\input{main/introduction}
+\input{main/protocol}
+\input{main/fixed-target}
+\input{main/changing-target}
+\input{main/global-I}
+\input{main/time}
+\input{main/range-I}
+\input{main/noise-I}
+\input{main/scaling}
+\input{main/joint-I}
+\input{main/local-I}
+\input{main/aux-I}
+\input{main/learn-I}
+\input{main/finite-I}
+\input{main/end-I}
+\input{main/open}
+\clearpage
+\phantomsection\label{references}
+\printbibliography[heading=bibintoc,title={References}]
+\clearpage
+\appendix
+\input{proofs/guide}
+\end{document}

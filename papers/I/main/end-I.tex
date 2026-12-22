@@ -1,0 +1,72 @@
+\par\needspace{6\baselineskip}\section{From prediction to decisions}\label{sec:decision}
+\subsection{What evidence would justify relying on one model?}
+
+An encoder has lower self-prediction loss and higher average task scores
+than its predecessor. Should a planner switch?
+
+\paragraph{Hold the question fixed.}
+Keep both future targets and refit both predictors, as in
+Section~\ref{sec:changing}. Losing on both targets is possible even for
+a global minimizer. Winning on both still leaves other tasks open.
+For an external target under squared loss, Theorem~\ref{thm:floor}
+specifies the extra condition that protects a given task. For a collection
+of tasks, Corollary~\ref{cor:bundle} gives a sufficient test that includes
+the cost of the installed heads.
+
+\paragraph{Hold the model fixed.}
+Check the weakest task on the same code under the intended precision
+and noise constraints. A \hyperref[full:B3.2]{relaxed cost} may be
+attainable by a mixture alone. For three constraints the discrepancy
+can persist over an interval of thresholds (Counterexample~\ref{ex:gap}).
+When the delivery itself is random, two protocols with identical
+average pass rates can give exponentially different probabilities
+of passing a growing list of independent tests
+(Section~\ref{sec:joint-pass}).
+
+\paragraph{Hold the information available to the planner fixed.}
+An auxiliary objective can improve a hidden task or damage it without
+changing any observable training record. Additional evidence is needed
+to identify which effect occurred. In a control problem that evidence
+must address how alternative actions change the outcome. The following
+decision bound makes this requirement concrete.
+
+\input{main/robotics}
+
+\subsection{What the objective selects}\label{sec:conclusion}
+
+In the earlier refresh example, a model loses an external task but
+forecasts its own target as well as the full state allows. Here the
+same rival predicts each global optimum's own target more accurately.
+This holds on an open set of Gaussian parameters with affine heads
+and exact whitening. The ordering is a population comparison.
+It specifies no training trajectory.
+
+Scaling changes what the same model can afford to retain.
+In the fixed Gaussian world, sufficient width forces every optimum
+to preserve all task coordinates. In the growing family, each new
+task arrives with an even more predictable background coordinate.
+Every optimum spends its capacity on background. Under positive
+deployment noise, the cost per coordinate of protecting a fixed
+number of tasks vanishes, while that of protecting a fixed positive
+fraction stays positive. An improvement on a fixed benchmark can
+therefore coexist with a persistent cost of broader coverage.
+
+Other positive regimes have their own conditions. A fixed target's
+conditional mean may determine every task statistic of interest.
+Sharing can reduce finite-sample error when the directional signal
+is weak. Each guarantee ties the fitted problem to the uses of the
+deployed model.
+
+This is the limit of the claim about a general-purpose world model.
+By \eqref{eq:own}, even the lowest shared JEPA loss cannot certify
+that the chosen code is the best forecaster of its own target. A system
+that adds actions, supervision, memory or feedback may succeed.
+Which distinctions survive training, how often they survive, and
+whether observations identify the consequences of interventions
+remain separate questions for that system.
+
+\paragraph{Reading the proofs.}
+The \hyperref[results]{ten questions} and
+\hyperref[proofs]{proof index} link to the derivations. The companion
+catalogue identifies which steps have also been checked in Lean.
+\ifdefined\ProofArchive\ \href{\ProofArchive}{Versioned proof catalogue.}\fi

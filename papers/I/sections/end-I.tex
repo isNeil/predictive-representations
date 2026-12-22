@@ -1,0 +1,53 @@
+\section{From prediction to decisions}\label{sec:decision}
+\subsection{What would justify relying on a representation?}
+
+The positive and negative results suggest a sequence of questions.
+First, fix which variables will be available to the user of the
+model. If a target is externally fixed, does its conditional mean
+separate the distinctions needed by the intended tasks? If the
+encoder defines its own target, can the present representations be
+compared against the same future questions? The four fitted losses
+in Section~\ref{sec:changing} answer this narrower question directly.
+
+Second, specify how each distinction will be read. Even a noiseless
+injective code can be fragile under deployment. A claimed model
+should exhibit one compatible set of heads. A negative relaxed
+margin certifies impossibility under the stated relaxation.
+A nonnegative value needs recovery, particularly with three or more
+constraints. Finally, verify that uncertainty in the measurements
+leaves the conclusion intact. The absence of authorized task evidence
+can make the sign of a predicted improvement unidentifiable.
+
+\input{sections/robotics}
+
+\subsection{How far the conclusion travels}
+
+The implication tested here is that optimizing a specified predictive
+loss suffices to protect a specified collection of downstream uses.
+The shared-encoder example violates that implication even at the
+global optimum, with whitened outputs and optimally refitted predictors.
+It also tells us where to look for a positive result. Stable useful
+targets, compatible readouts, a primary spectrum aligned with required
+tasks and well-chosen auxiliary signals can each matter.
+
+There are three remaining distances between this test and a
+general-purpose world model. Predictions under the observational law
+may leave interventions unidentified. An attainable representation
+may be rare under a training algorithm. A successful decision can
+depend on feedback and information external to the learned code.
+The population results quantify which distinctions the loss can
+force and which must be justified elsewhere. They leave the frequency
+of success under any particular training and control system open.
+
+\paragraph{Proof scope.}
+This working manuscript presents selected results from a larger
+statement-level proof archive. Formal checks refer to the identified
+Lean declarations and their dependencies. Some arguments assemble
+several such results in writing. The manifold analysis uses normal
+coordinates as input. The spherical law is represented by normalized
+Gaussians. The counts of declarations include auxiliary results and
+definitions. No training frequencies are inferred from the archive.
+
+\renewcommand{\refname}{References for the robotics discussion}
+\bibliographystyle{unsrt}
+\bibliography{robotics}

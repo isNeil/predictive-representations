@@ -1,0 +1,169 @@
+\par\needspace{6\baselineskip}\section{When is a fixed prediction target sufficient?}
+\label{sec:target}
+
+Freezing JEPA's target encoder gives every candidate the same question
+to answer. What information about a task must survive? Under squared
+loss the best answer to the frozen question is itself a code. Testing
+this code reveals exactly how much task information an optimal predictor
+can discard (\hyperref[question:04]{question 4}).
+
+\subsection{The least informative optimal answer}
+
+Fix a joint law of standard Borel history \(X\) and square-integrable
+Euclidean vectors \(F,Y\). Let \(Z=f(X)\) be any measurable code with
+standard Borel values. Throughout this subsection a head can be any
+measurable function whose output has finite second moment. Write
+\[
+ R_W(V)=\inf_h\mathbb E\|W-h(V)\|^2,\quad
+ \Delta_W(Z)=R_W(Z)-R_W(X),\quad
+ a=\mathbb E[F\mid X],\quad b=\mathbb E[Y\mid X].
+\]
+The excess is relative to the full history. This baseline can be
+strictly lower than the best risk attainable in a restricted model class.
+
+\par\needspace{6\baselineskip}\begin{theorem}[Worst task loss at the prediction floor]\label{thm:floor}
+Let \(B(e)=\sup\{\Delta_Y(Z):\Delta_F(Z)\le e\}\) over all such
+codes. Then
+\begin{equation}\label{eq:floor}
+ B(0)=\lim_{e\downarrow0}B(e)=
+ \big\|b-\mathbb E[b\mid a]\big\|_2^2 .
+\end{equation}
+This value is zero exactly when \(b=g(a)\) almost surely for a Borel
+map \(g\). At any tolerance, every code satisfies
+\begin{equation}\label{eq:transfer}
+ \sqrt{\Delta_Y(Z)}
+ \le\inf_{g\ {\rm Lipschitz}}
+ \left\{\|b-g(a)\|_2+\operatorname{Lip}(g)\sqrt{\Delta_F(Z)}\right\}.
+\end{equation}
+\end{theorem}
+
+The worst witness is simply \(Z=a\). For the reverse bound, use a Lipschitz approximation to the best prediction of \(b\) from \(a\), and choose the prediction tolerance only after fixing that approximation. This gives uniform control over the whole band.\prooflink{floor}
+
+The necessity argument requires a class containing the witness \(Z=a\).
+For example, if \(F=0,\ X=Y\) is a fair sign and the only allowed
+code is \(X\), every feasible prediction optimum retains the task.
+Its conditional mean cannot factor through the constant \(a\).
+Sufficiency still applies to every restricted code attaining the full-history floor.
+
+Every perfectly predictive code determines \(a\) almost surely.
+Consequently \(a\) represents the minimum information required by this
+fixed objective. For a list of tasks the same code \(a\) witnesses
+the individual worst losses at zero budget, even if their units differ.
+The theorem gives no frequency of selecting it. A restricted encoder
+class may exclude it entirely. Even a sequence of optimal predictors
+can alternate between two different task risks.\prooflink{alternating}
+
+\subsection{Was information lost, or was it hard to read?}\label{sec:heads}
+
+Fix a code \(Z\) and a nonempty class \(\mathcal H\) of admissible
+heads. Let \(R(h)=\|Y-h(Z)\|_2^2\),
+\(R_{\mathcal H}=\inf_{h\in\mathcal H}R(h)\),
+\(R_{\rm all}=R_Y(Z)\) and \(R_0=R_Y(X)\).
+For each installed head in the class,
+\begin{equation}\label{eq:head}
+ R(h)=\underbrace{R_0}_{\text{observation}}
+  +\underbrace{\Delta_Y(Z)}_{\text{lost information}}
+  +\underbrace{(R_{\mathcal H}-R_{\rm all})}_{\text{head class}}
+  +\underbrace{(R(h)-R_{\mathcal H})}_{\text{fit}} .
+\end{equation}
+This follows by adding and subtracting the two optimal risks. The
+projection argument above and inclusion of the classes make all terms
+nonnegative. The restricted infimum need not be attained. The last
+two terms sum to \(\|\mathbb E[Y\mid Z]-h(Z)\|_2^2\).
+
+For instance let the real \(X\) have a symmetric law, finite fourth
+moment and nonconstant \(|X|\). Take \(F=Z=X\), \(Y=X^2\).
+The square function gives zero risk. Yet the vanishing first and third
+moments give
+\[
+ R(v+u\,\cdot)=\operatorname{Var}(X^2)
+       +(\mathbb E X^2-v)^2+u^2\mathbb E X^2 .
+\]
+Even the best affine head incurs strictly positive error. This holds
+for the entire stated family of laws. The code retains \(X\) exactly.
+
+\subsection{A sufficient test for one installed model}\label{sec:installed}
+
+We return to \eqref{eq:band}. Fix one model, its prediction \(p(Z)\)
+of a fixed target \(F\), and all of its installed outputs \(z_j(Z)\).
+Write \(b_j=\mathbb E[Y_j\mid X]\).
+All outputs are square-integrable. A different comparison function
+\(g_j\) may be used to analyze each task. These functions need never
+run at deployment.
+
+\par\needspace{6\baselineskip}\begin{corollary}[One proxy budget, several tasks]\label{cor:bundle}
+Suppose \(\|F-p(Z)\|_2^2\le R_F(X)+t^2\), \(t\ge0\).
+For any \(L_j\)-Lipschitz maps \(g_j\), the following bounds hold
+simultaneously.
+\begin{equation}\label{eq:bundle}
+ R_j(z)\le
+ R_{Y_j}(X)+
+ \left(\|b_j-g_j(a)\|_2+L_j t\right)^2+
+ \|\mathbb E[Y_j\mid Z]-z_j(Z)\|_2^2 .
+\end{equation}
+If each right-hand side is at most \(c_j\), this model passes every
+task.
+\end{corollary}
+
+Apply the transfer inequality to the same code for each task and charge each installed head its own fitting error.\prooflink{bundle}
+
+If \(D(z)=\|F-p(Z)\|_2^2\), a candidate in \(\mathcal N_e\) may use
+\(t^2=D_*-R_F(X)+e\). The first gap can persist as \(e\) tends to
+zero. A small training loss alone cannot determine the right-hand side
+of \eqref{eq:bundle}. It requires task information, a justified bound
+on the prediction floor and control of the installed heads. Estimating
+each term requires an explicit observation protocol. Lack of evidence
+for this sufficient test leaves the outcome open.
+
+\subsection{Which combination of tasks exposes a weak readout?}
+
+Suppose a fixed fitting rule acts linearly on label columns and is shared
+across all task directions. Let \(E,R_b:\mathbb R^p\to\mathcal L\)
+be the resulting residual operators for the model and the baseline in
+a real Hilbert space with the chosen loss normalization. Put
+\(G=E^*E,\ B=R_b^*R_b\). For \(c\ge0\),
+\[
+ (\forall v,\ \|Ev\|^2\le c\|R_bv\|^2)
+ \quad\Longleftrightarrow\quad G\preceq cB .
+\]
+This is the quadratic form of \(cB-G\). A finite such \(c\) exists
+exactly when \(\ker R_b\subseteq\ker E\). Under this inclusion and \(B\ne0\), put \(D=(\ker B)^\perp\).
+The sharp constant is the top eigenvalue of \(B_D^{-1/2}G_DB_D^{-1/2}\).
+If \(B=0\), only \(E=0\) permits domination, with least constant zero.
+See \hyperref[full:A3.1]{the kernel test and its proof}.
+Refitting the procedure separately for each direction can break linearity.
+
+\paragraph{Which quantities can a learner actually compare?}
+The residual test has a direct evaluation version. Fix a checkpoint,
+a feature layer, a fitting set and a disjoint evaluation set.
+Suppose one matrix maps fitting labels to evaluation predictions
+for every column. Stack the evaluation residuals of the model and
+the baseline separately, dividing each column by the square root of
+the number of evaluation examples. Multiplying either stack by \(v\)
+gives the residual on that label combination by linearity. Their two
+Gram matrices therefore answer the question on this evaluation set.
+The corresponding population conclusion requires control of sampling
+error. Choosing a different penalty or a different checkpoint for
+each label combination invalidates the single-matrix comparison.
+
+The information test asks for more. A prediction score on unlabelled
+histories does not reveal \(b=\mathbb E[Y\mid X]\). With authorized
+labels one can fit a candidate task head and evaluate it on independent
+sources. Its population risk upper-bounds the unrestricted optimum on
+the code. The direction of this bound matters. A successful head
+demonstrates usability within its permissions. A poor result from one
+head cannot by itself locate the loss among the terms of
+\eqref{eq:head}.
+
+The \hyperref[full:A2.1]{least transfer constant} depends on the
+support of the joint statistics. For
+\hyperref[full:A1.4]{smooth encoders of full row rank}, both variation
+inside a fiber and disagreement between its branches can contribute
+to the loss.
+
+\paragraph{Where the fixed-target argument stops.}
+In \eqref{eq:floor}, every code answers a question about the same
+\(F\). In \eqref{eq:self}, changing \(U\) also changes \(W'U\).
+A better score could reflect a more useful description of the present,
+an easier description of the future, or both. The next comparison
+holds the future question fixed while changing only the present code.

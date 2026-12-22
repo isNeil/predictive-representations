@@ -1,0 +1,78 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Title and abstract}{start}
+\begingroup
+\setlength{\parskip}{0pt}
+{\color{teal}\sffamily\small\bfseries LEARNING BY PREDICTION\enspace / \enspace I\hfill WORKING PAPER\enspace \textcolor{mist}{/}\enspace DECEMBER 2026\par}
+\vspace{9mm}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}What Does a Predictive Objective Select?\par}
+\vspace{2.4mm}
+{\fontsize{13}{16}\selectfont\color{teal}Why JEPA Alone May Not Be Enough for General-Purpose World Models\par}
+\vspace{5.5mm}
+{\fontsize{13.5}{16}\selectfont\bfseries\color{ink}Tianhao (Steins) Chen\enspace\ChineseName{陈添豪}}\hfill
+{\small\href{mailto:52205500028@stu.ecnu.edu.cn}{\texttt{52205500028@stu.ecnu.edu.cn}}}\par
+\vspace{1.1mm}
+{\sffamily\color{teal}Founder and CEO, PearsEVO\enspace\ChineseName{梨刻进化}}\hfill
+{\small\href{mailto:tianhao.chen.shu@gmail.com}{\texttt{tianhao.chen.shu@gmail.com}}}\par
+\vspace{2mm}
+{\fontsize{10.5}{13.5}\selectfont\color{ink}
+PearsEVO is an embodied AI company developing autonomous laboratories for scientific and
+industrial research. Its research and engineering team connects AI agents with robots and
+scientific instruments to run experiments and use the measurements to plan the next round.\par
+\vspace{1.7mm}
+Chen previously served as Chief Architect for Embodied AI at 4Paradigm and led the AI agent
+program at the Embodied Robotics Center of Midea's Central Research Institute.
+He holds a PhD in computational mathematics from East China Normal University's Department of Mathematics.\par}
+\vspace{4mm}
+{\color{mist}\rule{\linewidth}{.6pt}\par}
+\vspace{4mm}
+{\large\bfseries\color{ink}Abstract\par}
+\vspace{2mm}
+{\fontsize{12}{16.5}\selectfont
+A shared-encoder JEPA can minimize its loss globally and still lose to
+a rival at predicting its own future representation. Changing the
+encoder changes both the evidence available today and the question
+asked about tomorrow. We separate these effects by fixing each
+encoder's target in turn and refitting both affine predictors.
+
+\medskip
+In a stationary Gaussian family, the winner on self-prediction loses
+on both fixed targets. Under two strict spectral conditions, we
+characterize every global optimum over all measurable, centered,
+whitened encoders of a given width. One rival predicts each optimum's
+own future features more accurately and beats all the optima on an
+interval of fixed forecasts.
+
+\medskip
+Can width remove the conflict? In a second Gaussian model, sufficient
+width protects every task in a fixed world. When the numbers of
+background and task coordinates both grow with width \(d\), every
+global optimum performs at chance on all \(d\) binary tasks.
+With fixed positive deployment noise and a fixed attainable accuracy
+gain, the least excess loss per coordinate for meeting \(k\) task
+thresholds is of order \(k/d\). Thus a fixed number of tasks becomes
+cheap while a fixed positive fraction retains a positive cost.
+
+\medskip
+Reversing time can preserve all shared scores yet reverse the ranking
+on external forecasts, even under logarithmic loss. We give an exact
+transfer criterion for fixed targets, derive the cost of improving the
+weakest tasks, and show why average success need not predict whether
+one model will pass every test. A low JEPA loss alone cannot certify
+the capabilities required of a general-purpose world model.\par}
+\vfill
+{\small\color{ink}\textbf{Keywords}\enspace Predictive representation learning, JEPA,
+world models, task transfer, multi-task learning.\par}
+\vfill
+{\color{mist}\rule{\linewidth}{.45pt}\par}
+\vspace{1.4mm}
+{\small\sffamily\bfseries
+\hyperref[results]{Ten questions}\hfill
+\hyperref[sec:intro]{Introduction}\hfill
+\hyperref[sec:robot-predictability]{Robotics}\hfill
+\hyperref[sec:open]{Conjectures}\hfill
+\hyperref[sec:community]{Community}\hfill
+\hyperref[references]{References}\hfill
+\hyperref[proofs]{Proof index}}\par
+\endgroup
+\clearpage
+\input{main/results}
